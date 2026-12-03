@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Agentic EDA Leaderboard</title>
-<meta name="description" content="A curated index of benchmarks and frontier-model results for agentic electronic design automation, compiled from the AgenticEDA survey and Micius-Flash." />
+<meta name="description" content="A curated index of benchmarks and frontier-model results for agentic electronic design automation at chip and board level, compiled from the AgenticEDA survey, Micius-Flash, and PCBInnoBench." />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a57'/%3E%3Cpath d='M9 22l7-13 7 13' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <style>
@@ -468,22 +468,21 @@
   }
 
   .chip[data-area="Agentic"]      { color: #6d4bd8; background: rgba(109, 75, 216, 0.09); }
+  .chip[data-area="PCB"]          { color: #0f766e; background: rgba(15, 118, 110, 0.10); }
   .chip[data-area="Coding"]       { color: #0b7a57; background: rgba(11, 122, 87, 0.09); }
   .chip[data-area="Verification"] { color: #a8620a; background: rgba(168, 98, 10, 0.09); }
   .chip[data-area="Vision"]       { color: #0e7490; background: rgba(14, 116, 144, 0.09); }
   .chip[data-area="Knowledge"]    { color: #1d4ed8; background: rgba(29, 78, 216, 0.08); }
   .chip[data-area="HLS"]          { color: #9d174d; background: rgba(157, 23, 77, 0.08); }
   .chip[data-area="Resources"]    { color: #5b6360; background: rgba(91, 99, 96, 0.09); }
-  .chip[data-area="General"]      { color: #6b7280; background: rgba(107, 114, 128, 0.09); }
-
   [data-theme="dark"] .chip[data-area="Agentic"]      { color: #b7a2ff; }
+  [data-theme="dark"] .chip[data-area="PCB"]          { color: #5eead4; }
   [data-theme="dark"] .chip[data-area="Coding"]       { color: #64e0b6; }
   [data-theme="dark"] .chip[data-area="Verification"] { color: #f0b264; }
   [data-theme="dark"] .chip[data-area="Vision"]       { color: #6fd0e6; }
   [data-theme="dark"] .chip[data-area="Knowledge"]    { color: #97b4ff; }
   [data-theme="dark"] .chip[data-area="HLS"]          { color: #f097bd; }
   [data-theme="dark"] .chip[data-area="Resources"]    { color: #a8b1ad; }
-  [data-theme="dark"] .chip[data-area="General"]      { color: #b3bac4; }
 
   .scale { white-space: nowrap; font-variant-numeric: tabular-nums; }
   .scale b { font-weight: 600; }
@@ -500,7 +499,7 @@
 
   .best-model {
     display: inline-block;
-    width: 132px;
+    width: 146px;
     margin-right: 6px;
     color: var(--ink-3);
     font-size: 0.78rem;
@@ -612,6 +611,25 @@
   .srow.is-top .sval { color: var(--ink); font-weight: 600; }
 
   .xp-note { margin-top: 12px; font-size: 0.74rem; color: var(--ink-3); }
+
+  .resgrid { display: grid; gap: 5px 14px; max-width: 520px; }
+  .resrow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 70px 78px;
+    gap: 14px;
+    align-items: baseline;
+    font-size: 0.8rem;
+  }
+  .resrow.head {
+    color: var(--ink-3);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .rname { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rnum { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .rnum.strong { color: var(--ink); font-weight: 600; }
+  .resrow .num { text-align: right; }
 
   /* models view */
   .models-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); }
@@ -836,14 +854,15 @@
     <p class="eyebrow"><span class="dot"></span>Agentic EDA · Benchmark Index</p>
     <h1>Agentic EDA Leaderboard</h1>
     <p class="lead">
-      A curated map of the benchmarks used to evaluate AI agents for electronic design automation —
-      what each suite measures, how large it is, and how today’s frontier models score on it.
-      Compiled from the AgenticEDA survey (TODAES) and the Micius-Flash engineering report.
+      A curated map of the benchmarks used to evaluate AI agents for electronic design automation, at
+      both chip and board level — what each suite measures, how large it is, and how today’s frontier
+      models score on it. Compiled from the AgenticEDA survey (TODAES), the Micius-Flash engineering
+      report, and PCBInnoBench.
     </p>
 
     <div class="stats">
-      <div class="stat"><b>52</b><span>benchmark resources</span></div>
-      <div class="stat"><b>25</b><span>scored tasks</span></div>
+      <div class="stat"><b>53</b><span>benchmark resources</span></div>
+      <div class="stat"><b>18</b><span>scored tasks</span></div>
       <div class="stat"><b>10</b><span>frontier models</span></div>
       <div class="stat"><b>8</b><span>capability areas</span></div>
     </div>
@@ -892,8 +911,9 @@
       <p class="panel-note">
         <b>Scale</b> follows each cited release and keeps the source’s native unit; “—” means the source does not
         state a fixed size. <b>Best score</b> and expanded scores come from Micius-Flash
-        (arXiv:2611.10015, Nov 2026), evaluated at maximum reasoning effort (GPT-5.6 uses “xhigh”). “—” means the
-        model was not evaluated on that benchmark.
+        (arXiv:2611.10015, Nov 2026), evaluated at maximum reasoning effort (GPT-5.6 uses “xhigh”);
+        “—” means the model was not evaluated there. PCBInnoBench reports its own Pass@1 results
+        (marked †), which use a different protocol and are not comparable to the accuracy scores.
       </p>
     </div>
 
@@ -920,9 +940,9 @@
         </table>
       </div>
       <p class="panel-note">
-        <b>Mean score</b> averages the percentages reported for each model over the tasks it was evaluated on.
-        Because coverage differs across models, enable <b>shared tasks only</b> to restrict the average to the
-        subset every model reports — the only strictly comparable view.
+        <b>Mean score</b> averages the percentages reported for each model over the Micius-Flash EDA and PCB
+        tasks it was evaluated on. Because coverage differs across models, enable <b>shared tasks only</b> to
+        restrict the average to the subset every model reports — the only strictly comparable view.
       </p>
     </div>
   </section>
@@ -949,7 +969,7 @@
 
 <footer>
   <div class="wrap foot-inner">
-    <span>Benchmark catalogue: AgenticEDA survey · Scores: Micius-Flash (arXiv:2611.10015) · Last updated Dec 2026</span>
+    <span>Catalogue: AgenticEDA survey · Micius-Flash · PCBInnoBench — Scores: Micius-Flash (arXiv:2611.10015) · Updated Dec 2026</span>
     <span class="foot-links">
       <a href="/">Home</a>
       <a href="/agenticeda/">Survey</a>
@@ -981,7 +1001,6 @@
   const SCORES = {
     semiagent:       [45.22, 28.80, 39.20, 33.80, 22.70, 57.29, null,  null,  87.25, 62.41],
     pcbagent:        [60.00, null,  73.30, 56.70, 66.70, 80.00, null,  null,  86.70, 83.30],
-    gamecraft:       [32.10, null,  null,  null,  30.65,  2.15, null,  null,  60.50, 50.50],
     netlistbench:    [69.80, 83.00, 75.62, 82.84, 90.56, 77.97, 68.95, 79.40, 75.60, 83.80],
     vhdlbench:       [70.90, 73.80, 71.84, 75.24, 72.33, 83.50, 86.50, 83.20, 84.50, 76.20],
     pluto:           [62.10, 64.70, 68.10, 68.10, 65.52, 68.10, 76.00, 72.30, 78.50, 72.40],
@@ -991,12 +1010,6 @@
     pcbbench:        [80.00, 72.17, 77.39, 47.83, 77.39, null,  null,  null,  86.96, 80.60],
     circuitsense:    [69.80, 52.07, 41.42, 26.04, 49.70, null,  null,  null,  60.36, 71.00],
     semibench:       [42.51, 29.94, 56.89, 52.10, 45.51, 67.66, 68.50, 66.40, 88.02, 49.70],
-    "sg-circuits":   [70.37, 63.89, 61.11, 73.15, 67.59, 73.15, 72.55, 67.86, 75.93, 72.22],
-    "sg-emfield":    [84.09, 82.95, 78.41, 86.36, 88.64, 85.23, 87.50, 86.67, 87.50, 86.36],
-    "sg-microelec":  [76.00, 70.00, 82.00, 78.00, 82.00, 82.00, 78.12, 79.31, 78.00, 84.00],
-    "sg-physics":    [63.93, 63.93, 63.93, 70.49, 72.13, 70.49, 85.37, 72.22, 65.57, 70.49],
-    hmmt:            [81.82, 57.58, 87.88, 87.88, 75.76, 90.91, 78.80, 90.00, 93.94, 87.90],
-    mmlupro:         [83.60, 83.50, 83.27, 87.20, 87.30, 88.40, null,  null,  88.90, 84.20],
     rule2drc:        [ 4.90,  5.80, 12.80, 16.10, 29.00, 34.60, 32.10, 44.30, 75.50, 48.30],
     verilogeval:     [77.80, 82.60, 81.35, 88.42, 77.81, 89.71, 50.50, 66.30, 94.20, 86.80],
     rtllm:           [65.10, 65.10, 76.74, 74.42, 72.09, 79.07, 78.00, 69.60, 79.10, 79.10],
@@ -1007,11 +1020,32 @@
   };
 
   const BENCHES = [
+    /* ---- PCB (board level) ---- */
+    { id: "cuabench", name: "Cua-Bench · KiCad", area: "PCB", n: 25, label: "25", unit: "KiCad tasks", target: "Computer-use agents on professional software, including KiCad schematic tasks.", href: "https://snorkel.ai/blog/cua-bench-benchmarking-computer-use-agents-on-professional-software/", from: "pcb", sub: "25 KiCad schematic tasks inside Cua-Bench" },
+    { id: "edabench", name: "EDA Bench", area: "PCB", n: null, label: "—", unit: "", target: "Functional failure modes of PCB-generating agents, scored by simulation plus ERC/DRC.", href: "https://openreview.net/forum?id=aKZbHRJpNo", from: "pcb", sub: "ICML 2026 workshop" },
+    { id: "hwebench-sch", name: "HWE-Bench · Schematic design", area: "PCB", n: null, label: "—", unit: "", target: "Board-level schematic netlist synthesis from functional specifications, checked by electrical rules and SPICE simulation.", href: "https://arxiv.org/abs/2603.18102", from: "pcb" },
+    { id: "omnisch", name: "OmniSch", area: "PCB", n: null, label: "—", unit: "", target: "Multimodal schematic diagram understanding and netlist graph construction.", href: "https://doi.org/10.1007/978-3-032-37044-0_38", from: "pcb", sub: "ECCV 2026" },
+    { id: "pcbagent", name: "PCB Agent", area: "PCB", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
+    { id: "pcbbench", name: "PCB-Bench", area: "PCB", n: null, label: "—", unit: "", target: "PCB placement and routing, plus multimodal design comprehension.", href: "https://openreview.net/forum?id=Q5QLu7XTWx", from: "both", sub: "ICLR 2026" },
+    { id: "pcbinnobench", name: "PCBInnoBench", area: "PCB", n: 372, label: "372", unit: "KiCad tasks", target: "Executable PCB design and upgrade on 23 real KiCad projects, verified by expert-calibrated validators.", href: "https://github.com/speder-eda/pcbinnobench", from: "pcb", sub: "71 board testbeds · two prompt conditions",
+      results: {
+        title: "Pass@1 · six agent configurations",
+        note: "Base prompt states the objective only; guided prompt adds an expert ECAD execution trajectory. 372 tasks, NeurIPS 2026 (Evaluations & Datasets).",
+        rows: [
+          { name: "Codex CLI · GPT-5.4 xhigh", base: 7.3, guided: 22.0 },
+          { name: "Claude Code · Claude Opus 4.6 xhigh", base: 4.8, guided: 18.8 },
+          { name: "ForgeCode · GPT-5.4", base: 6.7, guided: 15.9 },
+          { name: "ForgeCode · Claude Opus 4.6", base: 2.7, guided: 16.9 },
+          { name: "ForgeCode · Gemini 3.1 Pro", base: 5.9, guided: 12.9 },
+          { name: "ForgeCode · DeepSeek V4 Pro", base: 3.5, guided: 14.5 }
+        ]
+      } },
+    { id: "pcbworld", name: "PCBWorld", area: "PCB", n: null, label: "—", unit: "", target: "Engine-grounded PCB design automation environment for routing and placement agents.", href: "https://arxiv.org/abs/2607.05915", from: "pcb" },
+    { id: "rfschem", name: "RFSchemBench", area: "PCB", n: null, label: "—", unit: "", target: "Multimodal understanding of RF circuit schematics.", href: "https://huggingface.co/datasets/anonymous-submission042/RFSchemBench", from: "micius", sub: "NeurIPS 2026 D&B submission" },
+
     /* ---- Agentic ---- */
     { id: "semiagent", name: "Semiconductor Agent", area: "Agentic", n: null, label: "—", unit: "", target: "Agentic task solving across semiconductor engineering workflows.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
-    { id: "pcbagent", name: "PCB Agent", area: "Agentic", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
     { id: "chateda", name: "ChatEDA-Bench", area: "Agentic", n: 50, label: "50", unit: "tasks", target: "Full-flow execution and parameter tuning from natural-language requests.", href: "https://github.com/wuhy68/ChatEDA", from: "survey" },
-    { id: "gamecraft", name: "GameCraft-Bench", area: "Agentic", n: null, label: "—", unit: "", target: "Can agents build playable games end-to-end inside a real game engine?", href: null, from: "micius", sub: "GameCraft-Bench, arXiv:2606.17861" },
 
     /* ---- Coding ---- */
     { id: "archxbench", name: "ArchXBench", area: "Coding", n: 51, label: "51", unit: "designs", target: "RTL synthesis from complex architectural specifications.", href: "https://github.com/sureshpurini/ArchXBench", from: "both" },
@@ -1038,6 +1072,7 @@
     { id: "correctbench", name: "CorrectBench", area: "Verification", n: 156, label: "156", unit: "tasks", target: "Functional correctness of generated testbenches.", href: "https://github.com/AutoBench/CorrectBench", from: "survey" },
     { id: "meic", name: "MEIC debug set", area: "Verification", n: 178, label: "178", unit: "variants", target: "Functional debugging on RTLLM-derived faults.", href: "https://anonymous.4open.science/r/Verilog-Auto-Debug-6E7F/", from: "survey" },
     { id: "reflectbench", name: "ReflectBench / ReflectVDB", area: "Verification", n: 53, label: "53", unit: "designs", target: "System-level testbench generation and retrieval.", href: "https://gitee.com/sdu-aes-lab/reflectbench", from: "survey" },
+    { id: "hwebench-bug", name: "HWE-Bench · Bug repair", area: "Verification", n: null, label: "—", unit: "", target: "Repository-level RTL bug repair, mined from six open-source hardware projects and verified by simulation.", href: "https://arxiv.org/abs/2604.14709", from: "pcb" },
     { id: "rtlbenchmt", name: "RTL-BenchMT", area: "Verification", n: 47, label: "47", unit: "revised cases", target: "Executable RTL benchmark maintenance and provenance.", href: "https://github.com/hkust-zhiyao/RTL-BenchMT", from: "survey" },
     { id: "rtlfixer", name: "RTLFixer repair set", area: "Verification", n: 212, label: "212", unit: "programs", target: "Syntax and functional repair of corrupted RTL.", href: "https://github.com/NVlabs/RTLFixer", from: "survey" },
     { id: "rule2drc", name: "Rule2DRC", area: "Verification", n: null, label: "—", unit: "", target: "DRC script synthesis with execution-guided test generation.", href: null, from: "micius", sub: "Rule2DRC, PMLR v306" },
@@ -1047,16 +1082,11 @@
     /* ---- Vision ---- */
     { id: "chipgptv", name: "ChipGPT-V", area: "Vision", n: 33, label: "33", unit: "designs", target: "Multimodal Verilog generation and completion.", href: "https://github.com/aichipdesign/chipgptv", from: "survey" },
     { id: "circuitsense", name: "CircuitSense", area: "Vision", n: null, label: "—", unit: "", target: "Visual comprehension and symbolic reasoning over engineering designs.", href: null, from: "micius", sub: "CircuitSense, ICLR 2026" },
+    { id: "eeebench", name: "EEE-Bench", area: "Vision", n: null, label: "—", unit: "", target: "Multimodal electrical and electronics engineering questions spanning circuits, devices, and systems.", href: null, from: "pcb", sub: "CVPR 2025" },
     { id: "mmcircuiteval", name: "MMCircuitEval", area: "Vision", n: 3614, label: "3,614", unit: "QA pairs", target: "Multimodal circuit understanding and generation.", href: "https://github.com/cure-lab/MMCircuitEval", from: "survey" },
-    { id: "pcbbench", name: "PCB-Bench", area: "Vision", n: null, label: "—", unit: "", target: "PCB placement and routing tasks for multimodal models.", href: null, from: "micius", sub: "PCB-Bench, ICLR 2026" },
-    { id: "rfschem", name: "RFSchemBench", area: "Vision", n: null, label: "—", unit: "", target: "Multimodal understanding of RF circuit schematics.", href: "https://huggingface.co/datasets/anonymous-submission042/RFSchemBench", from: "micius", sub: "NeurIPS 2026 D&B submission" },
 
     /* ---- Knowledge ---- */
     { id: "semibench", name: "SemiBench", area: "Knowledge", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
-    { id: "sg-circuits", name: "SuperGPQA · Circuits", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Graduate-level circuits questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
-    { id: "sg-emfield", name: "SuperGPQA · Electromagnetics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Electromagnetic field questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
-    { id: "sg-microelec", name: "SuperGPQA · Microelectronics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Microelectronics questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
-    { id: "sg-physics", name: "SuperGPQA · Physics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Physics questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
 
     /* ---- HLS ---- */
     { id: "machsuite", name: "MachSuite", area: "HLS", n: 19, label: "19", unit: "benchmarks", target: "HLS generation, optimization, and design-space exploration.", href: "https://github.com/breagen/MachSuite", from: "survey" },
@@ -1069,14 +1099,10 @@
     { id: "mgverilog", name: "MG-Verilog", area: "Resources", n: 11000, label: ">11,000", unit: "samples", target: "Module- and repository-level Verilog modeling data.", href: "https://github.com/GATECH-EIC/mg-verilog", from: "survey" },
     { id: "mibench", name: "MiBench", area: "Resources", n: 35, label: "35", unit: "programs", target: "Processor verification with embedded workloads.", href: "https://vhosts.eecs.umich.edu/mibench/", from: "survey" },
     { id: "verithoughts", name: "VeriThoughts", area: "Resources", n: 291, label: "291", unit: "tasks", target: "Held-out evaluation of Verilog reasoning traces.", href: "https://huggingface.co/datasets/wilyub/VeriThoughtsBenchmark", from: "survey" },
-    { id: "vgen", name: "VGen / VeriGen", area: "Resources", n: 50000, label: "~50K + 70", unit: "files / textbooks", target: "Training and evaluation data for Verilog generation.", href: "https://github.com/shailja-thakur/VGen", from: "survey" },
-
-    /* ---- General ---- */
-    { id: "hmmt", name: "HMMT", area: "General", n: null, label: "—", unit: "problems", target: "Competition mathematics from the Harvard–MIT tournament.", href: "https://www.hmmt.org/", from: "micius", sub: "General reasoning reference" },
-    { id: "mmlupro", name: "MMLU-Pro", area: "General", n: null, label: "—", unit: "questions", target: "Broad, reasoning-heavy knowledge across disciplines.", href: null, from: "micius", sub: "General knowledge reference" }
+    { id: "vgen", name: "VGen / VeriGen", area: "Resources", n: 50000, label: "~50K + 70", unit: "files / textbooks", target: "Training and evaluation data for Verilog generation.", href: "https://github.com/shailja-thakur/VGen", from: "survey" }
   ];
 
-  const AREAS = ["Agentic", "Coding", "Verification", "Vision", "Knowledge", "HLS", "Resources", "General"];
+  const AREAS = ["PCB", "Agentic", "Coding", "Verification", "Vision", "Knowledge", "HLS", "Resources"];
   const AREA_RANK = Object.fromEntries(AREAS.map((a, i) => [a, i]));
 
   /* --------------------------------------------------------------- helpers */
@@ -1098,6 +1124,21 @@
     return best ? { value: best.v, model: MODELS[best.i] } : null;
   }
 
+  // Best guided Pass@1 for benchmarks reporting their own agent results.
+  function customBestOf(b) {
+    if (!b.results) return null;
+    let top = null;
+    b.results.rows.forEach((r) => { if (!top || r.guided > top.value) top = { value: r.guided, name: r.name.replace(/\s*xhigh$/, "") }; });
+    return top;
+  }
+
+  function topScoreOf(b) {
+    const m = bestOf(b);
+    if (m) return m.value;
+    const c = customBestOf(b);
+    return c ? c.value : null;
+  }
+
   function filtered() {
     const q = state.q.trim().toLowerCase();
     return BENCHES.filter((b) => {
@@ -1113,11 +1154,11 @@
         return b.n - a.n;
       }
       if (state.sort === "score") {
-        const ba = bestOf(a), bb = bestOf(b);
-        if (!ba && !bb) return a.name.localeCompare(b.name);
-        if (!ba) return 1;
-        if (!bb) return -1;
-        return bb.value - ba.value;
+        const ba = topScoreOf(a), bb = topScoreOf(b);
+        if (ba === null && bb === null) return a.name.localeCompare(b.name);
+        if (ba === null) return 1;
+        if (bb === null) return -1;
+        return bb - ba;
       }
       return (AREA_RANK[a.area] - AREA_RANK[b.area]) || a.name.localeCompare(b.name);
     });
@@ -1145,11 +1186,16 @@
       const scale = b.label === "—"
         ? '<span class="none">—</span>'
         : "<b>" + esc(b.label) + "</b>" + (b.unit ? "<span>" + esc(b.unit) + "</span>" : "");
+      const customBest = customBestOf(b);
       const bestCell = best
-        ? '<span class="best-model">' + esc(best.model.name) + "</span><span class=\"best-val\">" + pct(best.value) + "</span>"
-        : '<span class="none">—</span>';
+        ? '<span class="best-model">' + esc(best.model.name) + '</span><span class="best-val">' + pct(best.value) + "</span>"
+        : customBest
+          ? '<span class="best-model">' + esc(customBest.name) + ' †</span><span class="best-val">' + customBest.value.toFixed(1) + "</span>"
+          : '<span class="none">—</span>';
       const hasScores = !!scoreRow(b);
-      const expBtn = hasScores
+      const hasResults = !!b.results;
+      const canExpand = hasScores || hasResults;
+      const expBtn = canExpand
         ? '<button class="expbtn" type="button" aria-expanded="false" aria-label="Show scores for ' + esc(b.name) + '" data-target="x-' + esc(b.id) + '">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>'
         : "";
@@ -1175,6 +1221,19 @@
           '<span class="xp-src">Micius-Flash · arXiv:2611.10015</span></div>' +
           '<div class="scoregrid">' + lines + "</div>" +
           (missing ? '<p class="xp-note">' + missing + " of " + MODELS.length + " models were not evaluated on this benchmark.</p>" : "") +
+          "</div></td></tr>";
+      } else if (hasResults) {
+        const head = '<div class="resrow head"><span>Configuration</span><span class="num">Base</span><span class="num">Guided</span></div>';
+        const lines = b.results.rows.map((r) =>
+          '<div class="resrow"><span class="rname" title="' + esc(r.name) + '">' + esc(r.name) + "</span>" +
+          '<span class="rnum">' + r.base.toFixed(1) + "</span>" +
+          '<span class="rnum strong">' + r.guided.toFixed(1) + "</span></div>"
+        ).join("");
+        xrow = '<tr class="xrow" id="x-' + esc(b.id) + '" hidden><td colspan="7"><div class="xp">' +
+          '<div class="xp-head"><b>Pass@1</b><span class="xp-sub">base vs guided prompt</span>' +
+          '<span class="xp-src">PCBInnoBench · NeurIPS 2026</span></div>' +
+          '<div class="resgrid">' + head + lines + "</div>" +
+          '<p class="xp-note">' + esc(b.results.note) + "</p>" +
           "</div></td></tr>";
       }
 
