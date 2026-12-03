@@ -4148,9 +4148,12 @@
   }
 
   // rank of each lab inside one benchmark, taken from that benchmark's own table
+  // benchmarks that exist only inside the Micius-Flash evaluation
+  const MICIUS_NATIVE = ["semiagent", "semibench", "pcbagent", "rfschem"];
+
   function benchRanks(bid) {
     var p = PAPER[bid];
-    if (!p && SCORES[bid]) {
+    if (!p && SCORES[bid] && MICIUS_NATIVE.indexOf(bid) !== -1) {
       // benchmark introduced by the Micius-Flash evaluation: its own run is the only source
       var out0 = {},
           rows0 = MODELS.map(function (m, i) { return { model: m.name, v: SCORES[bid][i] }; })
@@ -4276,6 +4279,9 @@
       nodes.forEach(function (n, k) {
         var rk = n.rank[lab];
         if (!rk) return;
+        // a lab may only be plotted once one of its benchmarks has been published
+        var live = d.benches.some(function (b) { return b.date <= n.date + 1e-9 && b.labs[lab]; });
+        if (!live) return;
         pts.push([x(n.date), y(rk.rank)]);
         marks.push({ x: x(n.date), y: y(rk.rank), k: k });
       });
