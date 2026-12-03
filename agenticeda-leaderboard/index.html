@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic EDA Leaderboard</title>
+<meta name="description" content="A curated index of benchmarks and frontier-model results for agentic electronic design automation, compiled from the AgenticEDA survey and Micius-Flash." />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7a57'/%3E%3Cpath d='M9 22l7-13 7 13' stroke='%23fff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+<style>
+  /* ---------------- tokens ---------------- */
+  :root {
+    --bg: #fbfbfa;
+    --panel: #ffffff;
+    --ink: #101211;
+    --ink-2: #59615d;
+    --ink-3: #8b938f;
+    --line: #e6e7e3;
+    --line-2: #eff0ec;
+    --hover: #f7f8f5;
+    --accent: #0b7a57;
+    --accent-soft: rgba(11, 122, 87, 0.09);
+    --bar: rgba(11, 122, 87, 0.30);
+    --shadow: 0 1px 2px rgba(16, 18, 17, 0.04), 0 12px 32px rgba(16, 18, 17, 0.05);
+    --topbar-h: 60px;
+    --radius: 16px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0a0b0b;
+    --panel: #101212;
+    --ink: #f1f3f1;
+    --ink-2: #a3aca7;
+    --ink-3: #717b76;
+    --line: #222625;
+    --line-2: #1a1d1c;
+    --hover: #161918;
+    --accent: #5ad9ac;
+    --accent-soft: rgba(90, 217, 172, 0.10);
+    --bar: rgba(90, 217, 172, 0.34);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection { background: var(--accent-soft); }
+
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------------- top bar ---------------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: var(--topbar-h);
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+  }
+
+  .topbar-inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: -0.01em;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  [data-theme="dark"] .brand-mark { color: #06110d; }
+
+  .brand-name { font-weight: 600; }
+
+  .brand-sep { color: var(--ink-3); }
+
+  .brand-sub { color: var(--ink-2); }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.86rem;
+  }
+
+  .nav a {
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 7px 11px;
+    border-radius: 8px;
+    transition: color 0.16s ease, background 0.16s ease;
+  }
+
+  .nav a:hover { color: var(--ink); background: var(--hover); }
+
+  .iconbtn {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    margin-left: 6px;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .iconbtn:hover { color: var(--ink); border-color: var(--ink-3); background: var(--hover); }
+
+  .iconbtn svg { width: 15px; height: 15px; }
+
+  /* ---------------- hero ---------------- */
+  .hero { padding: 64px 0 36px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .eyebrow .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  h1 {
+    margin: 18px 0 0;
+    font-size: clamp(2.3rem, 5vw, 3.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  .lead {
+    margin-top: 16px;
+    max-width: 64ch;
+    color: var(--ink-2);
+    font-size: 1.02rem;
+    line-height: 1.62;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 34px;
+    border-top: 1px solid var(--line);
+  }
+
+  .stat {
+    padding: 20px 22px 4px 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .stat:last-child { border-right: 0; }
+
+  .stat b {
+    display: block;
+    font-size: 1.55rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78rem;
+    color: var(--ink-3);
+    letter-spacing: 0.01em;
+  }
+
+  /* ---------------- panel ---------------- */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 56px;
+  }
+
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .views {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    background: var(--line-2);
+    border-radius: 10px;
+  }
+
+  .views button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .views button[aria-selected="true"] {
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: 0 1px 2px rgba(16, 18, 17, 0.08);
+  }
+
+  [data-theme="dark"] .views button[aria-selected="true"] { box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+
+  .tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search svg {
+    position: absolute;
+    left: 10px;
+    width: 14px;
+    height: 14px;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+
+  .search input {
+    width: 230px;
+    padding: 8px 12px 8px 32px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--panel);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .search input::placeholder { color: var(--ink-3); }
+
+  .search input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  .search kbd {
+    position: absolute;
+    right: 8px;
+    font-family: inherit;
+    font-size: 0.68rem;
+    color: var(--ink-3);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+    pointer-events: none;
+  }
+
+  .search input:focus + kbd { display: none; }
+
+  select.sort {
+    appearance: none;
+    min-width: 178px;
+    padding: 8px 34px 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background-color: var(--panel);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%238b938f' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 12px 12px;
+    background-position: right 12px center;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+    outline: none;
+  }
+
+  select.sort:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  /* area chips */
+  .chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .chips::-webkit-scrollbar { display: none; }
+
+  .chipbtn {
+    appearance: none;
+    flex: none;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.8rem;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .chipbtn:hover { color: var(--ink); border-color: var(--ink-3); }
+
+  .chipbtn[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--panel);
+  }
+
+  /* ---------------- table ---------------- */
+  .tablewrap { overflow: visible; }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.9rem;
+  }
+
+  thead th {
+    position: sticky;
+    top: var(--topbar-h);
+    z-index: 3;
+    background: var(--panel);
+    text-align: left;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+
+  tbody td {
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line-2);
+    vertical-align: middle;
+  }
+
+  tbody tr.brow:hover { background: var(--hover); }
+
+  tbody tr.brow:hover .blink { opacity: 1; }
+
+  .rank {
+    width: 52px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.82rem;
+    text-align: right;
+    padding-right: 6px !important;
+  }
+
+  tr:nth-child(-n+3) > .rank { color: var(--ink-2); font-weight: 600; }
+
+  .bname { font-weight: 550; letter-spacing: -0.01em; }
+
+  .blink {
+    display: inline-block;
+    margin-left: 6px;
+    color: var(--ink-3);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity 0.16s ease, color 0.16s ease;
+  }
+
+  .blink:hover { color: var(--accent); }
+
+  .blink svg { width: 12px; height: 12px; vertical-align: -1px; }
+
+  .bsub {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  .chip::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.75;
+  }
+
+  .chip[data-area="Agentic"]      { color: #6d4bd8; background: rgba(109, 75, 216, 0.09); }
+  .chip[data-area="Coding"]       { color: #0b7a57; background: rgba(11, 122, 87, 0.09); }
+  .chip[data-area="Verification"] { color: #a8620a; background: rgba(168, 98, 10, 0.09); }
+  .chip[data-area="Vision"]       { color: #0e7490; background: rgba(14, 116, 144, 0.09); }
+  .chip[data-area="Knowledge"]    { color: #1d4ed8; background: rgba(29, 78, 216, 0.08); }
+  .chip[data-area="HLS"]          { color: #9d174d; background: rgba(157, 23, 77, 0.08); }
+  .chip[data-area="Resources"]    { color: #5b6360; background: rgba(91, 99, 96, 0.09); }
+  .chip[data-area="General"]      { color: #6b7280; background: rgba(107, 114, 128, 0.09); }
+
+  [data-theme="dark"] .chip[data-area="Agentic"]      { color: #b7a2ff; }
+  [data-theme="dark"] .chip[data-area="Coding"]       { color: #64e0b6; }
+  [data-theme="dark"] .chip[data-area="Verification"] { color: #f0b264; }
+  [data-theme="dark"] .chip[data-area="Vision"]       { color: #6fd0e6; }
+  [data-theme="dark"] .chip[data-area="Knowledge"]    { color: #97b4ff; }
+  [data-theme="dark"] .chip[data-area="HLS"]          { color: #f097bd; }
+  [data-theme="dark"] .chip[data-area="Resources"]    { color: #a8b1ad; }
+  [data-theme="dark"] .chip[data-area="General"]      { color: #b3bac4; }
+
+  .scale { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .scale b { font-weight: 600; }
+  .scale span { color: var(--ink-3); font-size: 0.78rem; margin-left: 3px; }
+
+  .target {
+    color: var(--ink-2);
+    font-size: 0.84rem;
+    line-height: 1.45;
+    max-width: 42ch;
+  }
+
+  .best { white-space: nowrap; }
+
+  .best-model {
+    display: inline-block;
+    width: 132px;
+    margin-right: 6px;
+    color: var(--ink-3);
+    font-size: 0.78rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+  }
+
+  .best-val {
+    display: inline-block;
+    min-width: 50px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .best-val.is-first { color: var(--accent); }
+
+  .none { color: var(--ink-3); }
+
+  .exp { width: 44px; text-align: right; }
+
+  .expbtn {
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .expbtn:hover { color: var(--ink); border-color: var(--line); background: var(--panel); }
+
+  .expbtn svg { width: 13px; height: 13px; transition: transform 0.2s ease; }
+
+  .expbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  /* expanded scores */
+  tr.xrow > td {
+    padding: 0;
+    background: var(--hover);
+    border-bottom: 1px solid var(--line-2);
+  }
+
+  .xp { padding: 16px 18px 20px 68px; }
+
+  .xp-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .xp-head b {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+
+  .xp-sub { font-size: 0.74rem; color: var(--ink-3); }
+
+  .xp-src { margin-left: auto; font-size: 0.74rem; color: var(--ink-3); }
+
+  .scoregrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 4px 28px;
+  }
+
+  .srow {
+    display: grid;
+    grid-template-columns: 132px 1fr 52px;
+    align-items: center;
+    gap: 10px;
+    padding: 3px 0;
+    font-size: 0.8rem;
+  }
+
+  .sname { color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .srow.is-top .sname { color: var(--ink); font-weight: 600; }
+
+  .sbar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .sbar i { display: block; height: 100%; background: var(--bar); border-radius: 999px; }
+
+  .srow.is-top .sbar i { background: var(--accent); }
+
+  .sval {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-2);
+  }
+
+  .srow.is-top .sval { color: var(--ink); font-weight: 600; }
+
+  .xp-note { margin-top: 12px; font-size: 0.74rem; color: var(--ink-3); }
+
+  /* models view */
+  .models-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); }
+
+  .switch { display: inline-flex; align-items: center; gap: 9px; font-size: 0.8rem; color: var(--ink-2); cursor: pointer; user-select: none; }
+
+  .switch input { position: absolute; opacity: 0; pointer-events: none; }
+
+  .track {
+    width: 32px; height: 18px; border-radius: 999px; background: var(--line);
+    border: 1px solid var(--line); position: relative; transition: background 0.18s ease, border-color 0.18s ease;
+  }
+
+  .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--ink-3); transition: transform 0.18s ease, background 0.18s ease;
+  }
+
+  .switch input:checked + .track { background: var(--accent-soft); border-color: var(--accent); }
+  .switch input:checked + .track::after { transform: translateX(14px); background: var(--accent); }
+  .switch input:focus-visible + .track { box-shadow: 0 0 0 3px var(--accent-soft); }
+
+  .model-name { font-weight: 600; letter-spacing: -0.01em; }
+
+  .org { display: block; font-size: 0.75rem; color: var(--ink-3); margin-top: 1px; }
+
+  #modelTable th:nth-child(2), #modelTable td:nth-child(2) { width: 52%; }
+  #modelTable th:nth-child(3), #modelTable td:nth-child(3) { width: 250px; }
+  #modelTable th:nth-child(4), #modelTable td:nth-child(4) { width: 210px; }
+
+  .mean { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+
+  .meanbar {
+    position: relative;
+    background-image: linear-gradient(to right, var(--bar) var(--w), transparent var(--w));
+    background-repeat: no-repeat;
+    background-size: 100% 3px;
+    background-position: 0 calc(100% - 8px);
+  }
+
+  .cov { color: var(--ink-3); font-size: 0.8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .cov b { color: var(--ink-2); font-weight: 600; }
+
+  .covbar {
+    display: block;
+    margin-top: 7px;
+    height: 3px;
+    width: 100%;
+    max-width: 120px;
+    border-radius: 999px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .covbar i { display: block; height: 100%; border-radius: 999px; background: var(--ink-3); opacity: 0.55; }
+
+  /* empty state */
+  .empty { padding: 56px 20px; text-align: center; color: var(--ink-3); font-size: 0.9rem; }
+
+  /* footnote */
+  .panel-note {
+    padding: 12px 18px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-size: 0.76rem;
+    line-height: 1.6;
+  }
+
+  .panel-note b { color: var(--ink-2); font-weight: 600; }
+
+  /* ---------------- citation ---------------- */
+  .cite {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+    overflow: hidden;
+    margin-bottom: 64px;
+  }
+
+  .cite-head {
+    padding: 26px 26px 0;
+  }
+
+  .cite-head h2 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .cite-head p {
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 0.9rem;
+    max-width: 70ch;
+  }
+
+  .cite-body { position: relative; padding: 18px 26px 26px; }
+
+  pre {
+    margin: 0;
+    padding: 18px 20px;
+    background: var(--line-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow-x: auto;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--ink);
+    tab-size: 2;
+  }
+
+  .copy {
+    position: absolute;
+    top: 26px;
+    right: 36px;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 0.74rem;
+    padding: 5px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .copy:hover { color: var(--ink); border-color: var(--ink-3); }
+  .copy.done { color: var(--accent); border-color: var(--accent); }
+
+  /* ---------------- footer ---------------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 40px;
+    color: var(--ink-3);
+    font-size: 0.8rem;
+  }
+
+  .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .foot-inner a { color: var(--ink-2); text-decoration: none; }
+  .foot-inner a:hover { color: var(--accent); }
+
+  .foot-links { display: flex; gap: 18px; }
+
+  .hide-sm { }
+
+  @media (max-width: 1080px) {
+    .target { display: none; }
+    thead th.target { display: none; }
+  }
+
+  @media (max-width: 860px) {
+    .hide-md { display: none; }
+    .xp { padding-left: 18px; }
+  }
+
+  @media (max-width: 680px) {
+    :root { --topbar-h: 56px; }
+    .wrap { padding: 0 18px; }
+    .hero { padding: 40px 0 26px; }
+    .lead { font-size: 0.96rem; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat { padding: 16px 16px 6px 0; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(3), .stat:nth-child(4) { border-top: 1px solid var(--line); }
+    .toolbar { padding: 12px; }
+    .search input { width: 100%; }
+    .tools { width: 100%; flex-direction: column; align-items: stretch; gap: 8px; }
+    .search { flex: none; }
+    select.sort { width: 100%; }
+    th.scale, td.scale { display: none; }
+    .brand-sub, .brand-sep { display: none; }
+    .nav a { padding: 6px 8px; }
+    .tablewrap { overflow-x: auto; }
+    thead th { position: static; }
+    thead th { padding: 10px 12px; }
+    tbody td { padding: 12px; }
+    .rank { width: 34px; padding-left: 12px !important; }
+    .best-model { display: block; width: auto; margin: 0 0 2px; }
+    .exp { width: 34px; }
+    .scoregrid { grid-template-columns: 1fr; }
+    .srow { grid-template-columns: 110px 1fr 46px; }
+    .cite-head, .cite-body { padding-left: 18px; padding-right: 18px; }
+    .copy { top: 22px; right: 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">AE</span>
+      <span class="brand-name">Agentic EDA</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-sub">Leaderboard</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/agenticeda/">Survey</a>
+      <a href="#citation">Citation</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark mode">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow"><span class="dot"></span>Agentic EDA · Benchmark Index</p>
+    <h1>Agentic EDA Leaderboard</h1>
+    <p class="lead">
+      A curated map of the benchmarks used to evaluate AI agents for electronic design automation —
+      what each suite measures, how large it is, and how today’s frontier models score on it.
+      Compiled from the AgenticEDA survey (TODAES) and the Micius-Flash engineering report.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>52</b><span>benchmark resources</span></div>
+      <div class="stat"><b>25</b><span>scored tasks</span></div>
+      <div class="stat"><b>10</b><span>frontier models</span></div>
+      <div class="stat"><b>8</b><span>capability areas</span></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Leaderboard">
+    <div class="toolbar">
+      <div class="views" role="tablist" aria-label="View">
+        <button type="button" role="tab" id="tab-bench" aria-selected="true" aria-controls="benchView">Benchmarks</button>
+        <button type="button" role="tab" id="tab-model" aria-selected="false" aria-controls="modelView">Models</button>
+      </div>
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="q" type="search" placeholder="Search benchmarks…" autocomplete="off" aria-label="Search benchmarks" />
+          <kbd>/</kbd>
+        </div>
+        <select class="sort" id="sort" aria-label="Sort benchmarks">
+          <option value="featured">Featured order</option>
+          <option value="name">Name A–Z</option>
+          <option value="size">Largest first</option>
+          <option value="score">Best score</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Filter by capability"></div>
+
+    <div id="benchView" role="tabpanel" aria-labelledby="tab-bench">
+      <div class="tablewrap">
+        <table id="benchTable">
+          <thead>
+            <tr>
+              <th scope="col" class="rank">#</th>
+              <th scope="col">Benchmark</th>
+              <th scope="col" class="hide-md">Area</th>
+              <th scope="col" class="scale">Scale</th>
+              <th scope="col" class="target">What it measures</th>
+              <th scope="col">Best score</th>
+              <th scope="col" class="exp" aria-label="Expand"></th>
+            </tr>
+          </thead>
+          <tbody id="benchBody"></tbody>
+        </table>
+      </div>
+      <p class="panel-note">
+        <b>Scale</b> follows each cited release and keeps the source’s native unit; “—” means the source does not
+        state a fixed size. <b>Best score</b> and expanded scores come from Micius-Flash
+        (arXiv:2611.10015, Nov 2026), evaluated at maximum reasoning effort (GPT-5.6 uses “xhigh”). “—” means the
+        model was not evaluated on that benchmark.
+      </p>
+    </div>
+
+    <div id="modelView" role="tabpanel" aria-labelledby="tab-model" hidden>
+      <div class="models-head">
+        <label class="switch">
+          <input type="checkbox" id="fair" />
+          <span class="track" aria-hidden="true"></span>
+          <span>Compare on shared tasks only</span>
+        </label>
+        <span class="cov" id="modelMeta"></span>
+      </div>
+      <div class="tablewrap">
+        <table id="modelTable">
+          <thead>
+            <tr>
+              <th scope="col" class="rank">#</th>
+              <th scope="col">Model</th>
+              <th scope="col">Mean score</th>
+              <th scope="col">Tasks reported</th>
+            </tr>
+          </thead>
+          <tbody id="modelBody"></tbody>
+        </table>
+      </div>
+      <p class="panel-note">
+        <b>Mean score</b> averages the percentages reported for each model over the tasks it was evaluated on.
+        Because coverage differs across models, enable <b>shared tasks only</b> to restrict the average to the
+        subset every model reports — the only strictly comparable view.
+      </p>
+    </div>
+  </section>
+
+  <section class="cite" id="citation">
+    <div class="cite-head">
+      <h2>Citation</h2>
+      <p>If you find this leaderboard useful for your research, please cite this survey as follows.</p>
+    </div>
+    <div class="cite-body">
+      <button class="copy" id="copyBtn" type="button">Copy</button>
+      <pre><code id="bib">@article{liu2026agenticeda,
+  title={Agentic Electronic Design Automation: A Handoff Perspective},
+  author={Liu, Jiawei and Han, Peiyi and Lu, Yuntao and Zheng, Su and Yan, Fengyu and Yu, Bei},
+  year={2026},
+  eprint={2606.19795},
+  archivePrefix={arXiv},
+  primaryClass={cs.SE},
+  url={https://arxiv.org/abs/2606.19795},
+}</code></pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Benchmark catalogue: AgenticEDA survey · Scores: Micius-Flash (arXiv:2611.10015) · Last updated Dec 2026</span>
+    <span class="foot-links">
+      <a href="/">Home</a>
+      <a href="/agenticeda/">Survey</a>
+      <a href="https://arxiv.org/abs/2606.19795">arXiv</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ data */
+
+  const MODELS = [
+    { id: "qwen",     name: "Qwen3.8-27B",       org: "Alibaba" },
+    { id: "muse",     name: "Muse Glimmer 30B",  org: "—" },
+    { id: "minimax",  name: "MiniMax-M3",        org: "MiniMax" },
+    { id: "hy3",      name: "Tencent Hy3",       org: "Tencent" },
+    { id: "kimi",     name: "Kimi K2.6",         org: "Moonshot AI" },
+    { id: "deepseek", name: "DeepSeek-V4-Pro",   org: "DeepSeek" },
+    { id: "gemini",   name: "Gemini 3.0 Flash",  org: "Google" },
+    { id: "claude",   name: "Claude Sonnet 5.0", org: "Anthropic" },
+    { id: "gpt",      name: "GPT-5.6 Sol",       org: "OpenAI" },
+    { id: "micius",   name: "Micius-Flash",      org: "Micius Team" }
+  ];
+
+  // Scores follow the MODELS order above; null = not evaluated.
+  const SCORES = {
+    semiagent:       [45.22, 28.80, 39.20, 33.80, 22.70, 57.29, null,  null,  87.25, 62.41],
+    pcbagent:        [60.00, null,  73.30, 56.70, 66.70, 80.00, null,  null,  86.70, 83.30],
+    gamecraft:       [32.10, null,  null,  null,  30.65,  2.15, null,  null,  60.50, 50.50],
+    netlistbench:    [69.80, 83.00, 75.62, 82.84, 90.56, 77.97, 68.95, 79.40, 75.60, 83.80],
+    vhdlbench:       [70.90, 73.80, 71.84, 75.24, 72.33, 83.50, 86.50, 83.20, 84.50, 76.20],
+    pluto:           [62.10, 64.70, 68.10, 68.10, 65.52, 68.10, 76.00, 72.30, 78.50, 72.40],
+    notsotiny:       [14.70, 12.70, 14.83, 14.49, 12.57, 17.36, null,  null,  18.80, 16.10],
+    chipbench:       [39.10, 39.90, 46.62, 50.38, 51.13, 50.38, 47.40, 57.00, 46.60, 50.40],
+    rfschem:         [66.80, 54.87, 54.56, null,  53.01, null,  null,  null,  50.84, 72.40],
+    pcbbench:        [80.00, 72.17, 77.39, 47.83, 77.39, null,  null,  null,  86.96, 80.60],
+    circuitsense:    [69.80, 52.07, 41.42, 26.04, 49.70, null,  null,  null,  60.36, 71.00],
+    semibench:       [42.51, 29.94, 56.89, 52.10, 45.51, 67.66, 68.50, 66.40, 88.02, 49.70],
+    "sg-circuits":   [70.37, 63.89, 61.11, 73.15, 67.59, 73.15, 72.55, 67.86, 75.93, 72.22],
+    "sg-emfield":    [84.09, 82.95, 78.41, 86.36, 88.64, 85.23, 87.50, 86.67, 87.50, 86.36],
+    "sg-microelec":  [76.00, 70.00, 82.00, 78.00, 82.00, 82.00, 78.12, 79.31, 78.00, 84.00],
+    "sg-physics":    [63.93, 63.93, 63.93, 70.49, 72.13, 70.49, 85.37, 72.22, 65.57, 70.49],
+    hmmt:            [81.82, 57.58, 87.88, 87.88, 75.76, 90.91, 78.80, 90.00, 93.94, 87.90],
+    mmlupro:         [83.60, 83.50, 83.27, 87.20, 87.30, 88.40, null,  null,  88.90, 84.20],
+    rule2drc:        [ 4.90,  5.80, 12.80, 16.10, 29.00, 34.60, 32.10, 44.30, 75.50, 48.30],
+    verilogeval:     [77.80, 82.60, 81.35, 88.42, 77.81, 89.71, 50.50, 66.30, 94.20, 86.80],
+    rtllm:           [65.10, 65.10, 76.74, 74.42, 72.09, 79.07, 78.00, 69.60, 79.10, 79.10],
+    archxbench:      [50.70, 56.30, 59.15, 64.79, 53.52, 66.20, 67.80, 82.60, 80.00, 53.50],
+    pyhdl:           [19.60, 49.80, 35.22, 41.47, 46.53, 53.67, 67.10, 60.60, 74.50, 65.80],
+    creativeval:     [71.70, 70.80, 71.67, 78.33, 72.50, 88.33, 84.40, 83.90, 94.10, 79.20],
+    cvdp:            [43.70, 39.40, 57.95, 59.60, 50.99, 57.28, 57.00, null,  65.80, 58.90]
+  };
+
+  const BENCHES = [
+    /* ---- Agentic ---- */
+    { id: "semiagent", name: "Semiconductor Agent", area: "Agentic", n: null, label: "—", unit: "", target: "Agentic task solving across semiconductor engineering workflows.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
+    { id: "pcbagent", name: "PCB Agent", area: "Agentic", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
+    { id: "chateda", name: "ChatEDA-Bench", area: "Agentic", n: 50, label: "50", unit: "tasks", target: "Full-flow execution and parameter tuning from natural-language requests.", href: "https://github.com/wuhy68/ChatEDA", from: "survey" },
+    { id: "gamecraft", name: "GameCraft-Bench", area: "Agentic", n: null, label: "—", unit: "", target: "Can agents build playable games end-to-end inside a real game engine?", href: null, from: "micius", sub: "GameCraft-Bench, arXiv:2606.17861" },
+
+    /* ---- Coding ---- */
+    { id: "archxbench", name: "ArchXBench", area: "Coding", n: 51, label: "51", unit: "designs", target: "RTL synthesis from complex architectural specifications.", href: "https://github.com/sureshpurini/ArchXBench", from: "both" },
+    { id: "chipbench", name: "ChipBench", area: "Coding", n: null, label: "—", unit: "", target: "AI-aided chip design tasks, from specification to implementation.", href: null, from: "micius", sub: "ChipBench, arXiv:2601.21448" },
+    { id: "creativeval", name: "CreativEval", area: "Coding", n: 120, label: "120", unit: "prompts", target: "RTL correctness under underspecified, creative prompts.", href: "https://github.com/matthewdelorenzo/CreativEval", from: "both" },
+    { id: "cvdp", name: "CVDP", area: "Coding", n: 783, label: "783", unit: "problems", target: "RTL generation, verification, debugging, and QA across design problems.", href: "https://github.com/NVlabs/cvdp_benchmark", from: "both", sub: "Scored on the CVDP-static split" },
+    { id: "genben", name: "GenBen", area: "Coding", n: 324, label: "324", unit: "tests", target: "RTL generation from executable natural-language specifications.", href: "https://github.com/ChatDesignVerification/GenBen", from: "survey" },
+    { id: "netlistbench", name: "NetlistBench", area: "Coding", n: null, label: "—", unit: "", target: "Reliability of LLMs in SPICE netlist recognition and manipulation.", href: null, from: "micius", sub: "NetlistBench, arXiv:2608.12197" },
+    { id: "notsotiny", name: "NotSoTiny", area: "Coding", n: null, label: "—", unit: "", target: "Large, living benchmark for RTL code generation.", href: null, from: "micius", sub: "NotSoTiny, DAC 2026" },
+    { id: "picbench", name: "PICBench", area: "Coding", n: 24, label: "24", unit: "problems", target: "Photonic netlist construction and simulation.", href: "https://github.com/PICDA/PICBench", from: "survey" },
+    { id: "pluto", name: "Pluto", area: "Coding", n: null, label: "—", unit: "", target: "Efficiency of LLM-generated hardware code.", href: null, from: "micius", sub: "Pluto, arXiv:2510.14756" },
+    { id: "pyhdl", name: "PyHDL-Eval", area: "Coding", n: 168, label: "168", unit: "problems", target: "Executable generation through Python-embedded hardware DSLs.", href: "https://github.com/cornell-brg/pyhdl-eval", from: "both" },
+    { id: "realbench", name: "RealBench", area: "Coding", n: 64, label: "60+4", unit: "tasks", target: "RTL generation for production-style IP.", href: "https://github.com/IPRC-DIP/RealBench", from: "survey" },
+    { id: "resbench", name: "ResBench", area: "Coding", n: 56, label: "56", unit: "problems", target: "RTL correctness and FPGA resource use.", href: "https://github.com/jultrishyyy/ResBench", from: "survey" },
+    { id: "rtllm", name: "RTLLM v1.1 / v2", area: "Coding", n: 50, label: "29 / 50", unit: "designs", target: "RTL correctness and post-synthesis PPA.", href: "https://github.com/hkust-zhiyao/RTLLM", from: "both", sub: "Scored on v2" },
+    { id: "rtlrepo", name: "RTL-Repo", area: "Coding", n: 4000, label: ">4,000", unit: "samples", target: "Repository-context RTL generation and completion.", href: "https://github.com/AUCOHL/RTL-Repo", from: "survey" },
+    { id: "verilogeval", name: "VerilogEval v1 / v2", area: "Coding", n: 156, label: "156 / 156", unit: "problems", target: "Syntax and functional correctness of generated RTL.", href: "https://github.com/NVlabs/verilog-eval", from: "both", sub: "Scored on v2" },
+    { id: "vhdlbench", name: "VHDLBench", area: "Coding", n: null, label: "—", unit: "", target: "VHDL code generation from specifications.", href: null, from: "micius", sub: "VHDLSsuite, arXiv:2606.13735" },
+
+    /* ---- Verification ---- */
+    { id: "asserteval", name: "AssertEval / AssertLLM", area: "Verification", n: 18, label: "18", unit: "designs", target: "Assertion generation from natural-language specifications.", href: "https://github.com/hkust-zhiyao/AssertLLM", from: "survey" },
+    { id: "autobench", name: "AutoBench", area: "Verification", n: 156, label: "156", unit: "tasks", target: "Generated-testbench correctness at Eval0–Eval2 levels.", href: "https://github.com/AutoBench/AutoBench", from: "survey" },
+    { id: "confibench", name: "ConfiBench", area: "Verification", n: 156, label: "156", unit: "tasks", target: "Confidence-guided testbench generation.", href: "https://github.com/AutoBench/ConfiBench", from: "survey" },
+    { id: "correctbench", name: "CorrectBench", area: "Verification", n: 156, label: "156", unit: "tasks", target: "Functional correctness of generated testbenches.", href: "https://github.com/AutoBench/CorrectBench", from: "survey" },
+    { id: "meic", name: "MEIC debug set", area: "Verification", n: 178, label: "178", unit: "variants", target: "Functional debugging on RTLLM-derived faults.", href: "https://anonymous.4open.science/r/Verilog-Auto-Debug-6E7F/", from: "survey" },
+    { id: "reflectbench", name: "ReflectBench / ReflectVDB", area: "Verification", n: 53, label: "53", unit: "designs", target: "System-level testbench generation and retrieval.", href: "https://gitee.com/sdu-aes-lab/reflectbench", from: "survey" },
+    { id: "rtlbenchmt", name: "RTL-BenchMT", area: "Verification", n: 47, label: "47", unit: "revised cases", target: "Executable RTL benchmark maintenance and provenance.", href: "https://github.com/hkust-zhiyao/RTL-BenchMT", from: "survey" },
+    { id: "rtlfixer", name: "RTLFixer repair set", area: "Verification", n: 212, label: "212", unit: "programs", target: "Syntax and functional repair of corrupted RTL.", href: "https://github.com/NVlabs/RTLFixer", from: "survey" },
+    { id: "rule2drc", name: "Rule2DRC", area: "Verification", n: null, label: "—", unit: "", target: "DRC script synthesis with execution-guided test generation.", href: null, from: "micius", sub: "Rule2DRC, PMLR v306" },
+    { id: "sdcbench", name: "SDCBench / LLM4SDC", area: "Verification", n: 22, label: "22", unit: "designs", target: "SDC generation from specification, RTL, and testbench.", href: "https://github.com/PiyiHan/LLM4DC", from: "survey" },
+    { id: "verifllmbench", name: "VerifLLMBench", area: "Verification", n: 30, label: "30", unit: "DUTs", target: "Functional correctness of RTL-conditioned testbenches.", href: "https://github.com/uma-ece-sartorilabs/Verif-LLM", from: "survey" },
+
+    /* ---- Vision ---- */
+    { id: "chipgptv", name: "ChipGPT-V", area: "Vision", n: 33, label: "33", unit: "designs", target: "Multimodal Verilog generation and completion.", href: "https://github.com/aichipdesign/chipgptv", from: "survey" },
+    { id: "circuitsense", name: "CircuitSense", area: "Vision", n: null, label: "—", unit: "", target: "Visual comprehension and symbolic reasoning over engineering designs.", href: null, from: "micius", sub: "CircuitSense, ICLR 2026" },
+    { id: "mmcircuiteval", name: "MMCircuitEval", area: "Vision", n: 3614, label: "3,614", unit: "QA pairs", target: "Multimodal circuit understanding and generation.", href: "https://github.com/cure-lab/MMCircuitEval", from: "survey" },
+    { id: "pcbbench", name: "PCB-Bench", area: "Vision", n: null, label: "—", unit: "", target: "PCB placement and routing tasks for multimodal models.", href: null, from: "micius", sub: "PCB-Bench, ICLR 2026" },
+    { id: "rfschem", name: "RFSchemBench", area: "Vision", n: null, label: "—", unit: "", target: "Multimodal understanding of RF circuit schematics.", href: "https://huggingface.co/datasets/anonymous-submission042/RFSchemBench", from: "micius", sub: "NeurIPS 2026 D&B submission" },
+
+    /* ---- Knowledge ---- */
+    { id: "semibench", name: "SemiBench", area: "Knowledge", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, from: "micius", sub: "Introduced in Micius-Flash" },
+    { id: "sg-circuits", name: "SuperGPQA · Circuits", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Graduate-level circuits questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
+    { id: "sg-emfield", name: "SuperGPQA · Electromagnetics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Electromagnetic field questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
+    { id: "sg-microelec", name: "SuperGPQA · Microelectronics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Microelectronics questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
+    { id: "sg-physics", name: "SuperGPQA · Physics", area: "Knowledge", n: null, label: "—", unit: "questions", target: "Physics questions (SuperGPQA subset).", href: null, from: "micius", sub: "SuperGPQA, NeurIPS 2025" },
+
+    /* ---- HLS ---- */
+    { id: "machsuite", name: "MachSuite", area: "HLS", n: 19, label: "19", unit: "benchmarks", target: "HLS generation, optimization, and design-space exploration.", href: "https://github.com/breagen/MachSuite", from: "survey" },
+    { id: "polybench", name: "PolyBench/C", area: "HLS", n: 30, label: "30", unit: "kernels", target: "Numerical-kernel optimization and design-space exploration.", href: "https://web.cse.ohio-state.edu/~pouchet.2/software/polybench/", from: "survey" },
+    { id: "s2cbench", name: "S2CBench v2.2", area: "HLS", n: 20, label: "20", unit: "programs", target: "High-level synthesis of SystemC designs.", href: "https://sourceforge.net/projects/s2cbench/files/", from: "survey" },
+
+    /* ---- Resources ---- */
+    { id: "coremark", name: "CoreMark", area: "Resources", n: 1, label: "1", unit: "program", target: "Processor verification with a standard embedded workload.", href: "https://github.com/eembc/coremark", from: "survey" },
+    { id: "embench", name: "Embench IoT 2.0", area: "Resources", n: 19, label: "19", unit: "benchmarks", target: "Processor verification with embedded workloads.", href: "https://github.com/embench/embench-iot", from: "survey" },
+    { id: "mgverilog", name: "MG-Verilog", area: "Resources", n: 11000, label: ">11,000", unit: "samples", target: "Module- and repository-level Verilog modeling data.", href: "https://github.com/GATECH-EIC/mg-verilog", from: "survey" },
+    { id: "mibench", name: "MiBench", area: "Resources", n: 35, label: "35", unit: "programs", target: "Processor verification with embedded workloads.", href: "https://vhosts.eecs.umich.edu/mibench/", from: "survey" },
+    { id: "verithoughts", name: "VeriThoughts", area: "Resources", n: 291, label: "291", unit: "tasks", target: "Held-out evaluation of Verilog reasoning traces.", href: "https://huggingface.co/datasets/wilyub/VeriThoughtsBenchmark", from: "survey" },
+    { id: "vgen", name: "VGen / VeriGen", area: "Resources", n: 50000, label: "~50K + 70", unit: "files / textbooks", target: "Training and evaluation data for Verilog generation.", href: "https://github.com/shailja-thakur/VGen", from: "survey" },
+
+    /* ---- General ---- */
+    { id: "hmmt", name: "HMMT", area: "General", n: null, label: "—", unit: "problems", target: "Competition mathematics from the Harvard–MIT tournament.", href: "https://www.hmmt.org/", from: "micius", sub: "General reasoning reference" },
+    { id: "mmlupro", name: "MMLU-Pro", area: "General", n: null, label: "—", unit: "questions", target: "Broad, reasoning-heavy knowledge across disciplines.", href: null, from: "micius", sub: "General knowledge reference" }
+  ];
+
+  const AREAS = ["Agentic", "Coding", "Verification", "Vision", "Knowledge", "HLS", "Resources", "General"];
+  const AREA_RANK = Object.fromEntries(AREAS.map((a, i) => [a, i]));
+
+  /* --------------------------------------------------------------- helpers */
+
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pct = (v) => v.toFixed(2);
+  const fmt = (v) => (v >= 1000 ? v.toLocaleString("en-US") : String(v));
+
+  const state = { view: "bench", area: "All", q: "", sort: "featured", fair: false };
+
+  function scoreRow(bench) { return SCORES[bench.id] || null; }
+
+  function bestOf(bench) {
+    const row = scoreRow(bench);
+    if (!row) return null;
+    let best = null;
+    row.forEach((v, i) => { if (v !== null && (best === null || v > best.v)) best = { v, i }; });
+    return best ? { value: best.v, model: MODELS[best.i] } : null;
+  }
+
+  function filtered() {
+    const q = state.q.trim().toLowerCase();
+    return BENCHES.filter((b) => {
+      if (state.area !== "All" && b.area !== state.area) return false;
+      if (!q) return true;
+      return (b.name + " " + b.area + " " + b.target).toLowerCase().includes(q);
+    }).sort((a, b) => {
+      if (state.sort === "name") return a.name.localeCompare(b.name);
+      if (state.sort === "size") {
+        if (a.n === null && b.n === null) return a.name.localeCompare(b.name);
+        if (a.n === null) return 1;
+        if (b.n === null) return -1;
+        return b.n - a.n;
+      }
+      if (state.sort === "score") {
+        const ba = bestOf(a), bb = bestOf(b);
+        if (!ba && !bb) return a.name.localeCompare(b.name);
+        if (!ba) return 1;
+        if (!bb) return -1;
+        return bb.value - ba.value;
+      }
+      return (AREA_RANK[a.area] - AREA_RANK[b.area]) || a.name.localeCompare(b.name);
+    });
+  }
+
+  /* ------------------------------------------------------------ benchmarks */
+
+  function renderBench() {
+    const rows = filtered();
+    const body = $("#benchBody");
+
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7" class="empty">No benchmarks match this filter.</td></tr>';
+      return;
+    }
+
+    const html = rows.map((b, idx) => {
+      const rank = String(idx + 1).padStart(2, "0");
+      const best = bestOf(b);
+      const link = b.href
+        ? '<a class="blink" href="' + esc(b.href) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(b.name) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>'
+        : "";
+      const sub = b.sub ? '<span class="bsub">' + esc(b.sub) + "</span>" : "";
+      const scale = b.label === "—"
+        ? '<span class="none">—</span>'
+        : "<b>" + esc(b.label) + "</b>" + (b.unit ? "<span>" + esc(b.unit) + "</span>" : "");
+      const bestCell = best
+        ? '<span class="best-model">' + esc(best.model.name) + "</span><span class=\"best-val\">" + pct(best.value) + "</span>"
+        : '<span class="none">—</span>';
+      const hasScores = !!scoreRow(b);
+      const expBtn = hasScores
+        ? '<button class="expbtn" type="button" aria-expanded="false" aria-label="Show scores for ' + esc(b.name) + '" data-target="x-' + esc(b.id) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>'
+        : "";
+
+      let xrow = "";
+      if (hasScores) {
+        const row = scoreRow(b);
+        const entries = row
+          .map((v, i) => ({ v, m: MODELS[i] }))
+          .filter((e) => e.v !== null)
+          .sort((a, b2) => b2.v - a.v);
+        const missing = MODELS.length - entries.length;
+        const top = entries.length ? entries[0].v : null;
+        const lines = entries.map((e) => {
+          const isTop = e.v === top;
+          return '<div class="srow' + (isTop ? " is-top" : "") + '">' +
+            '<span class="sname" title="' + esc(e.m.name) + '">' + esc(e.m.name) + "</span>" +
+            '<span class="sbar"><i style="width:' + Math.max(2, e.v) + '%"></i></span>' +
+            '<span class="sval">' + pct(e.v) + "</span></div>";
+        }).join("");
+        xrow = '<tr class="xrow" id="x-' + esc(b.id) + '" hidden><td colspan="7"><div class="xp">' +
+          '<div class="xp-head"><b>Scores</b>' + (b.sub ? '<span class="xp-sub">' + esc(b.sub) + "</span>" : "") +
+          '<span class="xp-src">Micius-Flash · arXiv:2611.10015</span></div>' +
+          '<div class="scoregrid">' + lines + "</div>" +
+          (missing ? '<p class="xp-note">' + missing + " of " + MODELS.length + " models were not evaluated on this benchmark.</p>" : "") +
+          "</div></td></tr>";
+      }
+
+      return '<tr class="brow">' +
+        '<td class="rank">' + rank + "</td>" +
+        '<td><span class="bname">' + esc(b.name) + "</span>" + link + sub + "</td>" +
+        '<td class="hide-md"><span class="chip" data-area="' + esc(b.area) + '">' + esc(b.area) + "</span></td>" +
+        '<td class="scale">' + scale + "</td>" +
+        '<td class="target">' + esc(b.target) + "</td>" +
+        "<td class=\"best\">" + bestCell + "</td>" +
+        '<td class="exp">' + expBtn + "</td>" +
+        "</tr>" + xrow;
+    }).join("");
+
+    body.innerHTML = html;
+  }
+
+  function renderChips() {
+    const counts = { All: BENCHES.length };
+    AREAS.forEach((a) => { counts[a] = BENCHES.filter((b) => b.area === a).length; });
+    const el = document.getElementById("chips");
+    el.innerHTML = ["All"].concat(AREAS).map((a) =>
+      '<button type="button" class="chipbtn" data-area="' + a + '" aria-pressed="' + (state.area === a) + '">' +
+      esc(a) + (state.area === a ? "" : ' <span style="opacity:.5">' + counts[a] + "</span>") +
+      "</button>"
+    ).join("");
+  }
+
+  /* ---------------------------------------------------------------- models */
+
+  function modelStats(fair) {
+    const tasks = Object.keys(SCORES);
+    const shared = tasks.filter((t) => SCORES[t].every((v) => v !== null));
+    return MODELS.map((m, i) => {
+      const values = tasks.map((t) => SCORES[t][i]).filter((v) => v !== null);
+      const used = fair ? shared.map((t) => SCORES[t][i]) : values;
+      const mean = used.reduce((s, v) => s + v, 0) / used.length;
+      return { m, i, mean, n: used.length, total: tasks.length };
+    }).sort((a, b) => b.mean - a.mean);
+  }
+
+  function renderModels() {
+    const stats = modelStats(state.fair);
+    const body = document.getElementById("modelBody");
+    const maxMean = stats[0].mean;
+    body.innerHTML = stats.map((s, idx) => {
+      const w = (s.mean / maxMean) * 100;
+      return '<tr class="brow">' +
+        '<td class="rank">' + String(idx + 1).padStart(2, "0") + "</td>" +
+        '<td><span class="model-name">' + esc(s.m.name) + "</span><span class=\"org\">" + esc(s.m.org) + "</span></td>" +
+        '<td class="mean meanbar" style="--w:' + w.toFixed(1) + '%">' + pct(s.mean) + "</td>" +
+        '<td class="cov"><span><b>' + s.n + "</b> / " + s.total + "</span>" +
+        '<span class="covbar"><i style="width:' + ((s.n / s.total) * 100).toFixed(0) + '%"></i></span></td>' +
+        "</tr>";
+    }).join("");
+
+    const tasks = Object.keys(SCORES);
+    const shared = tasks.filter((t) => SCORES[t].every((v) => v !== null));
+    document.getElementById("modelMeta").textContent = state.fair
+      ? shared.length + " shared tasks"
+      : tasks.length + " tasks · " + MODELS.length + " models";
+  }
+
+  /* ---------------------------------------------------------------- events */
+
+  document.getElementById("chips").addEventListener("click", (e) => {
+    const btn = e.target.closest(".chipbtn");
+    if (!btn) return;
+    state.area = btn.dataset.area;
+    renderChips();
+    renderBench();
+  });
+
+  document.getElementById("q").addEventListener("input", (e) => {
+    state.q = e.target.value;
+    renderBench();
+  });
+
+  document.getElementById("sort").addEventListener("change", (e) => {
+    state.sort = e.target.value;
+    renderBench();
+  });
+
+  document.getElementById("benchBody").addEventListener("click", (e) => {
+    const btn = e.target.closest(".expbtn");
+    if (!btn) return;
+    const row = document.getElementById(btn.dataset.target);
+    if (!row) return;
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    row.hidden = open;
+  });
+
+  const tabs = [document.getElementById("tab-bench"), document.getElementById("tab-model")];
+  function setView(view) {
+    state.view = view;
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.view === view)));
+    document.getElementById("benchView").hidden = view !== "bench";
+    document.getElementById("modelView").hidden = view !== "models";
+    document.getElementById("chips").hidden = view !== "bench";
+    document.querySelector(".tools").hidden = view !== "bench";
+    if (view === "models") renderModels();
+  }
+  document.getElementById("tab-bench").dataset.view = "bench";
+  document.getElementById("tab-model").dataset.view = "models";
+  tabs.forEach((t) => t.addEventListener("click", () => setView(t.dataset.view)));
+
+  document.getElementById("fair").addEventListener("change", (e) => {
+    state.fair = e.target.checked;
+    renderModels();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+      e.preventDefault();
+      document.getElementById("q").focus();
+    }
+  });
+
+  /* ----------------------------------------------------------------- theme */
+
+  const root = document.documentElement;
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const dark = theme === "dark";
+    document.getElementById("themeIcon").innerHTML = dark
+      ? '<path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"></path>'
+      : '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+    try { localStorage.setItem("aeb-theme", theme); } catch (err) { /* ignore */ }
+  }
+
+  let stored = null;
+  try { stored = localStorage.getItem("aeb-theme"); } catch (err) { /* ignore */ }
+  const themeParam = new URLSearchParams(window.location.search).get("theme");
+  applyTheme(themeParam === "dark" || themeParam === "light" ? themeParam : (stored || (mq.matches ? "dark" : "light")));
+
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  /* ------------------------------------------------------------------ copy */
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const text = document.getElementById("bib").textContent;
+    const btn = document.getElementById("copyBtn");
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+    }
+    btn.textContent = "Copied";
+    btn.classList.add("done");
+    setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1800);
+  });
+
+  /* ------------------------------------------------------------------ init */
+
+  renderChips();
+  renderBench();
+  if (new URLSearchParams(window.location.search).get("view") === "models") setView("models");
+
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
+  }
+})();
+</script>
+</body>
+</html>
