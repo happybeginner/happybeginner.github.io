@@ -168,6 +168,30 @@
   }
   .seg button.is-active { background: var(--paper); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(20, 23, 28, 0.09); }
 
+  /* trends */
+  .trend {
+    border: 1px solid var(--line); background: var(--paper); border-radius: 16px;
+    box-shadow: var(--shadow); padding: 18px 20px 10px; margin-bottom: 24px;
+  }
+  .trend-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+  .trend-title { font-family: var(--serif); font-size: 22px; letter-spacing: -0.01em; }
+  .trend-sub { margin-top: 4px; font-size: 12px; color: var(--ink-3); }
+  .trend-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11.5px; color: var(--ink-2); }
+  .trend-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .trend-legend i { width: 16px; height: 3px; border-radius: 2px; display: inline-block; }
+  .trend-plot { margin-top: 8px; }
+  .trend-plot svg { display: block; width: 100%; height: auto; overflow: hidden; }
+  .tl-line { fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+    stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+    animation: draw 2.4s cubic-bezier(.4,0,.2,1) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .tl-dot { opacity: 0; animation: fadein .4s ease forwards; animation-delay: 2.2s; }
+  .tl-label { font-size: 11px; fill: var(--ink-2); opacity: 0; animation: fadein .4s ease forwards; animation-delay: 2.35s; }
+  .tl-year { font-size: 10.5px; fill: var(--ink-4); }
+  .tl-grid { stroke: #f0eee8; stroke-width: 1; }
+  .tl-axis { font-size: 10px; fill: var(--ink-4); }
+  @keyframes fadein { to { opacity: 1; } }
+
   /* highlight cards */
   .cards:empty { display: none; border: 0; padding: 0; margin: 0; }
   .cards {
@@ -564,6 +588,17 @@
           <button type="button" role="tab" aria-selected="false" data-seg="labs">Labs</button>
         </div>
       </div>
+
+      <section class="trend" id="trend" hidden aria-label="Leaderboard trends">
+        <div class="trend-head">
+          <div>
+            <div class="trend-title">Leaderboard trends</div>
+            <div class="trend-sub" id="trendSub"></div>
+          </div>
+          <div class="trend-legend" id="trendLegend"></div>
+        </div>
+        <div class="trend-plot" id="trendPlot"></div>
+      </section>
 
       <section class="cards" id="cards" aria-label="Highlights"></section>
 
@@ -3998,6 +4033,151 @@
     })).sort((a, b) => b.mean - a.mean);
   }
 
+  /* ---------------------------------------------------------------- trends */
+
+  // Benchmark release year, used as the time axis of the trend chart.
+  const YEAR = {
+    rtlfixer: 2024, meic: 2024, autobench: 2024, pyhdl: 2024, rtllm: 2024,
+    chateda: 2024, chipgptv: 2024, rtlrepo: 2024, creativeval: 2024,
+    archxbench: 2025, genben: 2025, realbench: 2025, verifllmbench: 2025,
+    asserteval: 2025, pluto: 2025, cvdp: 2025, mmcircuiteval: 2025,
+    eeebench: 2025, picbench: 2025, resbench: 2025,
+    netlistbench: 2026, chipbench: 2026, vhdlbench: 2026, rule2drc: 2026,
+    pcbbench: 2026, omnisch: 2026, pcbworld: 2026, edabench: 2026,
+    hwebench_sch: 2026, "hwebench-sch": 2026, "hwebench-bug": 2026,
+    rtlbenchmt: 2026, sdcbench: 2026, circuitsense: 2026, reflectbench: 2026,
+    pcbinnobench: 2026
+  };
+
+  const LAB_RULES = [
+    [/^(claude|anthropic)/i, "Anthropic"],
+    [/^(gpt|openai|o1|o3|o4)/i, "OpenAI"],
+    [/^(gemini|palm)/i, "Google"],
+    [/^(llama|meta)/i, "Meta"],
+    [/^deepseek/i, "DeepSeek"],
+    [/^(qwen|qwq)/i, "Alibaba"],
+    [/^kimi|moonshot/i, "Moonshot AI"],
+    [/^(glm|chatglm)/i, "Zhipu"],
+    [/^(mistral|mixtral|ministral|codestral)/i, "Mistral"],
+    [/^(internlm|internvl)/i, "Shanghai AI Lab"],
+    [/^minicpm/i, "OpenBMB"],
+    [/^yi/i, "01.AI"],
+    [/^(blip|instructblip)/i, "Salesforce"],
+    [/^kosmos/i, "Microsoft"],
+    [/^phi/i, "Microsoft"],
+    [/^grok/i, "xAI"],
+    [/^reka/i, "Reka"],
+    [/^sphinx/i, "Sphinx"],
+    [/^glm-?4v/i, "Zhipu"]
+  ];
+
+  function labOf(name) {
+    var n = String(name || "").trim();
+    for (var i = 0; i < LAB_RULES.length; i++) if (LAB_RULES[i][0].test(n)) return LAB_RULES[i][1];
+    return null;
+  }
+
+  const TREND_COLORS = ["#1d4ed8", "#d97757", "#0f766e", "#7c3aed", "#b45309", "#0e7490"];
+
+  function trendData() {
+    var steps = [];
+    BENCHES.filter(function (b) { return PAPER[b.id] && paperIsTable(PAPER[b.id]) && YEAR[b.id]; })
+      .sort(function (a, c) { return YEAR[a.id] - YEAR[c.id] || a.id.localeCompare(c.id); })
+      .forEach(function (b) {
+        var p = PAPER[b.id];
+        var ranked = p.rows.map(function (r) { return { model: r.model, v: r.values[0] }; })
+          .filter(function (r) { return typeof r.v === "number"; })
+          .sort(function (x, y) { return y.v - x.v; });
+        var ranks = {};
+        ranked.forEach(function (r) { var lab = labOf(r.model); if (lab) ranks[lab] = ranked.indexOf(r) + 1; });
+        steps.push({ id: b.id, year: YEAR[b.id], ranks: ranks });
+      });
+
+    var seen = {};
+    var series = {};
+    steps.forEach(function (st) {
+      Object.keys(st.ranks).forEach(function (lab) { seen[lab] = []; });
+      Object.keys(seen).forEach(function (lab) {
+        if (st.ranks[lab] !== undefined) seen[lab].push(st.ranks[lab]);
+        var arr = seen[lab];
+        var mean = arr.length ? arr.reduce(function (x, y) { return x + y; }, 0) / arr.length : null;
+        (series[lab] = series[lab] || []).push(mean);
+      });
+    });
+    return { steps: steps, series: series };
+  }
+
+  function renderTrend() {
+    var el = $("#trend");
+    if (state.nav !== "models" || state.seg === "labs") { el.hidden = true; return; }
+    el.hidden = false;
+
+    var d = trendData();
+    var steps = d.steps;
+    if (steps.length < 3) { el.hidden = true; return; }
+
+    // keep the six labs with the best average rank at the end
+    var labs = Object.keys(d.series).map(function (lab) {
+      var arr = d.series[lab].filter(function (v) { return v !== null; });
+      return { lab: lab, last: arr.length ? arr[arr.length - 1] : 99, n: arr.length };
+    }).filter(function (x) { return x.n >= 5; }).sort(function (a, b) { return a.last - b.last; }).slice(0, 6);
+
+    var maxRank = 10;
+    var W = 1000, H = 300, padL = 34, padR = 190, padT = 18, padB = 26;
+    var x = function (i) { return padL + (i * (W - padL - padR)) / (steps.length - 1); };
+    var y = function (r) {
+      var c = Math.max(1, Math.min(maxRank, r));
+      return padT + ((c - 1) * (H - padT - padB)) / (maxRank - 1);
+    };
+
+    var years = [];
+    steps.forEach(function (st, i) { if (!years.some(function (y) { return y.year === st.year; })) years.push({ year: st.year, i: i }); });
+
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Average rank of each lab across benchmarks, by release year">';
+    for (var r = 1; r <= maxRank; r += 1) {
+      svg += '<line class="tl-grid" x1="' + padL + '" y1="' + y(r) + '" x2="' + (W - padR + 10) + '" y2="' + y(r) + '"/>' +
+        '<text class="tl-axis" x="' + (padL - 8) + '" y="' + (y(r) + 3.5) + '" text-anchor="end">#' + r + "</text>";
+    }
+    years.forEach(function (yr, k) {
+      var nextIdx = k + 1 < years.length ? years[k + 1].i : steps.length;
+      var mid = (x(yr.i) + x(nextIdx - 1)) / 2;
+      svg += '<line class="tl-grid" x1="' + x(yr.i) + '" y1="' + padT + '" x2="' + x(yr.i) + '" y2="' + (H - padB) + '"/>' +
+        '<text class="tl-year" x="' + mid + '" y="' + (H - 8) + '" text-anchor="middle">' + yr.year + "</text>";
+    });
+
+    var legend = "";
+    labs.forEach(function (row, idx) {
+      var color = TREND_COLORS[idx % TREND_COLORS.length];
+      var pts = [];
+      var lastIdx = -1, lastVal = null;
+      var raw = d.series[row.lab];
+      raw.forEach(function (v, i) {
+        var seen = raw.slice(0, i + 1).filter(function (z) { return z !== null; }).length;
+        if (v === null || seen < 2) return;
+        var win = raw.slice(Math.max(0, i - 2), i + 1).filter(function (z) { return z !== null; });
+        var sm = win.reduce(function (a, b) { return a + b; }, 0) / win.length;
+        pts.push(x(i) + "," + y(sm));
+        lastIdx = i; lastVal = v;
+      });
+      if (pts.length < 2) return;
+      var len = 0;
+      for (var i = 1; i < pts.length; i++) {
+        var a = pts[i - 1].split(","), b = pts[i].split(",");
+        len += Math.hypot(b[0] - a[0], b[1] - a[1]);
+      }
+      svg += '<polyline class="tl-line" points="' + pts.join(" ") + '" stroke="' + color + '" style="--len:' + Math.round(len) + ';animation-delay:' + (idx * 0.12) + 's"/>';
+      svg += '<circle class="tl-dot" cx="' + x(lastIdx) + '" cy="' + y(lastVal) + '" r="4" fill="' + color + '"/>';
+      svg += '<text class="tl-label" x="' + (x(lastIdx) + 10) + '" y="' + (y(lastVal) + 4) + '" fill="' + color + '">' + esc(row.lab) + "</text>";
+      legend += '<span><i style="background:' + color + '"></i>' + esc(row.lab) + "</span>";
+    });
+    svg += "</svg>";
+
+    $("#trendPlot").innerHTML = svg;
+    $("#trendLegend").innerHTML = legend;
+    $("#trendSub").textContent = "Average rank across benchmarks released up to each point · " +
+      steps.length + " benchmarks, " + years[0].year + "–" + years[years.length - 1].year + " · 1 is best";
+  }
+
   /* -------------------------------------------------------------- rendering */
 
   function renderRail() {
@@ -4355,6 +4535,7 @@
   function render() {
     renderRail();
     renderHead();
+    renderTrend();
     if (state.nav === "bench") { renderBench(); }
     else { $("#chartTitle").textContent = state.seg === "labs" ? "Index by lab" : "Index by model"; renderModels(); }
   }
@@ -4380,6 +4561,7 @@
     });
     renderHead();
     renderModels();
+    renderTrend();
   });
 
   $("#license").addEventListener("change", (e) => { state.license = e.target.value; render(); });
