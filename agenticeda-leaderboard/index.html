@@ -456,10 +456,6 @@
       <div id="areaNav"></div>
 
       <div class="rail-group">About</div>
-      <a class="rail-item" href="/agenticeda-leaderboard/papers/">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg>
-        Papers
-      </a>
       <a class="rail-item" href="/agenticeda-leaderboard/citation/">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h4v4c0 2.2-1.8 4-4 4M14 7h4v4c0 2.2-1.8 4-4 4"/></svg>
         Citation
@@ -635,12 +631,12 @@
   const BENCHES = [
     /* ---- PCB (board level) ---- */
     { id: "cuabench", name: "Cua-Bench · KiCad", cls: "board", seg: "pcb", n: 25, label: "25", unit: "KiCad tasks", target: "Computer-use agents on professional software, including KiCad schematic tasks.", href: "https://snorkel.ai/blog/cua-bench-benchmarking-computer-use-agents-on-professional-software/", from: "pcb", sub: "25 KiCad schematic tasks inside Cua-Bench" },
-    { id: "edabench", name: "EDA Bench", cls: "board", seg: "pcb", n: 35, label: "35", unit: "tasks", target: "Functional failure modes of PCB-generating agents, scored by simulation plus ERC/DRC.", href: "https://openreview.net/forum?id=aKZbHRJpNo", paper: "eda-bench-2026.pdf", from: "pcb", sub: "ICML 2026 workshop" },
-    { id: "hwebench-sch", name: "HWE-Bench · Schematic design", cls: "board", seg: "pcb", n: 300, label: "300", unit: "tasks", target: "Board-level schematic netlist synthesis from functional specifications, checked by electrical rules and SPICE simulation.", href: "https://arxiv.org/abs/2603.18102", paper: "hwe-bench-schematic-design-2026.pdf", from: "pcb" },
-    { id: "omnisch", name: "OmniSch", cls: "board", seg: "pcb", n: 1854, label: "1,854", unit: "schematics", target: "Multimodal schematic diagram understanding and netlist graph construction.", href: "https://doi.org/10.1007/978-3-032-37044-0_38", paper: "omnisch-2026.pdf", from: "pcb", sub: "ECCV 2026" },
-    { id: "pcbagent", name: "PCB Agent", cls: "board", seg: "pcb", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, paper: "micius-flash-2026.pdf", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
-    { id: "pcbbench", name: "PCB-Bench", cls: "board", seg: "pcb", n: 4200, label: "~3,700 + ~500", unit: "questions", target: "PCB placement and routing, plus multimodal design comprehension.", href: "https://openreview.net/forum?id=Q5QLu7XTWx", paper: "pcb-bench-2026.pdf", from: "both", sub: "ICLR 2026 · 170+ full PCB projects" },
-    { id: "pcbinnobench", name: "PCBInnoBench", cls: "board", seg: "pcb", n: 372, label: "372", unit: "KiCad tasks", target: "Executable PCB design and upgrade on 23 real KiCad projects, verified by expert-calibrated validators.", href: "https://github.com/speder-eda/pcbinnobench", paper: "pcbinnobench-2026.pdf", from: "pcb", sub: "71 board testbeds · two prompt conditions",
+    { id: "edabench", name: "EDA Bench", cls: "board", seg: "pcb", n: 35, label: "35", unit: "tasks", target: "Functional failure modes of PCB-generating agents, scored by simulation plus ERC/DRC.", href: "https://openreview.net/forum?id=aKZbHRJpNo", from: "pcb", sub: "ICML 2026 workshop" },
+    { id: "hwebench-sch", name: "HWE-Bench · Schematic design", cls: "board", seg: "pcb", n: 300, label: "300", unit: "tasks", target: "Board-level schematic netlist synthesis from functional specifications, checked by electrical rules and SPICE simulation.", href: "https://arxiv.org/abs/2603.18102", from: "pcb" },
+    { id: "omnisch", name: "OmniSch", cls: "board", seg: "pcb", n: 1854, label: "1,854", unit: "schematics", target: "Multimodal schematic diagram understanding and netlist graph construction.", href: "https://doi.org/10.1007/978-3-032-37044-0_38", from: "pcb", sub: "ECCV 2026" },
+    { id: "pcbagent", name: "PCB Agent", cls: "board", seg: "pcb", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
+    { id: "pcbbench", name: "PCB-Bench", cls: "board", seg: "pcb", n: 4200, label: "~3,700 + ~500", unit: "questions", target: "PCB placement and routing, plus multimodal design comprehension.", href: "https://openreview.net/forum?id=Q5QLu7XTWx", from: "both", sub: "ICLR 2026 · 170+ full PCB projects" },
+    { id: "pcbinnobench", name: "PCBInnoBench", cls: "board", seg: "pcb", n: 372, label: "372", unit: "KiCad tasks", target: "Executable PCB design and upgrade on 23 real KiCad projects, verified by expert-calibrated validators.", href: "https://github.com/speder-eda/pcbinnobench", from: "pcb", sub: "71 board testbeds · two prompt conditions",
       results: {
         title: "Pass@1 · six agent configurations",
         note: "Base prompt states the objective only; guided prompt adds an expert ECAD execution trajectory. 372 tasks, NeurIPS 2026 (Evaluations & Datasets).",
@@ -653,30 +649,30 @@
           { name: "ForgeCode · DeepSeek V4 Pro", base: 3.5, guided: 14.5 }
         ]
       } },
-    { id: "pcbworld", name: "PCBWorld", cls: "board", seg: "pcb", n: 679, label: "679", unit: "boards", target: "Engine-grounded PCB design automation environment for routing and placement agents.", href: "https://arxiv.org/abs/2607.05915", paper: "pcbworld-2026.pdf", from: "pcb" },
+    { id: "pcbworld", name: "PCBWorld", cls: "board", seg: "pcb", n: 679, label: "679", unit: "boards", target: "Engine-grounded PCB design automation environment for routing and placement agents.", href: "https://arxiv.org/abs/2607.05915", from: "pcb" },
     { id: "rfschem", name: "RFSchemBench", cls: "board", seg: "pcb", n: 2348, label: "2,348", unit: "questions", target: "Multimodal understanding of RF circuit schematics.", href: "https://huggingface.co/datasets/anonymous-submission042/RFSchemBench", from: "micius", sub: "NeurIPS 2026 D&B submission" },
 
     /* ---- Agentic ---- */
-    { id: "semiagent", name: "Semiconductor Agent", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Agentic task solving across semiconductor engineering workflows.", href: null, paper: "micius-flash-2026.pdf", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
+    { id: "semiagent", name: "Semiconductor Agent", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Agentic task solving across semiconductor engineering workflows.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
     { id: "chateda", name: "ChatEDA-Bench", cls: "inter", seg: "rtl2layout", n: 50, label: "50", unit: "tasks", target: "Full-flow execution and parameter tuning from natural-language requests.", href: "https://github.com/wuhy68/ChatEDA", from: "survey" },
 
     /* ---- Coding ---- */
     { id: "archxbench", name: "ArchXBench", cls: "extra", seg: "nl2hdl", n: 51, label: "51", unit: "designs", target: "RTL synthesis from complex architectural specifications.", href: "https://github.com/sureshpurini/ArchXBench", from: "both" },
-    { id: "chipbench", name: "ChipBench", cls: "cross", seg: "multitask", n: 265, label: "265", unit: "tasks", target: "AI-aided chip design tasks, from specification to implementation.", href: null, paper: "chipbench-2026.pdf", from: "micius", sub: "ChipBench, arXiv:2601.21448" },
+    { id: "chipbench", name: "ChipBench", cls: "cross", seg: "multitask", n: 265, label: "265", unit: "tasks", target: "AI-aided chip design tasks, from specification to implementation.", href: null, paper: "https://arxiv.org/abs/2601.21448", from: "micius", sub: "ChipBench, arXiv:2601.21448" },
     { id: "creativeval", name: "CreativEval", cls: "extra", seg: "nl2hdl", n: 120, label: "120", unit: "prompts", target: "RTL correctness under underspecified, creative prompts.", href: "https://github.com/matthewdelorenzo/CreativEval", from: "both" },
     { id: "cvdp", name: "CVDP", cls: "cross", seg: "multitask", n: 783, label: "783", unit: "problems", target: "RTL generation, verification, debugging, and QA across design problems.", href: "https://github.com/NVlabs/cvdp_benchmark", from: "both", sub: "Scored on the CVDP-static split" },
     { id: "genben", name: "GenBen", cls: "extra", seg: "nl2hdl", n: 324, label: "324", unit: "tests", target: "RTL generation from executable natural-language specifications.", href: "https://github.com/ChatDesignVerification/GenBen", from: "survey" },
-    { id: "netlistbench", name: "NetlistBench", cls: "intra", seg: "other", n: 2342, label: "2,342", unit: "cases", target: "Reliability of LLMs in SPICE netlist recognition and manipulation.", href: null, paper: "netlistbench-2026.pdf", from: "micius", sub: "NetlistBench, arXiv:2608.12197" },
-    { id: "notsotiny", name: "NotSoTiny", cls: "extra", seg: "nl2hdl", n: null, label: "hundreds", unit: "designs", target: "Large, living benchmark for RTL code generation.", href: null, paper: "notsotiny-2026.pdf", from: "micius", sub: "NotSoTiny, DAC 2026" },
+    { id: "netlistbench", name: "NetlistBench", cls: "intra", seg: "other", n: 2342, label: "2,342", unit: "cases", target: "Reliability of LLMs in SPICE netlist recognition and manipulation.", href: null, paper: "https://arxiv.org/abs/2608.12197", from: "micius", sub: "NetlistBench, arXiv:2608.12197" },
+    { id: "notsotiny", name: "NotSoTiny", cls: "extra", seg: "nl2hdl", n: null, label: "hundreds", unit: "designs", target: "Large, living benchmark for RTL code generation.", href: null, paper: "https://arxiv.org/abs/2512.20823", from: "micius", sub: "NotSoTiny, DAC 2026" },
     { id: "picbench", name: "PICBench", cls: "extra", seg: "nl2netlist", n: 24, label: "24", unit: "problems", target: "Photonic netlist construction and simulation.", href: "https://github.com/PICDA/PICBench", from: "survey" },
-    { id: "pluto", name: "Pluto", cls: "extra", seg: "nl2hdl", n: 114, label: "114", unit: "problems", target: "Efficiency of LLM-generated hardware code.", href: null, paper: "pluto-2026.pdf", from: "micius", sub: "Pluto, arXiv:2510.14756" },
+    { id: "pluto", name: "Pluto", cls: "extra", seg: "nl2hdl", n: 114, label: "114", unit: "problems", target: "Efficiency of LLM-generated hardware code.", href: null, paper: "https://arxiv.org/abs/2510.14756", from: "micius", sub: "Pluto, arXiv:2510.14756" },
     { id: "pyhdl", name: "PyHDL-Eval", cls: "extra", seg: "nl2hdl", n: 168, label: "168", unit: "problems", target: "Executable generation through Python-embedded hardware DSLs.", href: "https://github.com/cornell-brg/pyhdl-eval", from: "both" },
     { id: "realbench", name: "RealBench", cls: "extra", seg: "nl2hdl", n: 64, label: "60+4", unit: "tasks", target: "RTL generation for production-style IP.", href: "https://github.com/IPRC-DIP/RealBench", from: "survey" },
     { id: "resbench", name: "ResBench", cls: "extra", seg: "nl2hdl", n: 56, label: "56", unit: "problems", target: "RTL correctness and FPGA resource use.", href: "https://github.com/jultrishyyy/ResBench", from: "survey" },
     { id: "rtllm", name: "RTLLM v1.1 / v2", cls: "extra", seg: "nl2hdl", n: 50, label: "29 / 50", unit: "designs", target: "RTL correctness and post-synthesis PPA.", href: "https://github.com/hkust-zhiyao/RTLLM", from: "both", sub: "Scored on v2" },
     { id: "rtlrepo", name: "RTL-Repo", cls: "extra", seg: "nl2hdl", n: 4000, label: ">4,000", unit: "samples", target: "Repository-context RTL generation and completion.", href: "https://github.com/AUCOHL/RTL-Repo", from: "survey" },
-    { id: "verilogeval", name: "VerilogEval v1 / v2", cls: "extra", seg: "nl2hdl", n: 156, label: "156 / 156", unit: "problems", target: "Syntax and functional correctness of generated RTL.", href: "https://github.com/NVlabs/verilog-eval", paper: "verilogeval-2023.pdf", from: "both", sub: "Scored on v2" },
-    { id: "vhdlbench", name: "VHDLBench", cls: "extra", seg: "nl2hdl", n: 200, label: "200+", unit: "problems", target: "VHDL code generation from specifications.", href: null, paper: "vhdlsuite-2026.pdf", from: "micius", sub: "VHDLSsuite, arXiv:2606.13735" },
+    { id: "verilogeval", name: "VerilogEval v1 / v2", cls: "extra", seg: "nl2hdl", n: 156, label: "156 / 156", unit: "problems", target: "Syntax and functional correctness of generated RTL.", href: "https://github.com/NVlabs/verilog-eval", paper: "https://arxiv.org/abs/2309.07544", from: "both", sub: "Scored on v2" },
+    { id: "vhdlbench", name: "VHDLBench", cls: "extra", seg: "nl2hdl", n: 200, label: "200+", unit: "problems", target: "VHDL code generation from specifications.", href: null, paper: "https://arxiv.org/abs/2606.13735", from: "micius", sub: "VHDLSsuite, arXiv:2606.13735" },
 
     /* ---- Verification ---- */
     { id: "asserteval", name: "AssertEval / AssertLLM", cls: "extra", seg: "nl2verif", n: 18, label: "18", unit: "designs", target: "Assertion generation from natural-language specifications.", href: "https://github.com/hkust-zhiyao/AssertLLM", from: "survey" },
@@ -685,21 +681,21 @@
     { id: "correctbench", name: "CorrectBench", cls: "extra", seg: "nl2verif", n: 156, label: "156", unit: "tasks", target: "Functional correctness of generated testbenches.", href: "https://github.com/AutoBench/CorrectBench", from: "survey" },
     { id: "meic", name: "MEIC debug set", cls: "intra", seg: "rtl2rtl", n: 178, label: "178", unit: "variants", target: "Functional debugging on RTLLM-derived faults.", href: "https://anonymous.4open.science/r/Verilog-Auto-Debug-6E7F/", from: "survey" },
     { id: "reflectbench", name: "ReflectBench / ReflectVDB", cls: "extra", seg: "nl2verif", n: 53, label: "53", unit: "designs", target: "System-level testbench generation and retrieval.", href: "https://gitee.com/sdu-aes-lab/reflectbench", from: "survey" },
-    { id: "hwebench-bug", name: "HWE-Bench · Bug repair", cls: "intra", seg: "rtl2rtl", n: 417, label: "417", unit: "instances", target: "Repository-level RTL bug repair, mined from six open-source hardware projects and verified by simulation.", href: "https://arxiv.org/abs/2604.14709", paper: "hwe-bench-bug-repair-2026.pdf", from: "pcb" },
+    { id: "hwebench-bug", name: "HWE-Bench · Bug repair", cls: "intra", seg: "rtl2rtl", n: 417, label: "417", unit: "instances", target: "Repository-level RTL bug repair, mined from six open-source hardware projects and verified by simulation.", href: "https://arxiv.org/abs/2604.14709", from: "pcb" },
     { id: "rtlbenchmt", name: "RTL-BenchMT", cls: "intra", seg: "other", n: 47, label: "47", unit: "revised cases", target: "Executable RTL benchmark maintenance and provenance.", href: "https://github.com/hkust-zhiyao/RTL-BenchMT", from: "survey" },
     { id: "rtlfixer", name: "RTLFixer repair set", cls: "intra", seg: "rtl2rtl", n: 212, label: "212", unit: "programs", target: "Syntax and functional repair of corrupted RTL.", href: "https://github.com/NVlabs/RTLFixer", from: "survey" },
-    { id: "rule2drc", name: "Rule2DRC", cls: "intra", seg: "other", n: 1000, label: "1,000", unit: "tasks", target: "DRC script synthesis with execution-guided test generation.", href: null, paper: "rule2drc-2026.pdf", from: "micius", sub: "Rule2DRC, PMLR v306" },
+    { id: "rule2drc", name: "Rule2DRC", cls: "intra", seg: "other", n: 1000, label: "1,000", unit: "tasks", target: "DRC script synthesis with execution-guided test generation.", href: null, paper: "https://proceedings.mlr.press/v306/kim26d.html", from: "micius", sub: "Rule2DRC, PMLR v306" },
     { id: "sdcbench", name: "SDCBench / LLM4SDC", cls: "extra", seg: "nl2verif", n: 22, label: "22", unit: "designs", target: "SDC generation from specification, RTL, and testbench.", href: "https://github.com/PiyiHan/LLM4DC", from: "survey" },
     { id: "verifllmbench", name: "VerifLLMBench", cls: "intra", seg: "rtl2verif", n: 30, label: "30", unit: "DUTs", target: "Functional correctness of RTL-conditioned testbenches.", href: "https://github.com/uma-ece-sartorilabs/Verif-LLM", from: "survey" },
 
     /* ---- Vision ---- */
     { id: "chipgptv", name: "ChipGPT-V", cls: "extra", seg: "nl2hdl", n: 33, label: "33", unit: "designs", target: "Multimodal Verilog generation and completion.", href: "https://github.com/aichipdesign/chipgptv", from: "survey" },
-    { id: "circuitsense", name: "CircuitSense", cls: "cross", seg: "multitask", n: 8006, label: "8,006+", unit: "problems", target: "Visual comprehension and symbolic reasoning over engineering designs.", href: null, paper: "circuitsense-2026.pdf", from: "micius", sub: "CircuitSense, ICLR 2026" },
-    { id: "eeebench", name: "EEE-Bench", cls: "cross", seg: "multitask", n: 2860, label: "2,860", unit: "problems", target: "Multimodal electrical and electronics engineering questions spanning circuits, devices, and systems.", href: null, paper: "eeebench-2025.pdf", from: "pcb", sub: "CVPR 2025" },
+    { id: "circuitsense", name: "CircuitSense", cls: "cross", seg: "multitask", n: 8006, label: "8,006+", unit: "problems", target: "Visual comprehension and symbolic reasoning over engineering designs.", href: null, paper: "https://arxiv.org/abs/2509.22339", from: "micius", sub: "CircuitSense, ICLR 2026" },
+    { id: "eeebench", name: "EEE-Bench", cls: "cross", seg: "multitask", n: 2860, label: "2,860", unit: "problems", target: "Multimodal electrical and electronics engineering questions spanning circuits, devices, and systems.", href: null, paper: "https://arxiv.org/abs/2411.01492", from: "pcb", sub: "CVPR 2025" },
     { id: "mmcircuiteval", name: "MMCircuitEval", cls: "cross", seg: "multitask", n: 3614, label: "3,614", unit: "QA pairs", target: "Multimodal circuit understanding and generation.", href: "https://github.com/cure-lab/MMCircuitEval", from: "survey" },
 
     /* ---- Knowledge ---- */
-    { id: "semibench", name: "SemiBench", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, paper: "micius-flash-2026.pdf", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
+    { id: "semibench", name: "SemiBench", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
 
     /* ---- HLS ---- */
     { id: "machsuite", name: "MachSuite", cls: "inter", seg: "c2rtl", n: 19, label: "19", unit: "benchmarks", target: "HLS generation, optimization, and design-space exploration.", href: "https://github.com/breagen/MachSuite", from: "survey" },
@@ -1095,7 +1091,7 @@
       return '<tr class="row">' +
         '<td class="rank"><span class="badge">' + (idx + 1) + "</span></td>" +
         '<td><span class="bname">' + esc(b.name) + "</span>" + link +
-        (b.paper ? '<a class="blink pdf" href="papers/' + esc(b.paper) + '" target="_blank" rel="noopener" aria-label="Open the paper PDF for ' + esc(b.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></a>' : "") + sub + "</td>" +
+        (b.paper && b.paper !== b.href ? '<a class="blink pdf" href="' + esc(b.paper) + '" target="_blank" rel="noopener" aria-label="Open the paper for ' + esc(b.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></svg></a>' : "") + sub + "</td>" +
         '<td><span class="chip-handoff ' + b.cls + '">' + clsIcon(b.cls) + '<span>' + esc(SEG_INFO[b.seg].label) + "</span></span></td>" +
         '<td class="scale">' + scale + "</td>" +
         '<td class="best">' + bestCell + "</td>" +
