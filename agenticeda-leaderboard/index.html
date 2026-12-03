@@ -4086,9 +4086,8 @@
 
   /* ---------------------------------------------------------------- trends */
 
-  // Release month of each model, taken from the model / system cards cited by
-  // Micius-Flash (arXiv:2611.10015). Where the source states only a year, the
-  // model is placed mid-year and the tooltip says so.
+  // Release month of each model, from the model / system cards cited by
+  // Micius-Flash (arXiv:2611.10015). Year-only sources are placed mid-year.
   const RELEASE = {
     gemini:   { d: 2025.50, note: "released 2025 (year only)" },
     deepseek: { d: 2026.42, note: "DeepSeek-V4, arXiv Jun 2026" },
@@ -4102,49 +4101,75 @@
     micius:   { d: 2026.83, note: "Micius-Flash, Nov 2026" }
   };
 
+  // Publication month of every benchmark that carries model scores.
+  const BENCH_DATE = {
+    verilogeval: 2023.75, rtllm: 2024.00, pyhdl: 2024.67, creativeval: 2024.67,
+    cvdp: 2025.42, archxbench: 2025.67, pluto: 2025.75, chipbench: 2026.00,
+    pcbbench: 2026.25, circuitsense: 2026.25, rtlbenchmt: 2026.33, vhdlbench: 2026.42,
+    rule2drc: 2026.50, notsotiny: 2026.50, netlistbench: 2026.58,
+    semiagent: 2026.83, semibench: 2026.83, pcbagent: 2026.83, rfschem: 2026.90
+  };
+
   const TREND_COLORS = ["#ff9a4d", "#b39bfb", "#fb7185", "#38bdf8", "#475569",
                         "#818cf8", "#4285f4", "#d97757", "#111827", "#12a86b"];
   const TREND_STATE = { model: null };
   var TREND_CACHE = null;
 
-  function modelIndex(mi) {
+  function modelIndex(mi, benchIds) {
     var nums = [];
-    Object.keys(SCORES).forEach(function (bid) {
-      var v = SCORES[bid][mi];
+    benchIds.forEach(function (bid) {
+      var v = SCORES[bid] ? SCORES[bid][mi] : null;
       if (typeof v === "number" && v !== null) nums.push(v);
     });
     return nums.length ? nums.reduce(function (a, b) { return a + b; }, 0) / nums.length : null;
   }
 
-  function trendData() {
-    var order = MODELS.map(function (m, i) { return i; })
-      .filter(function (i) { return RELEASE[MODELS[i].id] !== undefined; })
-      .sort(function (a, b) { return RELEASE[MODELS[a].id].d - RELEASE[MODELS[b].id].d; });
+  function monthKey(d) {
+    var y = Math.floor(d + 1e-6);
+    var m = Math.round((d - y) * 12) + 1;
+    return y + "." + String(m).padStart(2, "0");
+  }
 
-    // for every release event, rank the labs that have shipped by that month —
-    // both on the overall index and on each individual benchmark, so the card
-    // and the benchmark lists always share one basis
-    var events = order.map(function (mi, k) {
-      var live = order.slice(0, k + 1);
-      var idx = live.map(function (i) { return { i: i, v: modelIndex(i) }; })
+  function trendData() {
+    // one node per month in which a model shipped or a benchmark appeared
+    var marks = [];
+    Object.keys(RELEASE).forEach(function (id) { marks.push(RELEASE[id].d); });
+    Object.keys(BENCH_DATE).forEach(function (bid) { marks.push(BENCH_DATE[bid]); });
+    marks = marks.filter(function (v, i) { return marks.indexOf(v) === i; }).sort(function (a, b) { return a - b; });
+
+    var models = MODELS.map(function (m, i) { return i; })
+      .filter(function (i) { return RELEASE[MODELS[i].id] !== undefined; });
+
+    var nodes = marks.map(function (d) {
+      var liveModels = models.filter(function (i) { return RELEASE[MODELS[i].id].d <= d + 1e-9; });
+      var availBench = Object.keys(BENCH_DATE).filter(function (bid) {
+        return BENCH_DATE[bid] <= d + 1e-9 && SCORES[bid];
+      });
+
+      var idx = liveModels.map(function (i) { return { i: i, v: modelIndex(i, availBench) }; })
         .filter(function (r) { return r.v !== null; })
         .sort(function (a, b) { return b.v - a.v; });
       var rank = {};
       idx.forEach(function (r, pos) { rank[r.i] = { rank: pos + 1, of: idx.length, index: r.v }; });
 
       var bench = {};
-      Object.keys(SCORES).forEach(function (bid) {
-        var rows = live.map(function (i) { return { i: i, v: SCORES[bid][i] }; })
+      availBench.forEach(function (bid) {
+        var rows = liveModels.map(function (i) { return { i: i, v: SCORES[bid][i] }; })
           .filter(function (r) { return r.v !== null && r.v !== undefined; })
           .sort(function (a, b) { return b.v - a.v; });
         bench[bid] = {};
         rows.forEach(function (r, pos) { bench[bid][r.i] = { rank: pos + 1, of: rows.length, score: r.v }; });
       });
 
-      return { model: mi, date: RELEASE[MODELS[mi].id].d, rank: rank, bench: bench, size: idx.length };
-    });
+      return {
+        date: d, key: monthKey(d), rank: rank, bench: bench,
+        live: liveModels, avail: availBench,
+        newModels: models.filter(function (i) { return Math.abs(RELEASE[MODELS[i].id].d - d) < 1e-9; }),
+        newBenches: Object.keys(BENCH_DATE).filter(function (bid) { return Math.abs(BENCH_DATE[bid] - d) < 1e-9 && SCORES[bid]; })
+      };
+    }).filter(function (n) { return n.live.length > 0; });
 
-    return { events: events, field: MODELS.length };
+    return { nodes: nodes };
   }
 
   function smoothPath(points) {
@@ -4159,38 +4184,32 @@
     return d;
   }
 
-  function monthLabel(d) {
-    var y = Math.floor(d + 1e-6);
-    var m = Math.round((d - y) * 12) + 1;
-    return y + "." + String(m).padStart(2, "0");
-  }
-
   function renderTrend() {
     var el = $("#trend");
     if (state.nav !== "models" || state.seg === "labs") { el.hidden = true; return; }
     el.hidden = false;
 
     var d = trendData();
-    var ev = d.events;
-    if (ev.length < 3) { el.hidden = true; return; }
+    var nodes = d.nodes;
+    if (nodes.length < 3) { el.hidden = true; return; }
 
     var W = 1000, H = 320, padL = 34, padR = 120, padT = 20, padB = 30;
-    var t0 = ev[0].date, t1 = ev[ev.length - 1].date;
+    var t0 = nodes[0].date, t1 = nodes[nodes.length - 1].date;
     var x = function (t) { return padL + ((t - t0) / (t1 - t0)) * (W - padL - padR); };
     var maxRank = MODELS.length;
     var y = function (r) { var c = Math.max(1, Math.min(maxRank, r)); return padT + ((c - 1) * (H - padT - padB)) / (maxRank - 1); };
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Company rank as new models are released">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lab rank by month">';
     for (var r = 1; r <= maxRank; r += 1) {
       svg += '<line class="tl-grid" x1="' + padL + '" y1="' + y(r).toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y(r).toFixed(1) + '"/>' +
         '<text class="tl-axis" x="' + (padL - 8) + '" y="' + (y(r) + 3.5).toFixed(1) + '" text-anchor="end">#' + r + "</text>";
     }
     var years = [];
-    ev.forEach(function (e) { var yr = Math.floor(e.date + 1e-6); if (years.indexOf(yr) === -1) years.push(yr); });
+    nodes.forEach(function (n) { var yr = Math.floor(n.date + 1e-6); if (years.indexOf(yr) === -1) years.push(yr); });
     years.forEach(function (yr) {
-      var at = ev.filter(function (e) { return Math.floor(e.date + 1e-6) === yr; })[0];
+      var at = nodes.filter(function (n) { return Math.floor(n.date + 1e-6) === yr; })[0];
       svg += '<line class="tl-grid" x1="' + x(at.date).toFixed(1) + '" y1="' + padT + '" x2="' + x(at.date).toFixed(1) + '" y2="' + (H - padB) + '"/>' +
-        '<text class="tl-year" x="' + x(at.date + 0.5).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>";
+        '<text class="tl-year" x="' + x(at.date + 0.4).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>";
     });
 
     var labels = [];
@@ -4198,22 +4217,21 @@
     MODELS.forEach(function (m, mi) {
       var pts = [];
       var marks = [];
-      ev.forEach(function (e, k) {
-        var rk = e.rank[mi];
+      nodes.forEach(function (n, k) {
+        var rk = n.rank[mi];
         if (!rk) return;
-        pts.push([x(e.date), y(rk.rank)]);
-        marks.push({ x: x(e.date), y: y(rk.rank), k: k });
+        pts.push([x(n.date), y(rk.rank)]);
+        marks.push({ x: x(n.date), y: y(rk.rank), k: k });
       });
-      if (pts.length < 1) return;
+      if (!pts.length) return;
       var color = TREND_COLORS[mi % TREND_COLORS.length];
-      var tail = pts[pts.length - 1];
       var last = marks[marks.length - 1];
       var dim = TREND_STATE.model !== null && TREND_STATE.model !== mi ? " is-dim" : "";
       var on = TREND_STATE.model === mi ? " is-on" : "";
       if (pts.length > 1) svg += '<path class="tl-line' + dim + on + '" d="' + smoothPath(pts) + '" stroke="' + color + '"/>';
       marks.forEach(function (mk) {
         svg += '<circle class="tl-pt' + dim + on + '" cx="' + mk.x.toFixed(1) + '" cy="' + mk.y.toFixed(1) +
-          '" r="' + (TREND_STATE.model === mi ? 3.8 : 2.8) + '" fill="#fff" stroke="' + color + '"' +
+          '" r="' + (TREND_STATE.model === mi ? 3.8 : 2.6) + '" fill="#fff" stroke="' + color + '"' +
           ' data-model="' + mi + '" data-k="' + mk.k + '"></circle>';
       });
       labels.push({ mi: mi, name: m.org, color: color, y: last.y, x: last.x, dim: dim });
@@ -4234,8 +4252,8 @@
     TREND_CACHE = d;
     $("#trendPlot").innerHTML = svg + '<div class="trend-tip" id="trendTip" hidden></div>';
     $("#trendLegend").innerHTML = legend;
-    $("#trendSub").textContent = "Each lab is represented by its strongest shipped model; ranks are taken among the labs that had shipped by that month \u00b7 " +
-      ev.length + " releases, " + monthLabel(t0) + "\u2013" + monthLabel(t1) + " \u00b7 1 is best";
+    $("#trendSub").textContent = "One node per month in which a model shipped or a benchmark appeared; the index only counts benchmarks published by that month \u00b7 " +
+      nodes.length + " months, " + nodes[0].key + "\u2013" + nodes[nodes.length - 1].key + " \u00b7 1 is best";
     renderTrendDetail(d);
   }
 
@@ -4244,31 +4262,37 @@
     if (!box || !TREND_CACHE) return;
     var mi = Number(marker.getAttribute("data-model"));
     var k = Number(marker.getAttribute("data-k"));
-    var e = TREND_CACHE.events[k];
-    if (!e) return;
+    var n = TREND_CACHE.nodes[k];
+    if (!n) return;
     var m = MODELS[mi];
-    var rk = e.rank[mi];
-    var own = e.model === mi;
+    var rk = n.rank[mi];
 
-    var bench = Object.keys(SCORES).map(function (bid) {
-      var br = e.bench[bid] ? e.bench[bid][mi] : null;
+    var fresh = n.newBenches.map(function (bid) {
+      var br = n.bench[bid] ? n.bench[bid][mi] : null;
+      var b = BENCHES.filter(function (x) { return x.id === bid; })[0];
+      return '<li><span class="tip-bm">' + esc(b ? b.name : bid) + "</span>" +
+        (br ? "<b>#" + br.rank + " of " + br.of + "</b>" : '<b class="na">not scored</b>') + "</li>";
+    }).join("");
+
+    var bench = n.avail.map(function (bid) {
+      var br = n.bench[bid] ? n.bench[bid][mi] : null;
       if (!br) return null;
       var b = BENCHES.filter(function (x) { return x.id === bid; })[0];
-      return { name: b ? b.name : bid, rank: br.rank, of: br.of, score: br.score };
+      return { name: b ? b.name : bid, rank: br.rank, of: br.of };
     }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank; });
     var best = bench.slice(0, 3);
     var worst = bench.slice(-3).reverse();
 
     box.innerHTML =
-      '<div class="tip-head"><b>' + esc(m.org) + "</b><span>" + monthLabel(e.date) + " \u00b7 " + e.size + " live</span></div>" +
+      '<div class="tip-head"><b>' + esc(m.org) + "</b><span>" + n.key + " \u00b7 " + n.live.length + " labs \u00b7 " + n.avail.length + " benchmarks</span></div>" +
       '<div class="tip-note" style="color:var(--ink-3)">' + esc(m.name) + "</div>" +
-      (own ? '<div class="tip-note">released this month \u00b7 ' + esc(RELEASE[m.id].note) + "</div>" : "") +
-      '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + bench.length + " benchmarks</span>" +
-      '<span class="tip-rank">#' + rk.rank + ' <em>of ' + rk.of + '</em></span><span class="tip-score">' + fmtNum(rk.index) + "</span></div>" +
-      '<div class="tip-top"><span class="tip-cap">Best three</span><ul>' + best.map(function (b) {
+      (rk ? '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + n.avail.length + " benchmarks</span>" +
+        '<span class="tip-rank">#' + rk.rank + ' <em>of ' + rk.of + '</em></span><span class="tip-score">' + fmtNum(rk.index) + "</span></div>" : "") +
+      (fresh ? '<div class="tip-top"><span class="tip-cap">New benchmarks this month</span><ul>' + fresh + "</ul></div>" : "") +
+      '<div class="tip-top"><span class="tip-cap">Best three so far</span><ul>' + best.map(function (b) {
         return '<li><span class="tip-bm">' + esc(b.name) + '</span><b>#' + b.rank + " of " + b.of + "</b></li>";
       }).join("") + "</ul></div>" +
-      '<div class="tip-top"><span class="tip-cap">Worst three</span><ul>' + worst.map(function (b) {
+      '<div class="tip-top"><span class="tip-cap">Worst three so far</span><ul>' + worst.map(function (b) {
         return '<li><span class="tip-bm">' + esc(b.name) + '</span><b>#' + b.rank + " of " + b.of + "</b></li>";
       }).join("") + "</ul></div>";
 
@@ -4291,16 +4315,16 @@
     var mi = TREND_STATE.model;
     var m = MODELS[mi];
     var rows = [];
-    d.events.forEach(function (e, k) {
-      var rk = e.rank[mi];
+    d.nodes.forEach(function (n, k) {
+      var rk = n.rank[mi];
       if (!rk) return;
-      rows.push({ date: monthLabel(e.date), rank: rk.rank, of: rk.of, index: rk.index, k: k });
+      rows.push({ key: n.key, rank: rk.rank, of: rk.of, index: rk.index, benches: n.avail.length });
     });
     box.hidden = false;
-    box.innerHTML = '<div class="td-head"><b>' + esc(m.org) + "</b><span>" + esc(m.name) + " · released " + monthLabel(RELEASE[m.id].d) +
-      " \u00b7 " + esc(RELEASE[m.id].note) + " \u00b7 rank history across " + rows.length + " release events</span></div>" +
+    box.innerHTML = '<div class="td-head"><b>' + esc(m.org) + "</b><span>" + esc(m.name) + " \u00b7 released " + monthKey(RELEASE[m.id].d) +
+      " \u00b7 " + esc(RELEASE[m.id].note) + "</span></div>" +
       '<div class="td-grid">' + rows.map(function (r) {
-        return '<div class="td-row"><span class="td-date">' + r.date + '</span><span class="td-name">' + r.of + " models live" +
+        return '<div class="td-row"><span class="td-date">' + r.key + '</span><span class="td-name">' + r.benches + " benchmarks" +
           '</span><span class="td-rank">#' + r.rank + " <em>of " + r.of + '</em></span><span class="td-score">' + fmtNum(r.index) + "</span></div>";
       }).join("") + "</div>";
   }
