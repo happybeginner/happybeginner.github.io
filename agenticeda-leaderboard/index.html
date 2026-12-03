@@ -387,6 +387,8 @@
   .best .who { color: var(--ink-3); margin-right: 8px; font-size: 11.5px; }
   .best .val { font-weight: 650; font-variant-numeric: tabular-nums; }
   .best-metric { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-4); }
+  .src-tag { display: inline-block; margin-left: 6px; padding: 0 5px; border: 1px solid var(--line);
+    border-radius: 4px; font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-4); }
 
   .ptablewrap { overflow-x: auto; margin-top: 4px; }
   .ptable { border-collapse: separate; border-spacing: 0; min-width: 640px; }
@@ -4608,9 +4610,12 @@
         : "";
       const sub = b.sub ? '<span class="bsub">' + esc(b.sub) + "</span>" : "";
       const scale = b.label === "—" ? '<span class="none">—</span>' : "<b>" + esc(b.label) + "</b><span>" + esc(b.unit) + "</span>";
+      const srcTag = best
+        ? '<span class="src-tag">' + (best.src === "paper" ? "paper" : "Micius run") + "</span>"
+        : "";
       const bestCell = best
         ? '<span class="who">' + esc(best.who) + '</span><span class="val">' + esc(best.val) + "</span>" +
-          (best.label ? '<span class="best-metric">' + esc(best.label) + "</span>" : "")
+          (best.label ? '<span class="best-metric">' + esc(best.label) + " " + srcTag + "</span>" : "")
         : '<span class="none" title="A resource release without a reported leaderboard">no leaderboard</span>';
 
       let detail = "";
@@ -4653,7 +4658,7 @@
           const entries = SCORES[b.id].map((v, i) => ({ v, m: MODELS[i] })).filter((e) => e.v !== null).sort((a, c) => c.v - a.v);
           const topV = entries.length ? entries[0].v : null;
           const missing = MODELS.length - entries.length;
-          detail += '<div class="xp"><div class="xp-head"><b>Micius-Flash scores</b>' + (b.sub ? '<span class="xp-sub">' + esc(b.sub) + "</span>" : "") +
+          detail += '<div class="xp"><div class="xp-head"><b>Micius-Flash evaluation</b><span class="xp-sub">independent 10-model run of this benchmark \u2014 not the numbers in the paper table above</span>' + (b.sub ? '<span class="xp-sub">' + esc(b.sub) + "</span>" : "") +
             '<span class="xp-src">Micius-Flash · arXiv:2611.10015</span></div><div class="scoregrid">' +
             entries.map((e) => '<div class="srow' + (e.v === topV ? " is-top" : "") + '">' +
               '<span class="sname" title="' + esc(e.m.name) + '">' + esc(e.m.name) + "</span>" +
