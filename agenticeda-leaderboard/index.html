@@ -189,6 +189,7 @@
   .tip-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line-2); }
   .tip-head b { font-size: 12px; font-weight: 650; }
   .tip-head span { color: var(--ink-4); font-size: 10.5px; white-space: nowrap; }
+  .tip-note { padding: 5px 0 2px; font-size: 10.5px; color: var(--accent, #12a86b); }
   .tip-hit { display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px; align-items: baseline; padding: 7px 0; }
   .tip-lab { color: var(--ink); font-weight: 600; }
   .tip-model { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -4085,64 +4086,62 @@
 
   /* ---------------------------------------------------------------- trends */
 
-  // Publication date of each benchmark that carries Micius-Flash model scores.
-  const DATE = {
-    verilogeval: 2023.75, rtllm: 2024.00, pyhdl: 2024.67, creativeval: 2024.67,
-    cvdp: 2025.42, archxbench: 2025.67, pluto: 2025.75, chipbench: 2026.00,
-    pcbbench: 2026.25, circuitsense: 2026.25, rtlbenchmt: 2026.33,
-    vhdlbench: 2026.42, netlistbench: 2026.58, rule2drc: 2026.50,
-    notsotiny: 2026.50, semiagent: 2026.83, semibench: 2026.83,
-    pcbagent: 2026.83, rfschem: 2026.90
+  // Release month of each model, taken from the model / system cards cited by
+  // Micius-Flash (arXiv:2611.10015). Where the source states only a year, the
+  // model is placed mid-year and the tooltip says so.
+  const RELEASE = {
+    gemini:   { d: 2025.50, note: "released 2025 (year only)" },
+    deepseek: { d: 2026.42, note: "DeepSeek-V4, arXiv Jun 2026" },
+    claude:   { d: 2026.50, note: "announced 2026 (year only)" },
+    gpt:      { d: 2026.50, note: "GPT-5.6 system card, Jul 2026" },
+    qwen:     { d: 2026.58, note: "Qwen3.8, blog Aug 2026" },
+    minimax:  { d: 2026.67, note: "MiniMax-M3 card, Sep 2026" },
+    hy3:      { d: 2026.67, note: "Hy3 repo, Sep 2026" },
+    kimi:     { d: 2026.75, note: "Kimi-K2.6 card, Oct 2026" },
+    muse:     { d: 2026.75, note: "Muse Glimmer, arXiv Oct 2026" },
+    micius:   { d: 2026.83, note: "Micius-Flash, Nov 2026" }
   };
 
-  const TREND_COLORS = ["#1d4ed8", "#e8674a", "#12a86b", "#8b5cf6", "#0e7490",
-                        "#d9467f", "#111827", "#2563eb", "#7c4dff", "#0b7a57"];
+  const TREND_COLORS = ["#ff9a4d", "#b39bfb", "#fb7185", "#38bdf8", "#475569",
+                        "#818cf8", "#4285f4", "#d97757", "#111827", "#12a86b"];
   const TREND_STATE = { model: null };
   var TREND_CACHE = null;
 
-  function trendMonths() {
-    var tasks = Object.keys(SCORES).map(function (id) {
-      var b = BENCHES.filter(function (x) { return x.id === id; })[0];
-      return { id: id, name: b ? b.name : id, date: DATE[id] };
-    }).filter(function (t) { return t.date !== undefined; }).sort(function (a, b) { return a.date - b.date; });
+  function modelIndex(mi) {
+    var nums = [];
+    Object.keys(SCORES).forEach(function (bid) {
+      var v = SCORES[bid][mi];
+      if (typeof v === "number" && v !== null) nums.push(v);
+    });
+    return nums.length ? nums.reduce(function (a, b) { return a + b; }, 0) / nums.length : null;
+  }
 
-    tasks.forEach(function (t) {
-      var rows = MODELS.map(function (m, i) { return { i: i, v: SCORES[t.id][i] }; })
+  function trendData() {
+    var order = MODELS.map(function (m, i) { return i; })
+      .filter(function (i) { return RELEASE[MODELS[i].id] !== undefined; })
+      .sort(function (a, b) { return RELEASE[MODELS[a].id].d - RELEASE[MODELS[b].id].d; });
+
+    // rank of every model on every benchmark it was scored on
+    var benchRanks = {};
+    Object.keys(SCORES).forEach(function (bid) {
+      var rows = MODELS.map(function (m, i) { return { i: i, v: SCORES[bid][i] }; })
         .filter(function (r) { return r.v !== null; })
         .sort(function (a, b) { return b.v - a.v; });
-      t.ranks = {};
-      rows.forEach(function (r, idx) { t.ranks[r.i] = { rank: idx + 1, of: rows.length, score: r.v }; });
-      t.of = rows.length;
+      benchRanks[bid] = {};
+      rows.forEach(function (r, k) { benchRanks[bid][r.i] = { rank: k + 1, of: rows.length, score: r.v }; });
     });
 
-    var months = [];
-    tasks.forEach(function (t) {
-      var y = Math.floor(t.date + 1e-6);
-      var m = Math.round((t.date - y) * 12) + 1;
-      var key = y + "." + String(m).padStart(2, "0");
-      var bucket = months.filter(function (x) { return x.key === key; })[0];
-      if (!bucket) { bucket = { key: key, date: y + (m - 1) / 12, tasks: [] }; months.push(bucket); }
-      bucket.tasks.push(t);
+    var events = order.map(function (mi, k) {
+      var released = order.slice(0, k + 1);
+      var idx = released.map(function (i) { return { i: i, v: modelIndex(i) }; })
+        .filter(function (r) { return r.v !== null; })
+        .sort(function (a, b) { return b.v - a.v; });
+      var rank = {};
+      idx.forEach(function (r, pos) { rank[r.i] = { rank: pos + 1, of: idx.length, index: r.v }; });
+      return { model: mi, date: RELEASE[MODELS[mi].id].d, rank: rank, size: idx.length };
     });
-    months.sort(function (a, b) { return a.date - b.date; });
-    months.forEach(function (mo, i) {
-      mo.upto = months.slice(0, i + 1).reduce(function (acc, x) { return acc.concat(x.tasks); }, []);
-      mo.means = MODELS.map(function (_, mi) {
-        var rs = mo.upto.map(function (t) { return t.ranks[mi] ? t.ranks[mi].rank : null; })
-          .filter(function (v) { return v !== null; });
-        return rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null;
-      });
-      mo.ranksNow = MODELS.map(function (_, mi) {
-        var rs = mo.tasks.map(function (t) { return t.ranks[mi] ? t.ranks[mi].rank : null; })
-          .filter(function (v) { return v !== null; });
-        return rs.length ? rs.reduce(function (a, b) { return a + b; }, 0) / rs.length : null;
-      });
-      mo.cumulative = MODELS.map(function (_, mi) { return mi; })
-        .filter(function (mi) { return mo.means[mi] !== null; })
-        .sort(function (a, b) { return mo.means[a] - mo.means[b]; })
-        .map(function (mi) { return mi; });
-    });
-    return { tasks: tasks, months: months };
+
+    return { events: events, benchRanks: benchRanks };
   }
 
   function smoothPath(points) {
@@ -4157,30 +4156,36 @@
     return d;
   }
 
+  function monthLabel(d) {
+    var y = Math.floor(d + 1e-6);
+    var m = Math.round((d - y) * 12) + 1;
+    return y + "." + String(m).padStart(2, "0");
+  }
+
   function renderTrend() {
     var el = $("#trend");
     if (state.nav !== "models" || state.seg === "labs") { el.hidden = true; return; }
     el.hidden = false;
 
-    var d = trendMonths();
-    var months = d.months;
-    if (months.length < 2) { el.hidden = true; return; }
+    var d = trendData();
+    var ev = d.events;
+    if (ev.length < 3) { el.hidden = true; return; }
 
     var W = 1000, H = 320, padL = 34, padR = 120, padT = 20, padB = 30;
-    var t0 = months[0].date, t1 = months[months.length - 1].date;
+    var t0 = ev[0].date, t1 = ev[ev.length - 1].date;
     var x = function (t) { return padL + ((t - t0) / (t1 - t0)) * (W - padL - padR); };
     var maxRank = MODELS.length;
     var y = function (r) { var c = Math.max(1, Math.min(maxRank, r)); return padT + ((c - 1) * (H - padT - padB)) / (maxRank - 1); };
 
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Model rank across benchmarks by publication month">';
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Company rank as new models are released">';
     for (var r = 1; r <= maxRank; r += 1) {
       svg += '<line class="tl-grid" x1="' + padL + '" y1="' + y(r).toFixed(1) + '" x2="' + (W - padR + 6) + '" y2="' + y(r).toFixed(1) + '"/>' +
         '<text class="tl-axis" x="' + (padL - 8) + '" y="' + (y(r) + 3.5).toFixed(1) + '" text-anchor="end">#' + r + "</text>";
     }
-    var yearMarks = [];
-    months.forEach(function (mo) { var yr = Math.floor(mo.date + 1e-6); if (yearMarks.indexOf(yr) === -1) yearMarks.push(yr); });
-    yearMarks.forEach(function (yr) {
-      var at = months.filter(function (mo) { return Math.floor(mo.date + 1e-6) === yr; })[0];
+    var years = [];
+    ev.forEach(function (e) { var yr = Math.floor(e.date + 1e-6); if (years.indexOf(yr) === -1) years.push(yr); });
+    years.forEach(function (yr) {
+      var at = ev.filter(function (e) { return Math.floor(e.date + 1e-6) === yr; })[0];
       svg += '<line class="tl-grid" x1="' + x(at.date).toFixed(1) + '" y1="' + padT + '" x2="' + x(at.date).toFixed(1) + '" y2="' + (H - padB) + '"/>' +
         '<text class="tl-year" x="' + x(at.date + 0.5).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + yr + "</text>";
     });
@@ -4188,27 +4193,26 @@
     var labels = [];
     var legend = "";
     MODELS.forEach(function (m, mi) {
-      var color = TREND_COLORS[mi % TREND_COLORS.length];
       var pts = [];
       var marks = [];
-      months.forEach(function (mo) {
-        var v = mo.means[mi];
-        if (v === null) return;
-        pts.push([x(mo.date), y(v)]);
-        marks.push({ x: x(mo.date), y: y(v), key: mo.key });
+      ev.forEach(function (e, k) {
+        var rk = e.rank[mi];
+        if (!rk) return;
+        pts.push([x(e.date), y(rk.rank)]);
+        marks.push({ x: x(e.date), y: y(rk.rank), k: k });
       });
-      if (pts.length < 2) return;
+      if (pts.length < 1) return;
+      var color = TREND_COLORS[mi % TREND_COLORS.length];
       var tail = pts[pts.length - 1];
       var last = marks[marks.length - 1];
       var dim = TREND_STATE.model !== null && TREND_STATE.model !== mi ? " is-dim" : "";
       var on = TREND_STATE.model === mi ? " is-on" : "";
-      svg += '<path class="tl-line' + dim + on + '" d="' + smoothPath(pts) + '" stroke="' + color + '"/>';
+      if (pts.length > 1) svg += '<path class="tl-line' + dim + on + '" d="' + smoothPath(pts) + '" stroke="' + color + '"/>';
       marks.forEach(function (mk) {
         svg += '<circle class="tl-pt' + dim + on + '" cx="' + mk.x.toFixed(1) + '" cy="' + mk.y.toFixed(1) +
-          '" r="' + (TREND_STATE.model === mi ? 3.6 : 2.8) + '" fill="#fff" stroke="' + color + '"' +
-          ' data-model="' + mi + '" data-month="' + mk.key + '"></circle>';
+          '" r="' + (TREND_STATE.model === mi ? 3.8 : 2.8) + '" fill="#fff" stroke="' + color + '"' +
+          ' data-model="' + mi + '" data-k="' + mk.k + '"></circle>';
       });
-      svg += '<circle class="tl-dot' + dim + '" cx="' + last.x.toFixed(1) + '" cy="' + last.y.toFixed(1) + '" r="4" fill="' + color + '"/>';
       labels.push({ mi: mi, name: m.short, color: color, y: last.y, x: last.x, dim: dim });
       legend += '<button type="button" class="tl-chip' + on + '" data-model="' + mi + '">' + labMark(m, 16) +
         "<span>" + esc(m.short) + "</span></button>";
@@ -4227,8 +4231,8 @@
     TREND_CACHE = d;
     $("#trendPlot").innerHTML = svg + '<div class="trend-tip" id="trendTip" hidden></div>';
     $("#trendLegend").innerHTML = legend;
-    $("#trendSub").textContent = "Rank across the 10-model Micius-Flash evaluation, aggregated by the month each benchmark paper appeared \u00b7 " +
-      d.tasks.length + " benchmarks, " + yearMarks[0] + "\u2013" + yearMarks[yearMarks.length - 1] + " \u00b7 1 is best";
+    $("#trendSub").textContent = "Each company is represented by its strongest released model; the rank is recomputed every time a new model ships \u00b7 " +
+      ev.length + " releases, " + monthLabel(t0) + "\u2013" + monthLabel(t1) + " \u00b7 1 is best";
     renderTrendDetail(d);
   }
 
@@ -4236,31 +4240,27 @@
     var box = document.getElementById("trendTip");
     if (!box || !TREND_CACHE) return;
     var mi = Number(marker.getAttribute("data-model"));
-    var key = marker.getAttribute("data-month");
-    var mo = TREND_CACHE.months.filter(function (x) { return x.key === key; })[0];
-    if (!mo) return;
+    var k = Number(marker.getAttribute("data-k"));
+    var e = TREND_CACHE.events[k];
+    if (!e) return;
     var m = MODELS[mi];
-    var mean = mo.means[mi];
-    var overall = mo.cumulative.indexOf(mi) + 1;
+    var rk = e.rank[mi];
+    var own = e.model === mi;
 
-    var fresh = mo.tasks.map(function (t) {
-      var r = t.ranks[mi];
-      return '<li><span class="tip-bm">' + esc(t.name) + "</span>" +
-        (r ? '<b>#' + r.rank + " of " + r.of + "</b>" : '<b class="na">not scored</b>') + "</li>";
-    }).join("");
-
-    var all = mo.upto.map(function (t) {
-      var r = t.ranks[mi];
-      return r ? { name: t.name, rank: r.rank, of: r.of } : null;
+    var bench = Object.keys(SCORES).map(function (bid) {
+      var br = TREND_CACHE.benchRanks[bid][mi];
+      if (!br) return null;
+      var b = BENCHES.filter(function (x) { return x.id === bid; })[0];
+      return { name: b ? b.name : bid, rank: br.rank, of: br.of, score: br.score };
     }).filter(Boolean).sort(function (a, b) { return a.rank - b.rank; });
-    var best = all.slice(0, 3);
-    var worst = all.slice(-3).reverse();
+    var best = bench.slice(0, 3);
+    var worst = bench.slice(-3).reverse();
 
     box.innerHTML =
-      '<div class="tip-head"><b>' + esc(m.name) + '</b><span>' + mo.key.replace(".", "\u00b7") + " \u00b7 " + mo.tasks.length + " new</span></div>" +
-      '<div class="tip-hit"><span class="tip-lab">Overall</span><span class="tip-model">mean of ' + mo.upto.length + " runs</span>" +
-      '<span class="tip-rank">#' + overall + ' <em>of ' + MODELS.length + '</em></span><span class="tip-score">' + fmtNum(mean) + "</span></div>" +
-      '<div class="tip-top"><span class="tip-cap">New this month</span><ul>' + fresh + "</ul></div>" +
+      '<div class="tip-head"><b>' + esc(m.name) + "</b><span>" + monthLabel(e.date) + " \u00b7 " + e.size + " live</span></div>" +
+      (own ? '<div class="tip-note">released this month \u00b7 ' + esc(RELEASE[m.id].note) + "</div>" : "") +
+      '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + bench.length + " benchmarks</span>" +
+      '<span class="tip-rank">#' + rk.rank + ' <em>of ' + rk.of + '</em></span><span class="tip-score">' + fmtNum(rk.index) + "</span></div>" +
       '<div class="tip-top"><span class="tip-cap">Best three</span><ul>' + best.map(function (b) {
         return '<li><span class="tip-bm">' + esc(b.name) + '</span><b>#' + b.rank + " of " + b.of + "</b></li>";
       }).join("") + "</ul></div>" +
@@ -4286,20 +4286,18 @@
     if (TREND_STATE.model === null) { box.hidden = true; box.innerHTML = ""; return; }
     var mi = TREND_STATE.model;
     var m = MODELS[mi];
-    var rows = d.tasks.map(function (t) {
-      var r = t.ranks[mi];
-      if (!r) return null;
-      var yv = Math.floor(t.date + 1e-6);
-      var mv = Math.round((t.date - yv) * 12) + 1;
-      return { name: t.name, date: yv + "." + String(mv).padStart(2, "0"), rank: r.rank, of: r.of, score: r.score };
-    }).filter(Boolean).sort(function (a, b) { return b.date.localeCompare(a.date); });
-    var mean = rows.reduce(function (a, r) { return a + r.rank; }, 0) / rows.length;
+    var rows = [];
+    d.events.forEach(function (e, k) {
+      var rk = e.rank[mi];
+      if (!rk) return;
+      rows.push({ date: monthLabel(e.date), rank: rk.rank, of: rk.of, index: rk.index, k: k });
+    });
     box.hidden = false;
-    box.innerHTML = '<div class="td-head"><b>' + esc(m.name) + "</b><span>" + rows.length +
-      " benchmarks \u00b7 mean rank " + mean.toFixed(2) + "</span></div>" +
+    box.innerHTML = '<div class="td-head"><b>' + esc(m.name) + "</b><span>released " + monthLabel(RELEASE[m.id].d) +
+      " \u00b7 " + esc(RELEASE[m.id].note) + " \u00b7 rank history across " + rows.length + " release events</span></div>" +
       '<div class="td-grid">' + rows.map(function (r) {
-        return '<div class="td-row"><span class="td-date">' + r.date + '</span><span class="td-name">' + esc(r.name) +
-          '</span><span class="td-rank">#' + r.rank + " <em>of " + r.of + '</em></span><span class="td-score">' + fmtNum(r.score) + "</span></div>";
+        return '<div class="td-row"><span class="td-date">' + r.date + '</span><span class="td-name">' + r.of + " models live" +
+          '</span><span class="td-rank">#' + r.rank + " <em>of " + r.of + '</em></span><span class="td-score">' + fmtNum(r.index) + "</span></div>";
       }).join("") + "</div>";
   }
 
