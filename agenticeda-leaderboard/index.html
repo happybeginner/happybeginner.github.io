@@ -4121,27 +4121,30 @@
       .filter(function (i) { return RELEASE[MODELS[i].id] !== undefined; })
       .sort(function (a, b) { return RELEASE[MODELS[a].id].d - RELEASE[MODELS[b].id].d; });
 
-    // rank of every model on every benchmark it was scored on
-    var benchRanks = {};
-    Object.keys(SCORES).forEach(function (bid) {
-      var rows = MODELS.map(function (m, i) { return { i: i, v: SCORES[bid][i] }; })
-        .filter(function (r) { return r.v !== null; })
-        .sort(function (a, b) { return b.v - a.v; });
-      benchRanks[bid] = {};
-      rows.forEach(function (r, k) { benchRanks[bid][r.i] = { rank: k + 1, of: rows.length, score: r.v }; });
-    });
-
+    // for every release event, rank the labs that have shipped by that month —
+    // both on the overall index and on each individual benchmark, so the card
+    // and the benchmark lists always share one basis
     var events = order.map(function (mi, k) {
-      var released = order.slice(0, k + 1);
-      var idx = released.map(function (i) { return { i: i, v: modelIndex(i) }; })
+      var live = order.slice(0, k + 1);
+      var idx = live.map(function (i) { return { i: i, v: modelIndex(i) }; })
         .filter(function (r) { return r.v !== null; })
         .sort(function (a, b) { return b.v - a.v; });
       var rank = {};
       idx.forEach(function (r, pos) { rank[r.i] = { rank: pos + 1, of: idx.length, index: r.v }; });
-      return { model: mi, date: RELEASE[MODELS[mi].id].d, rank: rank, size: idx.length };
+
+      var bench = {};
+      Object.keys(SCORES).forEach(function (bid) {
+        var rows = live.map(function (i) { return { i: i, v: SCORES[bid][i] }; })
+          .filter(function (r) { return r.v !== null && r.v !== undefined; })
+          .sort(function (a, b) { return b.v - a.v; });
+        bench[bid] = {};
+        rows.forEach(function (r, pos) { bench[bid][r.i] = { rank: pos + 1, of: rows.length, score: r.v }; });
+      });
+
+      return { model: mi, date: RELEASE[MODELS[mi].id].d, rank: rank, bench: bench, size: idx.length };
     });
 
-    return { events: events, benchRanks: benchRanks };
+    return { events: events, field: MODELS.length };
   }
 
   function smoothPath(points) {
@@ -4231,7 +4234,7 @@
     TREND_CACHE = d;
     $("#trendPlot").innerHTML = svg + '<div class="trend-tip" id="trendTip" hidden></div>';
     $("#trendLegend").innerHTML = legend;
-    $("#trendSub").textContent = "Each company is represented by its strongest released model; the rank is recomputed every time a new model ships \u00b7 " +
+    $("#trendSub").textContent = "Each lab is represented by its strongest shipped model; ranks are taken among the labs that had shipped by that month \u00b7 " +
       ev.length + " releases, " + monthLabel(t0) + "\u2013" + monthLabel(t1) + " \u00b7 1 is best";
     renderTrendDetail(d);
   }
@@ -4248,7 +4251,7 @@
     var own = e.model === mi;
 
     var bench = Object.keys(SCORES).map(function (bid) {
-      var br = TREND_CACHE.benchRanks[bid][mi];
+      var br = e.bench[bid] ? e.bench[bid][mi] : null;
       if (!br) return null;
       var b = BENCHES.filter(function (x) { return x.id === bid; })[0];
       return { name: b ? b.name : bid, rank: br.rank, of: br.of, score: br.score };
@@ -4502,8 +4505,7 @@
   }
 
   function fmtNum(v) {
-    if (v !== 0 && Math.abs(v) < 1) return String(parseFloat(v.toFixed(4)));
-    return v.toFixed(2).replace(/\.00$/, "");
+    return Number(v).toFixed(2);
   }
 
   // PAPER entries come in two shapes:
