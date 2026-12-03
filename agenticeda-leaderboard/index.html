@@ -4213,9 +4213,9 @@
           '" r="' + (TREND_STATE.model === mi ? 3.8 : 2.8) + '" fill="#fff" stroke="' + color + '"' +
           ' data-model="' + mi + '" data-k="' + mk.k + '"></circle>';
       });
-      labels.push({ mi: mi, name: m.short, color: color, y: last.y, x: last.x, dim: dim });
+      labels.push({ mi: mi, name: m.org, color: color, y: last.y, x: last.x, dim: dim });
       legend += '<button type="button" class="tl-chip' + on + '" data-model="' + mi + '">' + labMark(m, 16) +
-        "<span>" + esc(m.short) + "</span></button>";
+        "<span>" + esc(m.org) + "</span></button>";
     });
 
     labels.sort(function (a, b) { return a.y - b.y; });
@@ -4257,7 +4257,8 @@
     var worst = bench.slice(-3).reverse();
 
     box.innerHTML =
-      '<div class="tip-head"><b>' + esc(m.name) + "</b><span>" + monthLabel(e.date) + " \u00b7 " + e.size + " live</span></div>" +
+      '<div class="tip-head"><b>' + esc(m.org) + "</b><span>" + monthLabel(e.date) + " \u00b7 " + e.size + " live</span></div>" +
+      '<div class="tip-note" style="color:var(--ink-3)">' + esc(m.name) + "</div>" +
       (own ? '<div class="tip-note">released this month \u00b7 ' + esc(RELEASE[m.id].note) + "</div>" : "") +
       '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + bench.length + " benchmarks</span>" +
       '<span class="tip-rank">#' + rk.rank + ' <em>of ' + rk.of + '</em></span><span class="tip-score">' + fmtNum(rk.index) + "</span></div>" +
@@ -4293,7 +4294,7 @@
       rows.push({ date: monthLabel(e.date), rank: rk.rank, of: rk.of, index: rk.index, k: k });
     });
     box.hidden = false;
-    box.innerHTML = '<div class="td-head"><b>' + esc(m.name) + "</b><span>released " + monthLabel(RELEASE[m.id].d) +
+    box.innerHTML = '<div class="td-head"><b>' + esc(m.org) + "</b><span>" + esc(m.name) + " · released " + monthLabel(RELEASE[m.id].d) +
       " \u00b7 " + esc(RELEASE[m.id].note) + " \u00b7 rank history across " + rows.length + " release events</span></div>" +
       '<div class="td-grid">' + rows.map(function (r) {
         return '<div class="td-row"><span class="td-date">' + r.date + '</span><span class="td-name">' + r.of + " models live" +
@@ -4371,7 +4372,7 @@
     const hb = BENCHES.find((b) => b.id === hardest.id);
     const parts = [card("Frontier", frontier.m, "Top of the index: " + pct(frontier.mean) + " across " + frontier.n + " tasks.")];
     if (bestOpen) parts.push(card("Best open weights", bestOpen.m, pct(bestOpen.mean) + " on the index, evaluated on " + bestOpen.n + " tasks."));
-    if (hb) parts.push(cardBench("Hardest suite", hb, "Lowest ceiling among scored tasks: the best model reaches " + pct(hardest.top) + "."));
+
     return parts.join("");
   }
 
