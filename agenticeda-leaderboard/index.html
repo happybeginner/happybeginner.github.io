@@ -186,6 +186,9 @@
     animation: draw 2.2s cubic-bezier(.4,0,.2,1) forwards; transition: opacity .18s ease; }
   .tl-line.is-dim, .tl-dot.is-dim, .tl-label.is-dim, .tl-lead.is-dim { opacity: .16; }
   .tl-line.is-on { stroke-width: 3.2; }
+  .tl-pt { transition: r .15s ease; pointer-events: all; }
+  .tl-pt.is-dim { opacity: .16; }
+  .tl-pt:hover { r: 5; }
   .tl-lead { stroke-width: 1; opacity: .5; }
   .tl-chip {
     display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
@@ -4205,19 +4208,30 @@
       var color = TREND_COLORS[idx % TREND_COLORS.length];
       var vals = d.series[row.lab];
       var pts = [];
+      var marks = [];
       vals.forEach(function (v, i) {
         if (v === null) return;
-        pts.push([x(steps[i].date), y(v)]);
+        var px = x(steps[i].date), py = y(v);
+        pts.push([px, py]);
+        var hit = steps[i].labs[row.lab];
+        marks.push({ x: px, y: py, name: steps[i].name, rank: hit ? hit.rank : Math.round(v), of: hit ? hit.of : "" });
       });
       if (pts.length < 2) return;
       // carry the last observation to the right edge so every line ends on the axis
       var tail = pts[pts.length - 1];
+      var lastMark = marks[marks.length - 1];
       pts.push([x(t1), tail[1]]);
       var path = smoothPath(pts);
       var dim = TREND_STATE.lab && TREND_STATE.lab !== row.lab ? " is-dim" : "";
       var on = TREND_STATE.lab === row.lab ? " is-on" : "";
       svg += '<path class="tl-line' + dim + on + '" d="' + path + '" stroke="' + color + '"/>';
-      svg += '<circle class="tl-dot' + dim + '" cx="' + tail[0].toFixed(1) + '" cy="' + tail[1].toFixed(1) + '" r="4" fill="' + color + '"/>';
+      marks.forEach(function (mk) {
+        svg += '<circle class="tl-pt' + dim + on + '" cx="' + mk.x.toFixed(1) + '" cy="' + mk.y.toFixed(1) +
+          '" r="' + (TREND_STATE.lab === row.lab ? 3.4 : 2.6) + '" fill="#fff" stroke="' + color + '">' +
+          '<title>' + esc(row.lab) + " · " + esc(mk.name) + " · rank #" + mk.rank +
+          (mk.of ? " of " + mk.of : "") + "</title></circle>";
+      });
+      svg += '<circle class="tl-dot' + dim + '" cx="' + lastMark.x.toFixed(1) + '" cy="' + lastMark.y.toFixed(1) + '" r="4" fill="' + color + '"/>';
       endLabels.push({ lab: row.lab, color: color, y: tail[1], x: tail[0], dim: dim });
       legend += '<button type="button" class="tl-chip' + on + '" data-lab="' + esc(row.lab) + '"><i style="background:' + color + '"></i>' + esc(row.lab) + "</button>";
     });
