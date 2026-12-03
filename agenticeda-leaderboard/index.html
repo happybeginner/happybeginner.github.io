@@ -4146,7 +4146,16 @@
         return BENCH_DATE[bid] <= d + 1e-9 && SCORES[bid];
       });
 
-      var idx = liveModels.map(function (i) { return { i: i, v: modelIndex(i, availBench) }; })
+      // a lab is only comparable on benchmarks that every live lab has scored
+      var shared = availBench.filter(function (bid) {
+        return liveModels.every(function (i) {
+          var v = SCORES[bid] ? SCORES[bid][i] : null;
+          return typeof v === "number" && v !== null;
+        });
+      });
+      var basis = shared.length >= 2 ? shared : availBench;
+
+      var idx = liveModels.map(function (i) { return { i: i, v: modelIndex(i, basis) }; })
         .filter(function (r) { return r.v !== null; })
         .sort(function (a, b) { return b.v - a.v; });
       var rank = {};
@@ -4163,7 +4172,7 @@
 
       return {
         date: d, key: monthKey(d), rank: rank, bench: bench,
-        live: liveModels, avail: availBench,
+        live: liveModels, avail: availBench, basis: basis,
         newModels: models.filter(function (i) { return Math.abs(RELEASE[MODELS[i].id].d - d) < 1e-9; }),
         newBenches: Object.keys(BENCH_DATE).filter(function (bid) { return Math.abs(BENCH_DATE[bid] - d) < 1e-9 && SCORES[bid]; })
       };
@@ -4286,7 +4295,7 @@
     box.innerHTML =
       '<div class="tip-head"><b>' + esc(m.org) + "</b><span>" + n.key + " \u00b7 " + n.live.length + " labs \u00b7 " + n.avail.length + " benchmarks</span></div>" +
       '<div class="tip-note" style="color:var(--ink-3)">' + esc(m.name) + "</div>" +
-      (rk ? '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + n.avail.length + " benchmarks</span>" +
+      (rk ? '<div class="tip-hit"><span class="tip-lab">Index</span><span class="tip-model">' + n.basis.length + " shared benchmarks</span>" +
         '<span class="tip-rank">#' + rk.rank + ' <em>of ' + rk.of + '</em></span><span class="tip-score">' + fmtNum(rk.index) + "</span></div>" : "") +
       (fresh ? '<div class="tip-top"><span class="tip-cap">New benchmarks this month</span><ul>' + fresh + "</ul></div>" : "") +
       '<div class="tip-top"><span class="tip-cap">Best three so far</span><ul>' + best.map(function (b) {
