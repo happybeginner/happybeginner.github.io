@@ -222,6 +222,8 @@
   .tl-chip i { width: 14px; height: 3px; border-radius: 2px; }
   .tl-chip:hover { border-color: var(--ink-3); color: var(--ink); }
   .tl-chip.is-on { border-color: var(--ink); color: var(--ink); font-weight: 600; }
+  .trend-empty { padding: 26px 6px 30px; max-width: 720px; font-size: 13px; line-height: 1.65; color: var(--ink-3); }
+  .trend-empty a { color: var(--ink-2); }
   .trend-detail { border-top: 1px solid var(--line-2); margin-top: 8px; padding: 12px 2px 8px; }
   .td-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
   .td-head b { font-family: var(--serif); font-size: 17px; font-weight: 400; }
@@ -4112,6 +4114,11 @@
     semiagent: 2026.83, semibench: 2026.83, pcbagent: 2026.83, rfschem: 2026.90
   };
 
+  // A score may only be used from the month it was measured. All 180 cells in
+  // SCORES come from a single run (Micius-Flash, Nov 2026), so nothing is
+  // visible before then — history is never back-filled with later results.
+  const EVAL_DATE = 2026.83;
+
   const TREND_COLORS = ["#ff9a4d", "#b39bfb", "#fb7185", "#38bdf8", "#475569",
                         "#818cf8", "#4285f4", "#d97757", "#111827", "#12a86b"];
   const TREND_STATE = { model: null };
@@ -4145,7 +4152,7 @@
     var nodes = marks.map(function (d) {
       var liveModels = models.filter(function (i) { return RELEASE[MODELS[i].id].d <= d + 1e-9; });
       var availBench = Object.keys(BENCH_DATE).filter(function (bid) {
-        return BENCH_DATE[bid] <= d + 1e-9 && SCORES[bid];
+        return BENCH_DATE[bid] <= d + 1e-9 && EVAL_DATE <= d + 1e-9 && SCORES[bid];
       });
 
       // a lab is only comparable on benchmarks that every live lab has scored
@@ -4178,7 +4185,9 @@
         newModels: models.filter(function (i) { return Math.abs(RELEASE[MODELS[i].id].d - d) < 1e-9; }),
         newBenches: Object.keys(BENCH_DATE).filter(function (bid) { return Math.abs(BENCH_DATE[bid] - d) < 1e-9 && SCORES[bid]; })
       };
-    }).filter(function (n) { return n.live.length > 0; });
+    }).filter(function (n) {
+      return n.live.length > 0 && Object.keys(n.rank).length > 0;
+    });
 
     return { nodes: nodes };
   }
@@ -4202,7 +4211,18 @@
 
     var d = trendData();
     var nodes = d.nodes;
-    if (nodes.length < 3) { el.hidden = true; return; }
+    if (nodes.length < 3) {
+      el.hidden = false;
+      $("#trendLegend").innerHTML = "";
+      $("#trendPlot").innerHTML = '<div class="trend-empty">' +
+        "No history to plot yet. Every score on this page was measured in one evaluation run " +
+        "(Micius-Flash, November 2026), so a lab can only be scored from that month onward. " +
+        "The trend becomes a real time series once later runs are recorded month by month." +
+        '<a href="/agenticeda-leaderboard/citation/">How the data is collected</a></div>';
+      $("#trendSub").textContent = "1 evaluation vintage so far · no earlier data exists to compare against";
+      renderTrendDetail(d);
+      return;
+    }
 
     var W = 1000, H = 320, padL = 34, padR = 120, padT = 20, padB = 30;
     var t0 = nodes[0].date, t1 = nodes[nodes.length - 1].date;
