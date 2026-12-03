@@ -4543,13 +4543,13 @@
 
   // model name prefix -> lab, used to fold benchmark tables into lab standings
   const LAB_RULES = [
-    [/^(claude|anthropic)/i, "Anthropic"],
-    [/^(gpt|openai|o1|o3|o4)/i, "OpenAI"],
-    [/^(gemini|palm)/i, "Google"],
-    [/^(llama|meta)/i, "Meta"],
-    [/^deepseek/i, "DeepSeek"],
-    [/^(qwen|qwq)/i, "Alibaba"],
-    [/^kimi|moonshot/i, "Moonshot AI"],
+    [/\b(claude|anthropic)/i, "Anthropic"],
+    [/\b(gpt|openai|codex|o1|o3|o4)/i, "OpenAI"],
+    [/\b(gemini|palm)/i, "Google"],
+    [/\b(llama|meta)/i, "Meta"],
+    [/\bdeepseek/i, "DeepSeek"],
+    [/\b(qwen|qwq)/i, "Alibaba"],
+    [/\b(kimi|moonshot)/i, "Moonshot AI"],
     [/^(glm|chatglm)/i, "Zhipu"],
     [/^(mistral|mixtral|ministral|codestral)/i, "Mistral"],
     [/^(internlm|internvl)/i, "Shanghai AI Lab"],
