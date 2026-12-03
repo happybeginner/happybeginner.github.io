@@ -312,6 +312,14 @@
   .best { white-space: nowrap; font-size: 12.5px; }
   .best .who { color: var(--ink-3); margin-right: 8px; font-size: 11.5px; }
   .best .val { font-weight: 650; font-variant-numeric: tabular-nums; }
+  .best-metric { display: block; margin-top: 2px; font-size: 10.5px; color: var(--ink-4); }
+
+  .mgrid { display: grid; gap: 4px; max-width: 620px; }
+  .mrow { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 18px; align-items: baseline; font-size: 12.5px; padding: 3px 0; border-bottom: 1px solid var(--line-2); }
+  .mrow:last-child { border-bottom: 0; }
+  .mname { color: var(--ink-2); }
+  .mname em { font-style: normal; color: var(--ink-4); margin-left: 10px; }
+  .mval { text-align: right; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
 
   .expbtn {
     width: 26px; height: 26px; border-radius: 7px; border: 1px solid transparent;
@@ -628,6 +636,845 @@
     cvdp:            [43.70, 39.40, 57.95, 59.60, 50.99, 57.28, 57.00, null,  65.80, 58.90]
   };
 
+  // Results reported in each benchmark's own paper, copied from its results tables.
+  const PAPER =   {
+    "pcbbench": {
+      "source": "Tables 2–4",
+      "metrics": [
+        {
+          "label": "Routing CQ accuracy",
+          "model": "GPT-5",
+          "value": 99.16,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Multimodal CBC accuracy",
+          "model": "GPT-5",
+          "value": 83.26,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Wiring-error ID accuracy",
+          "model": "Gemini 2.5 Pro",
+          "value": 100.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Design-understanding F1",
+          "model": "Qwen-VL-Max",
+          "value": 0.8628,
+          "unit": "F1",
+          "note": ""
+        }
+      ]
+    },
+    "omnisch": {
+      "source": "Table 2",
+      "metrics": [
+        {
+          "label": "Symbol detection F1",
+          "model": "Gemini 2.5 Flash",
+          "value": 0.6636,
+          "unit": "F1",
+          "note": ""
+        },
+        {
+          "label": "Net detection F1",
+          "model": "Gemini 2.5 Flash",
+          "value": 0.2744,
+          "unit": "F1",
+          "note": ""
+        },
+        {
+          "label": "Net-name accuracy",
+          "model": "Gemini 2.5 Flash",
+          "value": 0.2507,
+          "unit": "acc.",
+          "note": ""
+        },
+        {
+          "label": "Graph IoU",
+          "model": "Gemini 2.5 Flash",
+          "value": 0.1945,
+          "unit": "IoU",
+          "note": ""
+        }
+      ]
+    },
+    "pcbworld": {
+      "source": "Table 3",
+      "metrics": [
+        {
+          "label": "Clean pass (synthetic, @5)",
+          "model": "PPO (PCBWorld)",
+          "value": 1.0,
+          "unit": "frac.",
+          "note": ""
+        },
+        {
+          "label": "Clean pass (real, @5)",
+          "model": "PPO (w/o finish)",
+          "value": 0.94,
+          "unit": "frac.",
+          "note": ""
+        },
+        {
+          "label": "Clean pass (D3-B, @5)",
+          "model": "Freerouting",
+          "value": 0.78,
+          "unit": "frac.",
+          "note": ""
+        },
+        {
+          "label": "Potential gain, @5",
+          "model": "PPO (PCBWorld)",
+          "value": 16.24,
+          "unit": "score",
+          "note": ""
+        }
+      ]
+    },
+    "edabench": {
+      "source": "Table 5",
+      "metrics": [
+        {
+          "label": "Difficulty-weighted score",
+          "model": "Codex GPT-5.5 web",
+          "value": 0.0458,
+          "unit": "score",
+          "note": ""
+        },
+        {
+          "label": "Medium tasks",
+          "model": "Codex GPT-5.5 web",
+          "value": 13.75,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Hard tasks",
+          "model": "Codex GPT-5.5 web",
+          "value": 7.08,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Extreme tasks",
+          "model": "Codex GPT-5.5 web",
+          "value": 2.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "hwebench-sch": {
+      "source": "Tables III–V",
+      "metrics": [
+        {
+          "label": "Static-rule pass rate",
+          "model": "Claude Sonnet 4.5",
+          "value": 77.73,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Simulation pass rate",
+          "model": "Claude Sonnet 4.5",
+          "value": 67.92,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Correct design rate",
+          "model": "Claude Sonnet 4.5",
+          "value": 8.15,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "hwebench-bug": {
+      "source": "Abstract · main results",
+      "metrics": [
+        {
+          "label": "Task resolve rate",
+          "model": "best agent harness",
+          "value": 70.7,
+          "unit": "%",
+          "note": ""
+        }
+      ],
+      "note": "417 repository-level bug-repair tasks across six open-source hardware projects."
+    },
+    "netlistbench": {
+      "source": "Table 2",
+      "metrics": [
+        {
+          "label": "Overall pass rate",
+          "model": "Claude Sonnet 4.6",
+          "value": 82.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Device-addition",
+          "model": "Claude Sonnet 4.6",
+          "value": 83.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Equivalence judgment",
+          "model": "Claude Sonnet 4.6",
+          "value": 90.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "15-step compound edit",
+          "model": "GPT-4.1",
+          "value": 34.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "pluto": {
+      "source": "Table 3(a) + abstract",
+      "metrics": [
+        {
+          "label": "pass@1 (functional)",
+          "model": "DeepSeek-Coder-33B",
+          "value": 78.3,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "eff@1 area",
+          "model": "DeepSeek-Coder-33B",
+          "value": 63.8,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "eff@1 delay",
+          "model": "DeepSeek-Coder-33B",
+          "value": 65.9,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "eff@1 power",
+          "model": "DeepSeek-Coder-33B",
+          "value": 64.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "chipbench": {
+      "source": "Tables 2–4",
+      "metrics": [
+        {
+          "label": "Verilog generation pass@1",
+          "model": "MAGE (DeepSeek-V3)",
+          "value": 37.41,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Verilog debugging pass@1",
+          "model": "Claude 4.5 Opus",
+          "value": 47.45,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Python reference-model pass@1",
+          "model": "Claude 4.5 Sonnet",
+          "value": 15.93,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "CPU-IP generation pass@1",
+          "model": "Claude 4.5 Opus",
+          "value": 22.22,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "vhdlbench": {
+      "source": "Figure 3 + Table 1",
+      "metrics": [
+        {
+          "label": "pass@1",
+          "model": "Gemini 3 Pro",
+          "value": 84.95,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "pass@5",
+          "model": "Gemini 3 Pro",
+          "value": 90.29,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "AST similarity",
+          "model": "GPT-5.1 Codex Max",
+          "value": 88.96,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "rule2drc": {
+      "source": "Tables 2 & 4",
+      "metrics": [
+        {
+          "label": "Success rate (BoN-20)",
+          "model": "GPT-OSS-120B + SplitTester",
+          "value": 63.8,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Oracle@20",
+          "model": "GPT-OSS-120B",
+          "value": 72.1,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Sample-1 success",
+          "model": "GPT-OSS-120B",
+          "value": 32.5,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Error rate",
+          "model": "GPT-OSS-120B + SplitTester",
+          "value": 4.1,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "rtllm": {
+      "source": "Tables III–IV",
+      "metrics": [
+        {
+          "label": "Syntax correctness",
+          "model": "GPT-4.0 + self-planning",
+          "value": 90.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Functional (of 30)",
+          "model": "GPT-4.0 + self-planning",
+          "value": 19.0,
+          "unit": "/ 30",
+          "note": ""
+        },
+        {
+          "label": "Best PPA area (of 30)",
+          "model": "GPT-4.0",
+          "value": 8.0,
+          "unit": "/ 30",
+          "note": ""
+        }
+      ]
+    },
+    "archxbench": {
+      "source": "Table II",
+      "metrics": [
+        {
+          "label": "Benchmarks solved @5",
+          "model": "o4-mini-high",
+          "value": 16.0,
+          "unit": "/ 30",
+          "note": ""
+        },
+        {
+          "label": "AES-128 core testbench",
+          "model": "Claude Sonnet 4.0",
+          "value": 100.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "chipgptv": {
+      "source": "Table 3",
+      "metrics": [
+        {
+          "label": "Functional pass@5",
+          "model": "GPT-4V (vision+text)",
+          "value": 71.81,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Syntax pass@5",
+          "model": "GPT-4V (vision+text)",
+          "value": 84.38,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Functional, simple prompts",
+          "model": "GPT-4V (vision+text)",
+          "value": 40.63,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "genben": {
+      "source": "Figure 10",
+      "metrics": [
+        {
+          "label": "Function correctness",
+          "model": "Claude 3.5",
+          "value": 35.4,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Debugging",
+          "model": "Claude 3.5",
+          "value": 55.4,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Synthesizability",
+          "model": "GPT-4o",
+          "value": 96.9,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "realbench": {
+      "source": "Table III",
+      "metrics": [
+        {
+          "label": "Module func@5",
+          "model": "DS-V3-671B",
+          "value": 17.3,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Module formal@5",
+          "model": "DS-R1-671B",
+          "value": 15.4,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "System-level func/formal",
+          "model": "all 10 LLMs",
+          "value": 0.0,
+          "unit": "%",
+          "note": ""
+        }
+      ],
+      "note": "Every model scores 0 on the system-level E203 CPU tasks."
+    },
+    "resbench": {
+      "source": "Tables 4–5",
+      "metrics": [
+        {
+          "label": "Functional categories won",
+          "model": "GPT-o1-mini",
+          "value": 5.0,
+          "unit": "/ 12",
+          "note": ""
+        },
+        {
+          "label": "Lowest-LUT problems won",
+          "model": "GPT-o1-mini",
+          "value": 19.0,
+          "unit": "of 28",
+          "note": ""
+        }
+      ]
+    },
+    "rtlrepo": {
+      "source": "Table II",
+      "metrics": [
+        {
+          "label": "Edit similarity",
+          "model": "GPT-4",
+          "value": 71.87,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Exact match",
+          "model": "GPT-4",
+          "value": 48.5,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "pyhdl": {
+      "source": "Table 2",
+      "metrics": [
+        {
+          "label": "Verilog pass@1",
+          "model": "GPT-4 Turbo",
+          "value": 72.2,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "PyMTL3 pass@1",
+          "model": "GPT-4",
+          "value": 47.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "MyHDL pass@1",
+          "model": "GPT-4 Turbo",
+          "value": 62.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "creativeval": {
+      "source": "Table I",
+      "metrics": [
+        {
+          "label": "Creativity score",
+          "model": "GPT-3.5",
+          "value": 0.2201,
+          "unit": "score",
+          "note": ""
+        },
+        {
+          "label": "Functionality pass@10",
+          "model": "GPT-4",
+          "value": 0.375,
+          "unit": "frac.",
+          "note": ""
+        },
+        {
+          "label": "Originality",
+          "model": "CodeLlama-13B",
+          "value": 0.3021,
+          "unit": "score",
+          "note": ""
+        }
+      ]
+    },
+    "rtlfixer": {
+      "source": "Tables 1–2",
+      "metrics": [
+        {
+          "label": "Syntax-error fix rate",
+          "model": "GPT-3.5 + RTLFixer",
+          "value": 98.5,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "pass@1 Machine",
+          "model": "GPT-3.5 + RTLFixer",
+          "value": 79.9,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "pass@1 Human",
+          "model": "GPT-3.5 + RTLFixer",
+          "value": 36.8,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "meic": {
+      "source": "Tables 3–4",
+      "metrics": [
+        {
+          "label": "Syntax-error fix rate",
+          "model": "GPT-4 + MEIC",
+          "value": 92.68,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Function-error fix rate",
+          "model": "GPT-4 + MEIC",
+          "value": 78.39,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Debug speedup",
+          "model": "GPT-4 + MEIC",
+          "value": 48.0,
+          "unit": "x",
+          "note": ""
+        }
+      ]
+    },
+    "autobench": {
+      "source": "Table 1",
+      "metrics": [
+        {
+          "label": "Eval2 pass@1 (156 tasks)",
+          "model": "AutoBench (GPT-4 Turbo)",
+          "value": 44.81,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Eval0 pass@1",
+          "model": "AutoBench",
+          "value": 95.71,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Eval2 pass@1 (SEQ, 75)",
+          "model": "AutoBench",
+          "value": 26.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "verifllmbench": {
+      "source": "Table III",
+      "metrics": [
+        {
+          "label": "Testbench build success",
+          "model": "Gemini 1.5 Pro",
+          "value": 88.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Average coverage",
+          "model": "Gemini 1.5 Pro",
+          "value": 79.3,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "rtlbenchmt": {
+      "source": "Tables 2–3",
+      "metrics": [
+        {
+          "label": "Flawed tasks found (RTLLM)",
+          "model": "RTL-BenchMT",
+          "value": 10.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "GPT-4o pass@1 after revision",
+          "model": "GPT-4o",
+          "value": 71.1,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Drop under rewriting",
+          "model": "CodeV",
+          "value": 9.6,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "asserteval": {
+      "source": "Tables 2–3",
+      "metrics": [
+        {
+          "label": "FPV pass (avg)",
+          "model": "AssertLLM",
+          "value": 90.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Syntax correctness",
+          "model": "AssertLLM",
+          "value": 100.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "COI coverage",
+          "model": "AssertLLM",
+          "value": 97.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "sdcbench": {
+      "source": "Tables 2–4",
+      "metrics": [
+        {
+          "label": "Syntax correctness",
+          "model": "LLM4SDC",
+          "value": 1.0,
+          "unit": "ratio",
+          "note": ""
+        },
+        {
+          "label": "Semantic fidelity",
+          "model": "LLM4SDC",
+          "value": 0.93,
+          "unit": "ratio",
+          "note": ""
+        },
+        {
+          "label": "False-path accuracy",
+          "model": "LLM4SDC",
+          "value": 0.67,
+          "unit": "ratio",
+          "note": ""
+        }
+      ]
+    },
+    "reflectbench": {
+      "source": "Abstract",
+      "metrics": [
+        {
+          "label": "Gain on ReflectVDB",
+          "model": "ReflectBench",
+          "value": 7.6,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Gain on AutoBench",
+          "model": "ReflectBench",
+          "value": 4.5,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Coverage gain",
+          "model": "ReflectBench",
+          "value": 3.8,
+          "unit": "%",
+          "note": ""
+        }
+      ],
+      "note": "Relative gains over ConfiBench; absolute table values are paywalled."
+    },
+    "picbench": {
+      "source": "Tables III–IV",
+      "metrics": [
+        {
+          "label": "Syntax pass@1",
+          "model": "GPT-4o / Gemini 1.5 Pro",
+          "value": 95.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Functionality pass@1",
+          "model": "Claude 3.5 Sonnet",
+          "value": 43.33,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Functionality pass@5",
+          "model": "Claude 3.5 Sonnet",
+          "value": 62.5,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "chateda": {
+      "source": "Figure 5",
+      "metrics": [
+        {
+          "label": "Grade-A rate (50 tasks)",
+          "model": "AutoMage2",
+          "value": 82.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "cvdp": {
+      "source": "Tables 2–4",
+      "metrics": [
+        {
+          "label": "Non-agentic pass@1",
+          "model": "Claude 3.7 Sonnet",
+          "value": 33.56,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Agentic pass@1",
+          "model": "Claude 3.7 Sonnet",
+          "value": 29.0,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Code comprehension",
+          "model": "Claude 3.7 Sonnet",
+          "value": 71.0,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    },
+    "mmcircuiteval": {
+      "source": "Tables III–IV",
+      "metrics": [
+        {
+          "label": "Overall QA accuracy",
+          "model": "GPT-4v",
+          "value": 69.4,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Back-end design",
+          "model": "GPT-4v",
+          "value": 48.2,
+          "unit": "%",
+          "note": ""
+        },
+        {
+          "label": "Multimodal subset",
+          "model": "GPT-4v",
+          "value": 73.6,
+          "unit": "%",
+          "note": ""
+        }
+      ]
+    }
+  };
+
   const BENCHES = [
     /* ---- PCB (board level) ---- */
     { id: "cuabench", name: "Cua-Bench · KiCad", cls: "board", seg: "pcb", n: 25, label: "25", unit: "KiCad tasks", target: "Computer-use agents on professional software, including KiCad schematic tasks.", href: "https://snorkel.ai/blog/cua-bench-benchmarking-computer-use-agents-on-professional-software/", from: "pcb", sub: "25 KiCad schematic tasks inside Cua-Bench" },
@@ -845,7 +1692,7 @@
       const seg = state.stage === "All" ? null : SEG_INFO[state.stage];
       $("#pageTitle").textContent = seg ? seg.label : "All benchmarks";
       const rows = state.stage === "All" ? BENCHES : BENCHES.filter((b) => b.seg === state.stage);
-      const scored = rows.filter((b) => SCORES[b.id] || b.results).length;
+      const scored = rows.filter((b) => SCORES[b.id] || b.results || PAPER[b.id]).length;
       $("#pageSub").textContent = (seg ? CLS_INFO[seg.cls].label + " handoffs · " : "") +
         rows.length + " suites in the catalogue · " + scored + " with reported scores.";
       $("#seg").hidden = true;
@@ -914,8 +1761,9 @@
 
   function noteHTML() {
     if (state.nav === "bench") {
-      return "<b>Scale</b> follows each cited release and keeps the source’s native unit; “—” means the source does not state a fixed size. " +
-        "<b>Best score</b> comes from Micius-Flash (arXiv:2611.10015); PCBInnoBench reports its own Pass@1 results (marked †), a different protocol.";
+      return "<b>Scale</b> is the count printed in the benchmark’s own release. <b>Best score</b> is the top number that paper reports " +
+        "(every reported metric is listed when you expand the row); benchmarks covered by the Micius-Flash evaluation (arXiv:2611.10015) " +
+        "also show the 10-model comparison. PCBInnoBench’s Pass@1 is marked † because agent harnesses use a different protocol.";
     }
     return state.basis === "shared"
       ? "<b>Shared tasks only.</b> The index averages the " + SHARED.length + " tasks that every model reports, so the ranking is directly comparable. Scores are percentages reported in Micius-Flash (arXiv:2611.10015)."
@@ -1016,15 +1864,33 @@
     });
   }
 
+  function fmtNum(v) {
+    if (v !== 0 && Math.abs(v) < 1) return v.toFixed(4);
+    if (Math.abs(v - Math.round(v)) < 1e-9) return v.toFixed(2);
+    return v.toFixed(2);
+  }
+
+  function paperTop(b) {
+    var p = PAPER[b.id];
+    if (!p || !p.metrics || !p.metrics.length) return null;
+    var pct = p.metrics.filter(function (x) { return x.unit === "%"; });
+    var pool = pct.length ? pct : p.metrics;
+    return pool.reduce(function (a, m) { return m.value > a.value ? m : a; }, pool[0]);
+  }
+
   function benchBest(b) {
+    var pt = paperTop(b);
+    if (pt) {
+      return { who: pt.model, val: fmtNum(pt.value), label: pt.label, src: "paper" };
+    }
     if (SCORES[b.id]) {
       let best = null;
       SCORES[b.id].forEach((v, i) => { if (v !== null && (best === null || v > best.v)) best = { v, m: MODELS[i] }; });
-      return best ? { who: best.m.name, val: pct(best.v) } : null;
+      return best ? { who: best.m.name, val: pct(best.v), label: "Micius-Flash", src: "micius" } : null;
     }
     if (b.results) {
       const top = b.results.rows.reduce((a, r) => (r.guided > a.guided ? r : a), b.results.rows[0]);
-      return { who: top.name.replace(/\s*xhigh$/, "") + " †", val: one(top.guided) };
+      return { who: top.name.replace(/\s*xhigh$/, "") + " †", val: one(top.guided), label: "Pass@1 (guided)", src: "paper" };
     }
     return null;
   }
@@ -1033,7 +1899,7 @@
     const rows = benchRows();
     $("#cards").innerHTML = "";
 
-    const scored = rows.filter((b) => SCORES[b.id] || b.results)
+    const scored = rows.filter((b) => SCORES[b.id] || b.results || PAPER[b.id])
       .map((b) => { const best = benchBest(b); return { label: b.name, value: parseFloat(best.val) }; })
       .sort((a, b) => b.value - a.value).slice(0, chartLimit() - 2);
     chartHTML(scored, "Top " + scored.length + " by best score · percentage");
@@ -1050,31 +1916,44 @@
 
     $("#tbody").innerHTML = rows.map((b, idx) => {
       const best = benchBest(b);
-      const hasDetail = !!SCORES[b.id] || !!b.results;
+      const hasDetail = !!SCORES[b.id] || !!b.results || !!PAPER[b.id];
       const link = b.href
         ? '<a class="blink" href="' + esc(b.href) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(b.name) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>'
         : "";
       const sub = b.sub ? '<span class="bsub">' + esc(b.sub) + "</span>" : "";
       const scale = b.label === "—" ? '<span class="none">—</span>' : "<b>" + esc(b.label) + "</b><span>" + esc(b.unit) + "</span>";
       const bestCell = best
-        ? '<span class="who">' + esc(best.who) + '</span><span class="val">' + esc(best.val) + "</span>"
-        : '<span class="none">—</span>';
+        ? '<span class="who">' + esc(best.who) + '</span><span class="val">' + esc(best.val) + "</span>" +
+          (best.label ? '<span class="best-metric">' + esc(best.label) + "</span>" : "")
+        : '<span class="none" title="A resource release without a reported leaderboard">no leaderboard</span>';
 
       let detail = "";
       if (hasDetail) {
+        var pdata = PAPER[b.id];
+        if (pdata && pdata.metrics && pdata.metrics.length) {
+          detail += '<div class="xp"><div class="xp-head"><b>Reported results</b>' +
+            '<span class="xp-sub">from the benchmark paper</span>' +
+            '<span class="xp-src">' + esc(pdata.source || "") + '</span></div><div class="mgrid">' +
+            pdata.metrics.map(function (mt) {
+              return '<div class="mrow"><span class="mname">' + esc(mt.label) +
+                '<em>' + esc(mt.model) + "</em></span>" +
+                '<span class="mval">' + fmtNum(mt.value) + " " + esc(mt.unit || "%") + "</span></div>";
+            }).join("") + "</div>" +
+            (pdata.note ? '<p class="xp-note">' + esc(pdata.note) + "</p>" : "") + "</div>";
+        }
         if (SCORES[b.id]) {
           const entries = SCORES[b.id].map((v, i) => ({ v, m: MODELS[i] })).filter((e) => e.v !== null).sort((a, c) => c.v - a.v);
           const topV = entries.length ? entries[0].v : null;
           const missing = MODELS.length - entries.length;
-          detail = '<div class="xp"><div class="xp-head"><b>Scores</b>' + (b.sub ? '<span class="xp-sub">' + esc(b.sub) + "</span>" : "") +
+          detail += '<div class="xp"><div class="xp-head"><b>Micius-Flash scores</b>' + (b.sub ? '<span class="xp-sub">' + esc(b.sub) + "</span>" : "") +
             '<span class="xp-src">Micius-Flash · arXiv:2611.10015</span></div><div class="scoregrid">' +
             entries.map((e) => '<div class="srow' + (e.v === topV ? " is-top" : "") + '">' +
               '<span class="sname" title="' + esc(e.m.name) + '">' + esc(e.m.name) + "</span>" +
               '<span class="sbar"><i style="width:' + Math.max(2, e.v) + '%"></i></span>' +
               '<span class="sval">' + pct(e.v) + "</span></div>").join("") +
             "</div>" + (missing ? '<p class="xp-note">' + missing + " of " + MODELS.length + " models were not evaluated on this benchmark.</p>" : "") + "</div>";
-        } else {
-          detail = '<div class="xp"><div class="xp-head"><b>Pass@1</b><span class="xp-sub">base vs guided prompt</span>' +
+        } else if (b.results) {
+          detail += '<div class="xp"><div class="xp-head"><b>Pass@1</b><span class="xp-sub">base vs guided prompt</span>' +
             '<span class="xp-src">PCBInnoBench · NeurIPS 2026</span></div><div class="resgrid">' +
             '<div class="resrow head"><span>Configuration</span><span class="num">Base</span><span class="num">Guided</span></div>' +
             b.results.rows.map((r) => '<div class="resrow"><span class="rname" title="' + esc(r.name) + '">' + esc(r.name) + "</span>" +
