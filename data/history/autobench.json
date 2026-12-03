@@ -1,0 +1,73 @@
+{
+ "benchmark": "autobench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 1 - Main results of AutoBench (pass@1 ratio, gpt-4-turbo-2024-04-09)",
+   "metrics": [
+    {
+     "name": "Eval0 pass@1 (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Eval1 pass@1 (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Eval2 pass@1 (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "AutoBench (Ours) - SEQ (75 tasks)",
+     "values": [
+      97.33,
+      37.07,
+      26.0
+     ]
+    },
+    {
+     "model": "AutoBench (Ours) - Total (156 tasks)",
+     "values": [
+      95.71,
+      51.47,
+      44.81
+     ]
+    },
+    {
+     "model": "AutoBench (Ours) - CMB (81 tasks)",
+     "values": [
+      94.2,
+      64.81,
+      62.22
+     ]
+    },
+    {
+     "model": "Baseline - CMB (81 tasks)",
+     "values": [
+      83.58,
+      58.52,
+      47.65
+     ]
+    },
+    {
+     "model": "Baseline - Total (156 tasks)",
+     "values": [
+      70.06,
+      41.73,
+      28.46
+     ]
+    },
+    {
+     "model": "Baseline - SEQ (75 tasks)",
+     "values": [
+      55.47,
+      23.6,
+      7.73
+     ]
+    }
+   ]
+  }
+ ]
+}

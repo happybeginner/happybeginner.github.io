@@ -1,0 +1,191 @@
+{
+ "benchmark": "chipbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2 (Verilog generation), Table 3 (Python reference model), Table 4 (Verilog debugging); Average columns",
+   "metrics": [
+    {
+     "name": "Verilog generation: pass@1 avg (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Verilog generation: pass@5 avg (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Verilog debugging: pass@1 avg (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Verilog debugging: pass@5 avg (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Python reference model: pass@1 avg (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Python reference model: pass@5 avg (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Mage (DeepSeek-V3)",
+     "values": [
+      37.41,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Claude 4.5 Opus",
+     "values": [
+      30.74,
+      38.52,
+      47.45,
+      60.04,
+      13.33,
+      15.56
+     ]
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "values": [
+      30.74,
+      39.63,
+      29.61,
+      51.8,
+      14.81,
+      20.37
+     ]
+    },
+    {
+     "model": "DeepSeek-Coder-V2.5",
+     "values": [
+      29.26,
+      32.59,
+      35.67,
+      42.61,
+      12.22,
+      13.33
+     ]
+    },
+    {
+     "model": "GPT-5.2",
+     "values": [
+      26.29,
+      31.85,
+      32.66,
+      56.05,
+      14.44,
+      18.15
+     ]
+    },
+    {
+     "model": "GPT-5",
+     "values": [
+      24.81,
+      31.48,
+      43.59,
+      57.1,
+      13.33,
+      18.15
+     ]
+    },
+    {
+     "model": "DeepSeek-R1",
+     "values": [
+      23.7,
+      33.7,
+      44.22,
+      61.71,
+      14.44,
+      14.44
+     ]
+    },
+    {
+     "model": "Claude 4.5 Haiku",
+     "values": [
+      19.26,
+      27.04,
+      34.84,
+      44.3,
+      13.33,
+      13.33
+     ]
+    },
+    {
+     "model": "Claude 4.5 Sonnet",
+     "values": [
+      12.59,
+      21.48,
+      2.71,
+      4.79,
+      15.93,
+      15.93
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      10.37,
+      14.81,
+      7.56,
+      20.77,
+      11.11,
+      13.33
+     ]
+    },
+    {
+     "model": "GPT-3.5 Turbo",
+     "values": [
+      8.15,
+      12.59,
+      10.0,
+      21.25,
+      5.56,
+      6.67
+     ]
+    },
+    {
+     "model": "Llama 3.1 8B",
+     "values": [
+      7.04,
+      8.15,
+      7.77,
+      14.67,
+      2.22,
+      5.56
+     ]
+    },
+    {
+     "model": "Llama 3.3 70B",
+     "values": [
+      7.04,
+      12.59,
+      23.71,
+      29.63,
+      8.89,
+      10.0
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "values": [
+      1.11,
+      12.59,
+      0.83,
+      0.83,
+      13.33,
+      15.56
+     ]
+    }
+   ]
+  }
+ ]
+}

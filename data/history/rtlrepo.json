@@ -1,0 +1,63 @@
+{
+ "benchmark": "rtlrepo",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table II",
+   "metrics": [
+    {
+     "name": "Edit Similarity",
+     "unit": "%"
+    },
+    {
+     "name": "Exact Match",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-4",
+     "values": [
+      71.87,
+      48.5
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      61.4,
+      33.8
+     ]
+    },
+    {
+     "model": "RTLCoder-DeepSeek",
+     "values": [
+      48.1,
+      16.2
+     ]
+    },
+    {
+     "model": "Starcoder2",
+     "values": [
+      48.0,
+      17.0
+     ]
+    },
+    {
+     "model": "VeriGen",
+     "values": [
+      43.9,
+      9.5
+     ]
+    },
+    {
+     "model": "RTLCoder-Mistral",
+     "values": [
+      37.9,
+      8.3
+     ]
+    }
+   ]
+  }
+ ]
+}

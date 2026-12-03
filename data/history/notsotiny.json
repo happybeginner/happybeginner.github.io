@@ -1,0 +1,113 @@
+{
+ "benchmark": "notsotiny",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2",
+   "metrics": [
+    {
+     "name": "EQV (%)",
+     "unit": "%"
+    },
+    {
+     "name": "STX (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Covμ (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Qwen3-Coder-A35B",
+     "values": [
+      23.4,
+      86.8,
+      66.8
+     ]
+    },
+    {
+     "model": "gpt-oss-120b",
+     "values": [
+      20.9,
+      77.0,
+      57.9
+     ]
+    },
+    {
+     "model": "DeepSeek-R1-0528",
+     "values": [
+      20.7,
+      77.7,
+      59.2
+     ]
+    },
+    {
+     "model": "Kimi-K2-0905",
+     "values": [
+      19.0,
+      76.6,
+      58.0
+     ]
+    },
+    {
+     "model": "Qwen2.5-72B",
+     "values": [
+      14.7,
+      62.4,
+      43.0
+     ]
+    },
+    {
+     "model": "Qwen2.5-14B-1M",
+     "values": [
+      12.5,
+      50.6,
+      34.8
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-32B",
+     "values": [
+      11.8,
+      60.2,
+      40.7
+     ]
+    },
+    {
+     "model": "Qwen2.5-14B",
+     "values": [
+      9.0,
+      45.6,
+      30.4
+     ]
+    },
+    {
+     "model": "HaVen-CodeQwen",
+     "values": [
+      4.2,
+      33.4,
+      16.6
+     ]
+    },
+    {
+     "model": "Qwen2.5-7B",
+     "values": [
+      3.5,
+      13.7,
+      9.3
+     ]
+    },
+    {
+     "model": "Origen-merged",
+     "values": [
+      3.3,
+      6.2,
+      5.4
+     ]
+    }
+   ]
+  }
+ ]
+}

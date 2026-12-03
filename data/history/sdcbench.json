@@ -1,0 +1,49 @@
+{
+ "benchmark": "sdcbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2 - End-to-end SDC generation performance, Average row",
+   "metrics": [
+    {
+     "name": "Syntax correctness (0-1)",
+     "unit": "ratio"
+    },
+    {
+     "name": "Semantic fidelity (0-1)",
+     "unit": "ratio"
+    },
+    {
+     "name": "False path accuracy (0-1)",
+     "unit": "ratio"
+    }
+   ],
+   "rows": [
+    {
+     "model": "LLM4SDC (Ours)",
+     "values": [
+      1.0,
+      0.93,
+      0.67
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      0.92,
+      0.85,
+      0.3
+     ]
+    },
+    {
+     "model": "Claude 4.5",
+     "values": [
+      0.88,
+      0.72,
+      0.24
+     ]
+    }
+   ]
+  }
+ ]
+}

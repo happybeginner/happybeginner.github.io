@@ -1,0 +1,175 @@
+{
+ "benchmark": "pcbbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Tables 2-4: Task 1 text CQ/QA, Task 2 image+text multimodal CQ/QA, Task 3 PCB design understanding; appendix Tables 5-12 (per-sub-question breakdowns) excluded; LLaMA-4-Maverick appears as 'LLaMA-4-Maverick-400B' (Table 2) and 'LLaMA-4-Maverick' (Tables 3-4), merged into one row",
+   "metrics": [
+    {
+     "name": "Task 1 Placement Macro-Level CQ Accuracy (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Task 1 Placement Macro-Level QA BERTScore",
+     "unit": "score"
+    },
+    {
+     "name": "Task 1 Placement Macro-Level QA SBERT",
+     "unit": "score"
+    },
+    {
+     "name": "Task 1 Placement Micro-Level CQ Accuracy (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Task 1 Placement Micro-Level QA BERTScore",
+     "unit": "score"
+    },
+    {
+     "name": "Task 1 Placement Micro-Level QA SBERT",
+     "unit": "score"
+    },
+    {
+     "name": "Task 1 Routing Macro-Level CQ Accuracy (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Task 1 Routing Macro-Level QA BERTScore",
+     "unit": "score"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Claude-Opus-4.1",
+     "values": [
+      93.3,
+      0.8138,
+      0.4772,
+      94.35,
+      0.8054,
+      0.5643,
+      99.16,
+      0.8164
+     ]
+    },
+    {
+     "model": "DeepSeek-Chat-V3.1-671B",
+     "values": [
+      92.74,
+      0.8306,
+      0.4912,
+      93.64,
+      0.8127,
+      0.5652,
+      97.48,
+      0.831
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      92.74,
+      0.8244,
+      0.4756,
+      93.82,
+      0.8069,
+      0.5664,
+      98.32,
+      0.8267
+     ]
+    },
+    {
+     "model": "GPT-5",
+     "values": [
+      88.27,
+      0.8179,
+      0.4502,
+      91.79,
+      0.8223,
+      0.5222,
+      99.16,
+      0.8193
+     ]
+    },
+    {
+     "model": "Gemini-2.5-Pro",
+     "values": [
+      86.03,
+      0.8073,
+      0.4172,
+      90.82,
+      0.8069,
+      0.4804,
+      98.31,
+      0.8068
+     ]
+    },
+    {
+     "model": "Qwen-2.5-7B-Instruct",
+     "values": [
+      84.36,
+      0.7302,
+      0.2236,
+      86.85,
+      0.7287,
+      0.2978,
+      94.12,
+      0.7305
+     ]
+    },
+    {
+     "model": "LLaMA-4-Maverick-400B",
+     "values": [
+      77.66,
+      0.8155,
+      0.4931,
+      49.07,
+      0.8074,
+      0.5689,
+      92.43,
+      0.8186
+     ]
+    },
+    {
+     "model": "GPT-5-nano",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Gemini-2.5-Flash-Lite",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Qwen-VL-Max",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  }
+ ]
+}

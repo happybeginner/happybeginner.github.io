@@ -1,0 +1,103 @@
+{
+ "benchmark": "creativeval",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table I",
+   "metrics": [
+    {
+     "name": "Functionality",
+     "unit": "ratio (0-1)"
+    },
+    {
+     "name": "Fluency",
+     "unit": "ratio (0-1)"
+    },
+    {
+     "name": "Flexibility",
+     "unit": "ratio (0-1)"
+    },
+    {
+     "name": "Originality",
+     "unit": "ratio (0-1)"
+    },
+    {
+     "name": "Elaboration",
+     "unit": "ratio (0-1)"
+    },
+    {
+     "name": "Creativity",
+     "unit": "ratio (0-1)"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-4",
+     "values": [
+      0.375,
+      0.1644,
+      0.0795,
+      0.2657,
+      0.3333,
+      0.2107
+     ]
+    },
+    {
+     "model": "VeriGen-6B",
+     "values": [
+      0.3667,
+      0.1244,
+      0.1,
+      0.2527,
+      0.3333,
+      0.2026
+     ]
+    },
+    {
+     "model": "VeriGen-16B",
+     "values": [
+      0.325,
+      0.1189,
+      0.0556,
+      0.2771,
+      0.3333,
+      0.1962
+     ]
+    },
+    {
+     "model": "CodeLlama-13B",
+     "values": [
+      0.3167,
+      0.1611,
+      0.026,
+      0.3021,
+      0.3333,
+      0.2056
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      0.3083,
+      0.1343,
+      0.16,
+      0.2526,
+      0.3333,
+      0.2201
+     ]
+    },
+    {
+     "model": "CodeLlama-7B",
+     "values": [
+      0.2417,
+      0.1483,
+      0.0,
+      0.2926,
+      0.2222,
+      0.1658
+     ]
+    }
+   ]
+  }
+ ]
+}

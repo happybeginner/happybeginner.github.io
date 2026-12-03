@@ -1,0 +1,201 @@
+{
+ "benchmark": "pcbworld",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3: routing quality on D2, D3-A, D3-B under the @5 protocol (Reference, rule-based routers, LLM backbones, RL policies); Table 4 engine-engagement ablation and appendix Table 22 (@1) excluded; '-' printed by the paper is null",
+   "metrics": [
+    {
+     "name": "D2 Clean Pass (CP)",
+     "unit": "fraction"
+    },
+    {
+     "name": "D2 Potential Gain (Pot.)",
+     "unit": "score"
+    },
+    {
+     "name": "D2 Routability (Rout.)",
+     "unit": "fraction"
+    },
+    {
+     "name": "D2 Time",
+     "unit": "s"
+    },
+    {
+     "name": "D3-A Clean Pass (CP)",
+     "unit": "fraction"
+    },
+    {
+     "name": "D3-A Potential Gain (Pot.)",
+     "unit": "score"
+    },
+    {
+     "name": "D3-A Routability (Rout.)",
+     "unit": "fraction"
+    },
+    {
+     "name": "D3-A Time",
+     "unit": "s"
+    }
+   ],
+   "rows": [
+    {
+     "model": "PPO",
+     "values": [
+      1.0,
+      16.24,
+      1.0,
+      0.43,
+      0.86,
+      21.46,
+      0.95,
+      1.83
+     ]
+    },
+    {
+     "model": "PPO (w/o finish)",
+     "values": [
+      1.0,
+      16.21,
+      1.0,
+      0.88,
+      0.94,
+      21.78,
+      0.99,
+      3.05
+     ]
+    },
+    {
+     "model": "KiCadRoutingTools",
+     "values": [
+      1.0,
+      15.52,
+      1.0,
+      0.82,
+      0.74,
+      20.0,
+      0.94,
+      0.65
+     ]
+    },
+    {
+     "model": "Freerouting",
+     "values": [
+      1.0,
+      15.47,
+      1.0,
+      2.69,
+      0.8,
+      22.71,
+      0.91,
+      7.09
+     ]
+    },
+    {
+     "model": "GRPO",
+     "values": [
+      1.0,
+      14.03,
+      1.0,
+      1.16,
+      0.85,
+      18.83,
+      0.98,
+      3.54
+     ]
+    },
+    {
+     "model": "GPT-5.4",
+     "values": [
+      0.96,
+      16.05,
+      1.0,
+      94.04,
+      0.65,
+      19.42,
+      0.91,
+      231.15
+     ]
+    },
+    {
+     "model": "PPO (terminal)",
+     "values": [
+      0.92,
+      15.61,
+      0.98,
+      1.37,
+      0.82,
+      21.02,
+      0.95,
+      2.58
+     ]
+    },
+    {
+     "model": "GPT-5.4-mini",
+     "values": [
+      0.58,
+      12.45,
+      0.86,
+      33.93,
+      0.28,
+      14.22,
+      0.72,
+      56.85
+     ]
+    },
+    {
+     "model": "GPT-5.4-nano",
+     "values": [
+      0.55,
+      12.23,
+      0.85,
+      63.39,
+      0.3,
+      14.16,
+      0.73,
+      100.76
+     ]
+    },
+    {
+     "model": "Qwen3.5-397B",
+     "values": [
+      0.33,
+      9.77,
+      0.74,
+      47.58,
+      0.34,
+      14.88,
+      0.75,
+      81.82
+     ]
+    },
+    {
+     "model": "OrthoRoute",
+     "values": [
+      0.01,
+      0.38,
+      0.34,
+      2.54,
+      0.02,
+      -6.16,
+      0.53,
+      2.2
+     ]
+    },
+    {
+     "model": "Reference",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.0,
+      23.16,
+      1.0,
+      null
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "benchmark": "chateda",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Fig. 5",
+   "metrics": [
+    {
+     "name": "Grade A (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Grade B (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Grade C (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "AutoMage2",
+     "values": [
+      82.0,
+      8.0,
+      10.0
+     ]
+    },
+    {
+     "model": "AutoMage",
+     "values": [
+      74.0,
+      12.0,
+      14.0
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      62.0,
+      16.0,
+      22.0
+     ]
+    },
+    {
+     "model": "Claude2",
+     "values": [
+      46.0,
+      26.0,
+      28.0
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      28.0,
+      18.0,
+      54.0
+     ]
+    }
+   ]
+  }
+ ]
+}

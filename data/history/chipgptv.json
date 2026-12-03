@@ -1,0 +1,63 @@
+{
+ "benchmark": "chipgptv",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3",
+   "metrics": [
+    {
+     "name": "Syntax success rate (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Function success rate (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT4-V (V+T)",
+     "values": [
+      84.38,
+      71.81
+     ]
+    },
+    {
+     "model": "GPT4 (T)",
+     "values": [
+      68.75,
+      46.88
+     ]
+    },
+    {
+     "model": "LLaVa (V+T)",
+     "values": [
+      34.38,
+      25.88
+     ]
+    },
+    {
+     "model": "GPT4-V (V)",
+     "values": [
+      25.0,
+      33.9
+     ]
+    },
+    {
+     "model": "LLaVa (V)",
+     "values": [
+      25.0,
+      3.13
+     ]
+    },
+    {
+     "model": "Llama (T)",
+     "values": [
+      21.88,
+      13.41
+     ]
+    }
+   ]
+  }
+ ]
+}

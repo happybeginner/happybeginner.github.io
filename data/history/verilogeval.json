@@ -1,0 +1,70 @@
+{
+ "benchmark": "verilogeval",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table II",
+   "metrics": [
+    {
+     "name": "pass@1 Human (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@5 Human (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@10 Human (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 Machine (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@5 Machine (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@10 Machine (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "gpt-4",
+     "values": [
+      43.5,
+      55.8,
+      58.9,
+      60.0,
+      70.6,
+      73.5
+     ]
+    },
+    {
+     "model": "verilog-sft",
+     "values": [
+      28.8,
+      45.9,
+      52.3,
+      46.2,
+      67.3,
+      73.7
+     ]
+    },
+    {
+     "model": "gpt-3.5",
+     "values": [
+      26.7,
+      45.8,
+      51.7,
+      46.7,
+      69.1,
+      74.1
+     ]
+    }
+   ]
+  }
+ ]
+}

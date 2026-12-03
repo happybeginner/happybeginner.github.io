@@ -1,0 +1,77 @@
+{
+ "benchmark": "cvdp",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2 (non-agentic) and Table 3 (agentic)",
+   "metrics": [
+    {
+     "name": "Non-agentic pass@1 (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Agentic pass@1 (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Claude 3.7 Sonnet",
+     "values": [
+      33.56,
+      29.0
+     ]
+    },
+    {
+     "model": "Claude 3.7 Sonnet Thinking",
+     "values": [
+      33.04,
+      29.0
+     ]
+    },
+    {
+     "model": "GPT 4.1",
+     "values": [
+      28.91,
+      21.0
+     ]
+    },
+    {
+     "model": "GPT o4-mini",
+     "values": [
+      28.74,
+      20.0
+     ]
+    },
+    {
+     "model": "Claude 3.5 Haiku",
+     "values": [
+      23.93,
+      20.0
+     ]
+    },
+    {
+     "model": "Llama 3.1 405B",
+     "values": [
+      22.79,
+      21.0
+     ]
+    },
+    {
+     "model": "GPT o1",
+     "values": [
+      20.12,
+      14.0
+     ]
+    },
+    {
+     "model": "Llama 3.1 70B",
+     "values": [
+      17.53,
+      15.0
+     ]
+    }
+   ]
+  }
+ ]
+}

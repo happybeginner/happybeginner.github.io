@@ -1,0 +1,73 @@
+{
+ "benchmark": "hwebench-sch",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "TABLE III static rule checking, TABLE IV dynamic behavior simulation, TABLE V correct overall design rate; values are the 'Avg' column (8 application domains), per-domain columns omitted",
+   "metrics": [
+    {
+     "name": "Static Rule Checking Pass Rate, 8-domain average (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Dynamic Behavior Simulation Pass Rate, 8-domain average (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Correct Overall Design Rate (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Claude Sonnet 4.5",
+     "values": [
+      77.73,
+      67.92,
+      8.15
+     ]
+    },
+    {
+     "model": "DeepSeek-v3",
+     "values": [
+      74.78,
+      54.17,
+      5.12
+     ]
+    },
+    {
+     "model": "Gemini 3.1 Pro",
+     "values": [
+      73.3,
+      60.0,
+      5.16
+     ]
+    },
+    {
+     "model": "Gpt-5.2",
+     "values": [
+      72.17,
+      57.92,
+      6.58
+     ]
+    },
+    {
+     "model": "Qwen3-Max",
+     "values": [
+      69.59,
+      60.21,
+      5.03
+     ]
+    },
+    {
+     "model": "Grok-4",
+     "values": [
+      63.46,
+      51.67,
+      4.4
+     ]
+    }
+   ]
+  }
+ ]
+}

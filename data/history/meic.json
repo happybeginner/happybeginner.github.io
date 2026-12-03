@@ -1,0 +1,63 @@
+{
+ "benchmark": "meic",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3 - FR row (overall fix rate across 15 modules)",
+   "metrics": [
+    {
+     "name": "Syntax fix rate (FR, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Function fix rate (FR, %)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-4 + MEIC",
+     "values": [
+      92.68,
+      78.39
+     ]
+    },
+    {
+     "model": "GPT-4 + Knowledge",
+     "values": [
+      90.69,
+      66.24
+     ]
+    },
+    {
+     "model": "GPT-3.5 + MEIC",
+     "values": [
+      64.26,
+      56.9
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      62.83,
+      61.96
+     ]
+    },
+    {
+     "model": "GPT-3.5 + Knowledge",
+     "values": [
+      55.26,
+      49.57
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      54.28,
+      45.73
+     ]
+    }
+   ]
+  }
+ ]
+}

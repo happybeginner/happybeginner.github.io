@@ -1,0 +1,162 @@
+{
+ "benchmark": "resbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 4",
+   "metrics": [
+    {
+     "name": "Number of wins",
+     "unit": "categories"
+    },
+    {
+     "name": "Combinational Logic",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Finite State Machines",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Mathematical Functions",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Basic Arithmetic Ops",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Bitwise & Logic Ops",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Pipelining",
+     "unit": "passing designs"
+    },
+    {
+     "name": "Polynomial Evaluation",
+     "unit": "passing designs"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-o1-mini",
+     "values": [
+      5,
+      118,
+      39,
+      46,
+      68,
+      59,
+      15,
+      68
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      4,
+      120,
+      31,
+      36,
+      66,
+      58,
+      26,
+      74
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      2,
+      117,
+      32,
+      6,
+      63,
+      55,
+      11,
+      69
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-32B",
+     "values": [
+      1,
+      112,
+      39,
+      5,
+      54,
+      36,
+      21,
+      65
+     ]
+    },
+    {
+     "model": "Codestral",
+     "values": [
+      1,
+      120,
+      36,
+      0,
+      62,
+      55,
+      6,
+      69
+     ]
+    },
+    {
+     "model": "GPT-3.5-Turbo",
+     "values": [
+      0,
+      112,
+      23,
+      13,
+      37,
+      35,
+      0,
+      19
+     ]
+    },
+    {
+     "model": "Llama3.1-405B",
+     "values": [
+      0,
+      115,
+      31,
+      7,
+      43,
+      52,
+      7,
+      58
+     ]
+    },
+    {
+     "model": "Qwen-Max",
+     "values": [
+      0,
+      117,
+      34,
+      26,
+      38,
+      47,
+      15,
+      55
+     ]
+    },
+    {
+     "model": "Qwen-Plus",
+     "values": [
+      0,
+      109,
+      27,
+      20,
+      27,
+      33,
+      16,
+      28
+     ]
+    }
+   ]
+  }
+ ]
+}

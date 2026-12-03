@@ -1,0 +1,53 @@
+{
+ "benchmark": "pcbinnobench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "NeurIPS 2026 · Pass@1",
+   "metrics": [
+    {
+     "name": "Pass@1 guided (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Codex CLI · GPT-5.4 xhigh",
+     "values": [
+      22.0
+     ]
+    },
+    {
+     "model": "Claude Code · Claude Opus 4.6 xhigh",
+     "values": [
+      18.8
+     ]
+    },
+    {
+     "model": "ForgeCode · Claude Opus 4.6",
+     "values": [
+      16.9
+     ]
+    },
+    {
+     "model": "ForgeCode · GPT-5.4",
+     "values": [
+      15.9
+     ]
+    },
+    {
+     "model": "ForgeCode · DeepSeek V4 Pro",
+     "values": [
+      14.5
+     ]
+    },
+    {
+     "model": "ForgeCode · Gemini 3.1 Pro",
+     "values": [
+      12.9
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "benchmark": "mmcircuiteval",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table III",
+   "metrics": [
+    {
+     "name": "Overall QA accuracy (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-4v",
+     "values": [
+      69.4
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      68.0
+     ]
+    },
+    {
+     "model": "GPT-4-Turbo",
+     "values": [
+      67.4
+     ]
+    },
+    {
+     "model": "ChipExpert",
+     "values": [
+      67.1
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      63.7
+     ]
+    },
+    {
+     "model": "Gemini1.5-Pro",
+     "values": [
+      62.2
+     ]
+    },
+    {
+     "model": "QWen-2.5-Instruct-72B",
+     "values": [
+      60.9
+     ]
+    },
+    {
+     "model": "LlaMa3.2-Vision-Instruct-90B",
+     "values": [
+      58.5
+     ]
+    },
+    {
+     "model": "Reka-Flash",
+     "values": [
+      55.7
+     ]
+    },
+    {
+     "model": "GPT-3.5-Turbo",
+     "values": [
+      54.9
+     ]
+    },
+    {
+     "model": "Claude3.5-Sonnet",
+     "values": [
+      53.5
+     ]
+    },
+    {
+     "model": "QWen-2.5-Instruct-7B",
+     "values": [
+      53.0
+     ]
+    },
+    {
+     "model": "QWen-2-Instruct-72B",
+     "values": [
+      50.2
+     ]
+    },
+    {
+     "model": "MiniCPM3-4B",
+     "values": [
+      48.6
+     ]
+    },
+    {
+     "model": "QWen-2-Instruct-7B",
+     "values": [
+      48.2
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "benchmark": "asserteval",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3 - Average (I2C/ECG/Pairing); GPT-3.5 row from Table 2 (I2C only)",
+   "metrics": [
+    {
+     "name": "Assertion syntax correctness (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Assertion functional correctness (FPV pass, %)",
+     "unit": "%"
+    },
+    {
+     "name": "COI coverage (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "AssertLLM (ours)",
+     "values": [
+      100.0,
+      90.0,
+      97.0
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      56.0,
+      6.0,
+      27.0
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      36.0,
+      11.0,
+      null
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "benchmark": "genben",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Figure 10 (PR of All Tests)",
+   "metrics": [
+    {
+     "name": "Function correctness PR (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Debugging PR (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Synthesizability PR (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "claude3.5",
+     "values": [
+      35.4,
+      55.4,
+      90.0
+     ]
+    },
+    {
+     "model": "gpt-4o",
+     "values": [
+      34.8,
+      52.2,
+      96.9
+     ]
+    },
+    {
+     "model": "qwen-vl-max",
+     "values": [
+      26.5,
+      36.5,
+      78.9
+     ]
+    },
+    {
+     "model": "gpt-4-turbo",
+     "values": [
+      21.2,
+      40.0,
+      93.7
+     ]
+    },
+    {
+     "model": "qwen-vl-plus",
+     "values": [
+      16.3,
+      32.0,
+      66.4
+     ]
+    },
+    {
+     "model": "GLM-4V-plus",
+     "values": [
+      12.5,
+      39.6,
+      51.1
+     ]
+    }
+   ]
+  }
+ ]
+}

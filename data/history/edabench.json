@@ -1,0 +1,121 @@
+{
+ "benchmark": "edabench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 5: six web-enabled harness baselines; Table 6: six no-web calibration runs; the Builds column is printed as n/35 and recorded as the numerator",
+   "metrics": [
+    {
+     "name": "Weighted score",
+     "unit": "score"
+    },
+    {
+     "name": "Unweighted score",
+     "unit": "score"
+    },
+    {
+     "name": "Builds (of 35 released tasks)",
+     "unit": "count"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Codex GPT-5.5 web xhigh",
+     "values": [
+      0.0458,
+      0.05,
+      21
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web high",
+     "values": [
+      0.0293,
+      0.0229,
+      11
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web medium",
+     "values": [
+      0.0279,
+      0.0314,
+      35
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web low",
+     "values": [
+      0.0124,
+      0.0143,
+      31
+     ]
+    },
+    {
+     "model": "Pi Gemini 3.1 Pro Preview web high",
+     "values": [
+      0.0113,
+      0.0086,
+      1
+     ]
+    },
+    {
+     "model": "Pi DeepSeek V4 Pro web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web medium",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web xhigh",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4 no-web xhigh",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4-mini no-web medium",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4-mini no-web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

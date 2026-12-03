@@ -1,0 +1,136 @@
+{
+ "benchmark": "rtlbenchmt",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2 - Original pass@1 functional accuracy (syntax / function per benchmark)",
+   "metrics": [
+    {
+     "name": "VerilogHuman v1 - Syntax (%)",
+     "unit": "%"
+    },
+    {
+     "name": "VerilogHuman v1 - Function (%)",
+     "unit": "%"
+    },
+    {
+     "name": "VerilogHuman v2 - Syntax (%)",
+     "unit": "%"
+    },
+    {
+     "name": "VerilogHuman v2 - Function (%)",
+     "unit": "%"
+    },
+    {
+     "name": "VerilogMachine v1 - Syntax (%)",
+     "unit": "%"
+    },
+    {
+     "name": "VerilogMachine v1 - Function (%)",
+     "unit": "%"
+    },
+    {
+     "name": "RTLLM v1.1 - Syntax (%)",
+     "unit": "%"
+    },
+    {
+     "name": "RTLLM v1.1 - Function (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Claude-3.7",
+     "values": [
+      98.1,
+      80.1,
+      98.1,
+      76.3,
+      92.3,
+      76.9,
+      90.0,
+      70.0
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      96.8,
+      67.3,
+      96.2,
+      68.8,
+      96.5,
+      74.1,
+      92.0,
+      68.0
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      89.1,
+      51.3,
+      96.2,
+      51.9,
+      87.8,
+      59.6,
+      88.0,
+      56.0
+     ]
+    },
+    {
+     "model": "LlaMA-70B",
+     "values": [
+      78.8,
+      47.4,
+      80.1,
+      42.9,
+      78.8,
+      47.4,
+      54.0,
+      34.0
+     ]
+    },
+    {
+     "model": "LlaMA-405B",
+     "values": [
+      75.0,
+      48.7,
+      91.7,
+      60.9,
+      81.4,
+      62.2,
+      67.3,
+      46.8
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      73.7,
+      32.7,
+      53.2,
+      26.3,
+      25.0,
+      16.0,
+      80.0,
+      50.0
+     ]
+    },
+    {
+     "model": "QwQ-32B",
+     "values": [
+      53.2,
+      44.2,
+      61.5,
+      55.1,
+      74.4,
+      61.5,
+      28.0,
+      26.0
+     ]
+    }
+   ]
+  }
+ ]
+}

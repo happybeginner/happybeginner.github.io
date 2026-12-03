@@ -1,0 +1,65 @@
+{
+ "benchmark": "rtlfixer",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 1 (Sec. 4.2 Main Results) - Fix rate on VerilogEval-syntax",
+   "metrics": [
+    {
+     "name": "Fix rate (%) - Quartus feedback, GPT-3.5",
+     "unit": "%"
+    },
+    {
+     "name": "Fix rate (%) - iverilog feedback, GPT-3.5",
+     "unit": "%"
+    },
+    {
+     "name": "Fix rate (%) - Simple feedback, GPT-3.5",
+     "unit": "%"
+    },
+    {
+     "name": "Fix rate (%) - Quartus feedback, GPT-4",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-3.5 + RTLFixer (ReAct, with RAG)",
+     "values": [
+      98.5,
+      82.0,
+      null,
+      99.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 One-shot + RAG",
+     "values": [
+      89.9,
+      80.0,
+      null,
+      98.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 ReAct (no RAG)",
+     "values": [
+      79.9,
+      73.1,
+      67.1,
+      92.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 One-shot (no RAG)",
+     "values": [
+      58.7,
+      53.6,
+      41.4,
+      91.0
+     ]
+    }
+   ]
+  }
+ ]
+}

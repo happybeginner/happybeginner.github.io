@@ -1,0 +1,190 @@
+{
+ "note": "One file per benchmark; each new evaluation is appended as a vintage, older ones are never rewritten.",
+ "benchmarks": {
+  "netlistbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "pluto": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "chipbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "vhdlbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "rule2drc": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "rtlfixer": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "meic": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "autobench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "verifllmbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "rtlbenchmt": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "asserteval": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "sdcbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "cvdp": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "mmcircuiteval": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "eeebench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "circuitsense": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "picbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "chateda": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "pcbbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "omnisch": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "pcbworld": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "edabench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "hwebench-sch": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "hwebench-bug": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "rtllm": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "archxbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "chipgptv": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "genben": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "realbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "pyhdl": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "resbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "rtlrepo": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "creativeval": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "reflectbench": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "verilogeval": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "notsotiny": {
+   "vintages": [
+    "2026-11"
+   ]
+  },
+  "pcbinnobench": {
+   "vintages": [
+    "2026-11"
+   ]
+  }
+ }
+}

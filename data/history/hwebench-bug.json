@@ -1,0 +1,136 @@
+{
+ "benchmark": "hwebench-bug",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3: resolved rate per repository plus patch file-level precision; the paper prints each cell as count (%), the percentage is recorded; 6 repositories so all per-project columns kept",
+   "metrics": [
+    {
+     "name": "Overall Resolved Rate (417 tasks, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate OpenTitan (n=245, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate Ibex (n=35, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate CVA6 (n=35, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate Caliptra (n=16, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate XiangShan (n=54, %)",
+     "unit": "%"
+    },
+    {
+     "name": "Resolved Rate Rocket Chip (n=32, %)",
+     "unit": "%"
+    },
+    {
+     "name": "File-Level Precision",
+     "unit": "score"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-5.4 xhigh (Codex CLI)",
+     "values": [
+      70.7,
+      64.1,
+      91.4,
+      97.1,
+      93.8,
+      68.5,
+      62.5,
+      0.619
+     ]
+    },
+    {
+     "model": "Claude Opus 4.6 high (Claude Code)",
+     "values": [
+      68.1,
+      63.7,
+      82.9,
+      85.7,
+      87.5,
+      66.7,
+      59.4,
+      0.928
+     ]
+    },
+    {
+     "model": "Claude Sonnet 4.6 high (Claude Code)",
+     "values": [
+      66.7,
+      62.0,
+      82.9,
+      85.7,
+      81.3,
+      66.7,
+      56.3,
+      0.916
+     ]
+    },
+    {
+     "model": "GLM 5.1 (OpenHands)",
+     "values": [
+      63.1,
+      62.0,
+      74.3,
+      80.0,
+      68.8,
+      53.7,
+      53.1,
+      0.892
+     ]
+    },
+    {
+     "model": "Qwen3.6 Plus (OpenHands)",
+     "values": [
+      52.5,
+      48.2,
+      62.9,
+      85.7,
+      56.3,
+      46.3,
+      46.9,
+      0.878
+     ]
+    },
+    {
+     "model": "DeepSeek V3.2 (OpenHands)",
+     "values": [
+      52.0,
+      47.3,
+      62.9,
+      68.6,
+      81.3,
+      51.9,
+      43.8,
+      0.865
+     ]
+    },
+    {
+     "model": "Kimi K2.5 (Kimi CLI)",
+     "values": [
+      47.7,
+      43.3,
+      54.3,
+      80.0,
+      62.5,
+      40.7,
+      43.8,
+      0.859
+     ]
+    }
+   ]
+  }
+ ]
+}

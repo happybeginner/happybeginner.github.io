@@ -1,0 +1,56 @@
+{
+ "benchmark": "verifllmbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table III - Average row (5 UVM testbench generation runs per DUT)",
+   "metrics": [
+    {
+     "name": "Build success rate (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Coverage (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Lint errors (avg count)",
+     "unit": "count"
+    },
+    {
+     "name": "Lint warnings (avg count)",
+     "unit": "count"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Gemini 1.5 Pro",
+     "values": [
+      88.0,
+      79.3,
+      7.0,
+      2.8
+     ]
+    },
+    {
+     "model": "ChatGPT-4o",
+     "values": [
+      84.0,
+      70.6,
+      1.8,
+      6.6
+     ]
+    },
+    {
+     "model": "Llama3.2",
+     "values": [
+      64.0,
+      46.8,
+      0.0,
+      9.8
+     ]
+    }
+   ]
+  }
+ ]
+}

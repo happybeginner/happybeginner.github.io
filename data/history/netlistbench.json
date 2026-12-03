@@ -1,0 +1,123 @@
+{
+ "benchmark": "netlistbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2",
+   "metrics": [
+    {
+     "name": "Overall (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Edit subtotal (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Recognition subtotal (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Conn. edit (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Device add (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Device replace (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Compound 15 edits (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Semantic terminal conn. (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Claude Sonnet 4.6",
+     "values": [
+      82,
+      74,
+      98,
+      97,
+      83,
+      95,
+      26,
+      99
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      71,
+      70,
+      74,
+      91,
+      72,
+      93,
+      34,
+      73
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Flash",
+     "values": [
+      64,
+      59,
+      75,
+      93,
+      57,
+      86,
+      6,
+      74
+     ]
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "values": [
+      55,
+      45,
+      74,
+      85,
+      41,
+      78,
+      0,
+      82
+     ]
+    },
+    {
+     "model": "Qwen3.6-Flash",
+     "values": [
+      47,
+      39,
+      62,
+      59,
+      54,
+      75,
+      0,
+      25
+     ]
+    },
+    {
+     "model": "Qwen3-30B-A3B",
+     "values": [
+      41,
+      33,
+      55,
+      47,
+      43,
+      61,
+      0,
+      6
+     ]
+    }
+   ]
+  }
+ ]
+}

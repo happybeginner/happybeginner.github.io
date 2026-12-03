@@ -1,0 +1,30 @@
+{
+ "benchmark": "reflectbench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Abstract",
+   "metrics": [
+    {
+     "label": "Gain on ReflectVDB",
+     "model": "ReflectBench",
+     "value": 7.6,
+     "unit": "%"
+    },
+    {
+     "label": "Gain on AutoBench",
+     "model": "ReflectBench",
+     "value": 4.5,
+     "unit": "%"
+    },
+    {
+     "label": "Coverage gain",
+     "model": "ReflectBench",
+     "value": 3.8,
+     "unit": "%"
+    }
+   ],
+   "rows": []
+  }
+ ]
+}

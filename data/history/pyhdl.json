@@ -1,0 +1,92 @@
+{
+ "benchmark": "pyhdl",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2 (3 ICL examples)",
+   "metrics": [
+    {
+     "name": "pass@1 Verilog (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 PyMTL3 (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 PyRTL (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 MyHDL (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 Migen (%)",
+     "unit": "%"
+    },
+    {
+     "name": "pass@1 Amaranth (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT4 Turbo",
+     "values": [
+      72.2,
+      43.6,
+      29.8,
+      62.0,
+      47.3,
+      56.0
+     ]
+    },
+    {
+     "model": "GPT4",
+     "values": [
+      69.9,
+      47.0,
+      22.9,
+      61.0,
+      46.0,
+      49.4
+     ]
+    },
+    {
+     "model": "Llama3 70B",
+     "values": [
+      63.2,
+      33.0,
+      24.4,
+      53.8,
+      40.2,
+      45.2
+     ]
+    },
+    {
+     "model": "Llama3 8B",
+     "values": [
+      36.6,
+      15.9,
+      6.9,
+      23.1,
+      21.4,
+      20.7
+     ]
+    },
+    {
+     "model": "CodeGemma 7B",
+     "values": [
+      32.7,
+      23.9,
+      14.7,
+      32.8,
+      22.9,
+      22.4
+     ]
+    }
+   ]
+  }
+ ]
+}

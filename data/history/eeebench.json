@@ -1,0 +1,107 @@
+{
+ "benchmark": "eeebench",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 2",
+   "metrics": [
+    {
+     "name": "Overall accuracy (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "GPT-4o",
+     "values": [
+      46.78
+     ]
+    },
+    {
+     "model": "Gemini-Pro 1.5",
+     "values": [
+      41.99
+     ]
+    },
+    {
+     "model": "GPT-4V",
+     "values": [
+      40.21
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      36.99
+     ]
+    },
+    {
+     "model": "Gemini-Flash 1.5",
+     "values": [
+      33.95
+     ]
+    },
+    {
+     "model": "GPT-4 w/ caption",
+     "values": [
+      28.22
+     ]
+    },
+    {
+     "model": "InternVL2-26B",
+     "values": [
+      26.89
+     ]
+    },
+    {
+     "model": "Qwen-VL-Max",
+     "values": [
+      25.73
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      25.52
+     ]
+    },
+    {
+     "model": "MiniCPM-V-2.6",
+     "values": [
+      25.21
+     ]
+    },
+    {
+     "model": "Phi3V",
+     "values": [
+      24.9
+     ]
+    },
+    {
+     "model": "GLM-4V-9B",
+     "values": [
+      24.06
+     ]
+    },
+    {
+     "model": "InternLM-XC2.5",
+     "values": [
+      23.85
+     ]
+    },
+    {
+     "model": "DeepSeek-VL",
+     "values": [
+      22.31
+     ]
+    },
+    {
+     "model": "Llava-1.6-7B",
+     "values": [
+      21.36
+     ]
+    }
+   ]
+  }
+ ]
+}

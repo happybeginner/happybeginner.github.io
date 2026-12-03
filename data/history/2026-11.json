@@ -1,0 +1,3101 @@
+{
+ "vintage": "2026-11",
+ "kind": "paper_tables",
+ "note": "Results as printed in each benchmark's own paper at the time of capture.",
+ "benchmarks": {
+  "netlistbench": {
+   "source": "Table 2",
+   "metrics": [
+    "Overall (%)",
+    "Edit subtotal (%)",
+    "Recognition subtotal (%)",
+    "Conn. edit (%)",
+    "Device add (%)",
+    "Device replace (%)",
+    "Compound 15 edits (%)",
+    "Semantic terminal conn. (%)"
+   ],
+   "rows": [
+    {
+     "model": "Claude Sonnet 4.6",
+     "values": [
+      82,
+      74,
+      98,
+      97,
+      83,
+      95,
+      26,
+      99
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      71,
+      70,
+      74,
+      91,
+      72,
+      93,
+      34,
+      73
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Flash",
+     "values": [
+      64,
+      59,
+      75,
+      93,
+      57,
+      86,
+      6,
+      74
+     ]
+    },
+    {
+     "model": "DeepSeek-V4-Flash",
+     "values": [
+      55,
+      45,
+      74,
+      85,
+      41,
+      78,
+      0,
+      82
+     ]
+    },
+    {
+     "model": "Qwen3.6-Flash",
+     "values": [
+      47,
+      39,
+      62,
+      59,
+      54,
+      75,
+      0,
+      25
+     ]
+    },
+    {
+     "model": "Qwen3-30B-A3B",
+     "values": [
+      41,
+      33,
+      55,
+      47,
+      43,
+      61,
+      0,
+      6
+     ]
+    }
+   ]
+  },
+  "pluto": {
+   "source": "Table 3 (a) P1 and (b) P2",
+   "metrics": [
+    "P1 (Verilog-to-optimized) pass@1",
+    "P1 eff@1 Area",
+    "P1 eff@1 Delay",
+    "P1 eff@1 Power",
+    "P2 (Spec-to-optimized) pass@1",
+    "P2 eff@1 Area",
+    "P2 eff@1 Delay",
+    "P2 eff@1 Power"
+   ],
+   "rows": [
+    {
+     "model": "DeepSeek-Coder-33B",
+     "values": [
+      0.783,
+      0.638,
+      0.659,
+      0.64,
+      0.257,
+      0.231,
+      0.254,
+      0.246
+     ]
+    },
+    {
+     "model": "starcoder2-15b-instruct-v0.1",
+     "values": [
+      0.659,
+      0.611,
+      0.633,
+      0.591,
+      0.243,
+      0.226,
+      0.249,
+      0.22
+     ]
+    },
+    {
+     "model": "DeepSeek-Chat",
+     "values": [
+      0.612,
+      0.586,
+      0.599,
+      0.601,
+      0.557,
+      0.545,
+      0.552,
+      0.528
+     ]
+    },
+    {
+     "model": "VeriThoughts-Inst.-7B",
+     "values": [
+      0.611,
+      0.54,
+      0.56,
+      0.524,
+      0.216,
+      0.211,
+      0.206,
+      0.207
+     ]
+    },
+    {
+     "model": "CodeLlama-70b-Instruct-hf",
+     "values": [
+      0.576,
+      0.522,
+      0.541,
+      0.523,
+      0.212,
+      0.202,
+      0.207,
+      0.194
+     ]
+    },
+    {
+     "model": "RTLCoder-DeepSeek-V1",
+     "values": [
+      0.532,
+      0.471,
+      0.495,
+      0.468,
+      0.203,
+      0.177,
+      0.199,
+      0.184
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      0.506,
+      0.469,
+      0.476,
+      0.467,
+      0.391,
+      0.36,
+      0.377,
+      0.363
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-7B-Inst",
+     "values": [
+      0.479,
+      0.438,
+      0.452,
+      0.419,
+      0.164,
+      0.158,
+      0.162,
+      0.148
+     ]
+    },
+    {
+     "model": "Llama-3.3-70B-Instruct",
+     "values": [
+      0.473,
+      0.446,
+      0.462,
+      0.429,
+      0.363,
+      0.348,
+      0.345,
+      0.342
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      0.325,
+      0.271,
+      0.296,
+      0.282,
+      0.239,
+      0.225,
+      0.235,
+      0.225
+     ]
+    },
+    {
+     "model": "Mixtral-8x7B-v0.1",
+     "values": [
+      0.255,
+      0.217,
+      0.231,
+      0.21,
+      0.082,
+      0.082,
+      0.068,
+      0.079
+     ]
+    },
+    {
+     "model": "yang-z/CodeV-QC-7B",
+     "values": [
+      0.231,
+      0.211,
+      0.208,
+      0.187,
+      0.26,
+      0.223,
+      0.229,
+      0.222
+     ]
+    },
+    {
+     "model": "Llama-3.1-8B-Instruct",
+     "values": [
+      0.16,
+      0.127,
+      0.156,
+      0.145,
+      0.087,
+      0.075,
+      0.073,
+      0.081
+     ]
+    },
+    {
+     "model": "Mistral-7B-Instruct-v0.2",
+     "values": [
+      0.106,
+      0.078,
+      0.094,
+      0.1,
+      0.03,
+      0.024,
+      0.015,
+      0.024
+     ]
+    },
+    {
+     "model": "code-gen-verilog-16b",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      0.068,
+      0.069,
+      0.064,
+      0.058
+     ]
+    }
+   ]
+  },
+  "chipbench": {
+   "source": "Table 2 (Verilog generation), Table 3 (Python reference model), Table 4 (Verilog debugging); Average columns",
+   "metrics": [
+    "Verilog generation: pass@1 avg (%)",
+    "Verilog generation: pass@5 avg (%)",
+    "Verilog debugging: pass@1 avg (%)",
+    "Verilog debugging: pass@5 avg (%)",
+    "Python reference model: pass@1 avg (%)",
+    "Python reference model: pass@5 avg (%)"
+   ],
+   "rows": [
+    {
+     "model": "Mage (DeepSeek-V3)",
+     "values": [
+      37.41,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Claude 4.5 Opus",
+     "values": [
+      30.74,
+      38.52,
+      47.45,
+      60.04,
+      13.33,
+      15.56
+     ]
+    },
+    {
+     "model": "Gemini 3 Flash",
+     "values": [
+      30.74,
+      39.63,
+      29.61,
+      51.8,
+      14.81,
+      20.37
+     ]
+    },
+    {
+     "model": "DeepSeek-Coder-V2.5",
+     "values": [
+      29.26,
+      32.59,
+      35.67,
+      42.61,
+      12.22,
+      13.33
+     ]
+    },
+    {
+     "model": "GPT-5.2",
+     "values": [
+      26.29,
+      31.85,
+      32.66,
+      56.05,
+      14.44,
+      18.15
+     ]
+    },
+    {
+     "model": "GPT-5",
+     "values": [
+      24.81,
+      31.48,
+      43.59,
+      57.1,
+      13.33,
+      18.15
+     ]
+    },
+    {
+     "model": "DeepSeek-R1",
+     "values": [
+      23.7,
+      33.7,
+      44.22,
+      61.71,
+      14.44,
+      14.44
+     ]
+    },
+    {
+     "model": "Claude 4.5 Haiku",
+     "values": [
+      19.26,
+      27.04,
+      34.84,
+      44.3,
+      13.33,
+      13.33
+     ]
+    },
+    {
+     "model": "Claude 4.5 Sonnet",
+     "values": [
+      12.59,
+      21.48,
+      2.71,
+      4.79,
+      15.93,
+      15.93
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      10.37,
+      14.81,
+      7.56,
+      20.77,
+      11.11,
+      13.33
+     ]
+    },
+    {
+     "model": "GPT-3.5 Turbo",
+     "values": [
+      8.15,
+      12.59,
+      10.0,
+      21.25,
+      5.56,
+      6.67
+     ]
+    },
+    {
+     "model": "Llama 3.1 8B",
+     "values": [
+      7.04,
+      8.15,
+      7.77,
+      14.67,
+      2.22,
+      5.56
+     ]
+    },
+    {
+     "model": "Llama 3.3 70B",
+     "values": [
+      7.04,
+      12.59,
+      23.71,
+      29.63,
+      8.89,
+      10.0
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Pro",
+     "values": [
+      1.11,
+      12.59,
+      0.83,
+      0.83,
+      13.33,
+      15.56
+     ]
+    }
+   ]
+  },
+  "vhdlbench": {
+   "source": "Table 1 (AST syntactic similarity). VHDLBench pass@1/3/5 and success/compile/runtime rates appear only in Figures 3-4 (bar charts, no numeric table).",
+   "metrics": [
+    "Translated RTLLM: AST similarity, success cases (%)",
+    "Translated RTLLM: AST similarity, compiling-failure cases (%)",
+    "Translated RTLLM: AST similarity, runtime-failure cases (%)",
+    "Translated VerilogEval: AST similarity, success cases (%)",
+    "Translated VerilogEval: AST similarity, compiling-failure cases (%)",
+    "Translated VerilogEval: AST similarity, runtime-failure cases (%)"
+   ],
+   "rows": [
+    {
+     "model": "GLM 4.6v",
+     "values": [
+      83.43,
+      52.44,
+      66.8,
+      86.32,
+      61.83,
+      78.13
+     ]
+    },
+    {
+     "model": "Claude Sonnet 4.5",
+     "values": [
+      82.95,
+      49.05,
+      70.04,
+      88.68,
+      76.7,
+      83.58
+     ]
+    },
+    {
+     "model": "Grok 4",
+     "values": [
+      82.25,
+      50.86,
+      60.75,
+      88.94,
+      69.28,
+      81.14
+     ]
+    },
+    {
+     "model": "GPT 5.1 Codex Max",
+     "values": [
+      81.61,
+      50.86,
+      64.32,
+      88.96,
+      67.28,
+      78.26
+     ]
+    },
+    {
+     "model": "DeepSeek V3.2 Speciale",
+     "values": [
+      81.41,
+      22.73,
+      59.99,
+      87.42,
+      41.63,
+      80.72
+     ]
+    },
+    {
+     "model": "Qwen3 Max",
+     "values": [
+      80.71,
+      38.76,
+      64.42,
+      87.95,
+      63.16,
+      82.4
+     ]
+    },
+    {
+     "model": "Gemini 3 Pro Preview",
+     "values": [
+      78.99,
+      29.25,
+      57.92,
+      87.07,
+      73.36,
+      77.9
+     ]
+    }
+   ]
+  },
+  "rule2drc": {
+   "source": "Table 2 (Success/Error, BoN-20 block) and Table 12 (F1, BoN-20 block); standard deviations omitted",
+   "metrics": [
+    "Success @BoN-20, SplitTester (ours) (%)",
+    "Error @BoN-20, SplitTester (ours) (%)",
+    "F1 @BoN-20, SplitTester (ours) (%)",
+    "Success @BoN-20, CodeMonkey (%)",
+    "Success @BoN-20, S* (%)",
+    "Success @BoN-20, Generated Tests (16 Tests) (%)",
+    "Success @BoN-20, LLM-as-a-Judge (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-OSS-120B",
+     "values": [
+      63.8,
+      4.1,
+      85.6,
+      62.7,
+      59.3,
+      57.9,
+      37.6
+     ]
+    },
+    {
+     "model": "GPT-OSS-20B",
+     "values": [
+      44.4,
+      12.6,
+      67.7,
+      41.1,
+      38.2,
+      38.7,
+      28.0
+     ]
+    },
+    {
+     "model": "Qwen3-30B-A3B-Instruct-2507",
+     "values": [
+      18.0,
+      35.1,
+      32.1,
+      17.2,
+      15.7,
+      16.8,
+      16.0
+     ]
+    }
+   ]
+  },
+  "rtlfixer": {
+   "source": "Table 1 (Sec. 4.2 Main Results) - Fix rate on VerilogEval-syntax",
+   "metrics": [
+    "Fix rate (%) - Quartus feedback, GPT-3.5",
+    "Fix rate (%) - iverilog feedback, GPT-3.5",
+    "Fix rate (%) - Simple feedback, GPT-3.5",
+    "Fix rate (%) - Quartus feedback, GPT-4"
+   ],
+   "rows": [
+    {
+     "model": "GPT-3.5 + RTLFixer (ReAct, with RAG)",
+     "values": [
+      98.5,
+      82.0,
+      null,
+      99.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 One-shot + RAG",
+     "values": [
+      89.9,
+      80.0,
+      null,
+      98.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 ReAct (no RAG)",
+     "values": [
+      79.9,
+      73.1,
+      67.1,
+      92.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 One-shot (no RAG)",
+     "values": [
+      58.7,
+      53.6,
+      41.4,
+      91.0
+     ]
+    }
+   ]
+  },
+  "meic": {
+   "source": "Table 3 - FR row (overall fix rate across 15 modules)",
+   "metrics": [
+    "Syntax fix rate (FR, %)",
+    "Function fix rate (FR, %)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4 + MEIC",
+     "values": [
+      92.68,
+      78.39
+     ]
+    },
+    {
+     "model": "GPT-4 + Knowledge",
+     "values": [
+      90.69,
+      66.24
+     ]
+    },
+    {
+     "model": "GPT-3.5 + MEIC",
+     "values": [
+      64.26,
+      56.9
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      62.83,
+      61.96
+     ]
+    },
+    {
+     "model": "GPT-3.5 + Knowledge",
+     "values": [
+      55.26,
+      49.57
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      54.28,
+      45.73
+     ]
+    }
+   ]
+  },
+  "autobench": {
+   "source": "Table 1 - Main results of AutoBench (pass@1 ratio, gpt-4-turbo-2024-04-09)",
+   "metrics": [
+    "Eval0 pass@1 (%)",
+    "Eval1 pass@1 (%)",
+    "Eval2 pass@1 (%)"
+   ],
+   "rows": [
+    {
+     "model": "AutoBench (Ours) - SEQ (75 tasks)",
+     "values": [
+      97.33,
+      37.07,
+      26.0
+     ]
+    },
+    {
+     "model": "AutoBench (Ours) - Total (156 tasks)",
+     "values": [
+      95.71,
+      51.47,
+      44.81
+     ]
+    },
+    {
+     "model": "AutoBench (Ours) - CMB (81 tasks)",
+     "values": [
+      94.2,
+      64.81,
+      62.22
+     ]
+    },
+    {
+     "model": "Baseline - CMB (81 tasks)",
+     "values": [
+      83.58,
+      58.52,
+      47.65
+     ]
+    },
+    {
+     "model": "Baseline - Total (156 tasks)",
+     "values": [
+      70.06,
+      41.73,
+      28.46
+     ]
+    },
+    {
+     "model": "Baseline - SEQ (75 tasks)",
+     "values": [
+      55.47,
+      23.6,
+      7.73
+     ]
+    }
+   ]
+  },
+  "verifllmbench": {
+   "source": "Table III - Average row (5 UVM testbench generation runs per DUT)",
+   "metrics": [
+    "Build success rate (%)",
+    "Coverage (%)",
+    "Lint errors (avg count)",
+    "Lint warnings (avg count)"
+   ],
+   "rows": [
+    {
+     "model": "Gemini 1.5 Pro",
+     "values": [
+      88.0,
+      79.3,
+      7.0,
+      2.8
+     ]
+    },
+    {
+     "model": "ChatGPT-4o",
+     "values": [
+      84.0,
+      70.6,
+      1.8,
+      6.6
+     ]
+    },
+    {
+     "model": "Llama3.2",
+     "values": [
+      64.0,
+      46.8,
+      0.0,
+      9.8
+     ]
+    }
+   ]
+  },
+  "rtlbenchmt": {
+   "source": "Table 2 - Original pass@1 functional accuracy (syntax / function per benchmark)",
+   "metrics": [
+    "VerilogHuman v1 - Syntax (%)",
+    "VerilogHuman v1 - Function (%)",
+    "VerilogHuman v2 - Syntax (%)",
+    "VerilogHuman v2 - Function (%)",
+    "VerilogMachine v1 - Syntax (%)",
+    "VerilogMachine v1 - Function (%)",
+    "RTLLM v1.1 - Syntax (%)",
+    "RTLLM v1.1 - Function (%)"
+   ],
+   "rows": [
+    {
+     "model": "Claude-3.7",
+     "values": [
+      98.1,
+      80.1,
+      98.1,
+      76.3,
+      92.3,
+      76.9,
+      90.0,
+      70.0
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      96.8,
+      67.3,
+      96.2,
+      68.8,
+      96.5,
+      74.1,
+      92.0,
+      68.0
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      89.1,
+      51.3,
+      96.2,
+      51.9,
+      87.8,
+      59.6,
+      88.0,
+      56.0
+     ]
+    },
+    {
+     "model": "LlaMA-70B",
+     "values": [
+      78.8,
+      47.4,
+      80.1,
+      42.9,
+      78.8,
+      47.4,
+      54.0,
+      34.0
+     ]
+    },
+    {
+     "model": "LlaMA-405B",
+     "values": [
+      75.0,
+      48.7,
+      91.7,
+      60.9,
+      81.4,
+      62.2,
+      67.3,
+      46.8
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      73.7,
+      32.7,
+      53.2,
+      26.3,
+      25.0,
+      16.0,
+      80.0,
+      50.0
+     ]
+    },
+    {
+     "model": "QwQ-32B",
+     "values": [
+      53.2,
+      44.2,
+      61.5,
+      55.1,
+      74.4,
+      61.5,
+      28.0,
+      26.0
+     ]
+    }
+   ]
+  },
+  "asserteval": {
+   "source": "Table 3 - Average (I2C/ECG/Pairing); GPT-3.5 row from Table 2 (I2C only)",
+   "metrics": [
+    "Assertion syntax correctness (%)",
+    "Assertion functional correctness (FPV pass, %)",
+    "COI coverage (%)"
+   ],
+   "rows": [
+    {
+     "model": "AssertLLM (ours)",
+     "values": [
+      100.0,
+      90.0,
+      97.0
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      56.0,
+      6.0,
+      27.0
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      36.0,
+      11.0,
+      null
+     ]
+    }
+   ]
+  },
+  "sdcbench": {
+   "source": "Table 2 - End-to-end SDC generation performance, Average row",
+   "metrics": [
+    "Syntax correctness (0-1)",
+    "Semantic fidelity (0-1)",
+    "False path accuracy (0-1)"
+   ],
+   "rows": [
+    {
+     "model": "LLM4SDC (Ours)",
+     "values": [
+      1.0,
+      0.93,
+      0.67
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      0.92,
+      0.85,
+      0.3
+     ]
+    },
+    {
+     "model": "Claude 4.5",
+     "values": [
+      0.88,
+      0.72,
+      0.24
+     ]
+    }
+   ]
+  },
+  "cvdp": {
+   "source": "Table 2 (non-agentic) and Table 3 (agentic)",
+   "metrics": [
+    "Non-agentic pass@1 (%)",
+    "Agentic pass@1 (%)"
+   ],
+   "rows": [
+    {
+     "model": "Claude 3.7 Sonnet",
+     "values": [
+      33.56,
+      29.0
+     ]
+    },
+    {
+     "model": "Claude 3.7 Sonnet Thinking",
+     "values": [
+      33.04,
+      29.0
+     ]
+    },
+    {
+     "model": "GPT 4.1",
+     "values": [
+      28.91,
+      21.0
+     ]
+    },
+    {
+     "model": "GPT o4-mini",
+     "values": [
+      28.74,
+      20.0
+     ]
+    },
+    {
+     "model": "Claude 3.5 Haiku",
+     "values": [
+      23.93,
+      20.0
+     ]
+    },
+    {
+     "model": "Llama 3.1 405B",
+     "values": [
+      22.79,
+      21.0
+     ]
+    },
+    {
+     "model": "GPT o1",
+     "values": [
+      20.12,
+      14.0
+     ]
+    },
+    {
+     "model": "Llama 3.1 70B",
+     "values": [
+      17.53,
+      15.0
+     ]
+    }
+   ]
+  },
+  "mmcircuiteval": {
+   "source": "Table III",
+   "metrics": [
+    "Overall QA accuracy (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4v",
+     "values": [
+      69.4
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      68.0
+     ]
+    },
+    {
+     "model": "GPT-4-Turbo",
+     "values": [
+      67.4
+     ]
+    },
+    {
+     "model": "ChipExpert",
+     "values": [
+      67.1
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      63.7
+     ]
+    },
+    {
+     "model": "Gemini1.5-Pro",
+     "values": [
+      62.2
+     ]
+    },
+    {
+     "model": "QWen-2.5-Instruct-72B",
+     "values": [
+      60.9
+     ]
+    },
+    {
+     "model": "LlaMa3.2-Vision-Instruct-90B",
+     "values": [
+      58.5
+     ]
+    },
+    {
+     "model": "Reka-Flash",
+     "values": [
+      55.7
+     ]
+    },
+    {
+     "model": "GPT-3.5-Turbo",
+     "values": [
+      54.9
+     ]
+    },
+    {
+     "model": "Claude3.5-Sonnet",
+     "values": [
+      53.5
+     ]
+    },
+    {
+     "model": "QWen-2.5-Instruct-7B",
+     "values": [
+      53.0
+     ]
+    },
+    {
+     "model": "QWen-2-Instruct-72B",
+     "values": [
+      50.2
+     ]
+    },
+    {
+     "model": "MiniCPM3-4B",
+     "values": [
+      48.6
+     ]
+    },
+    {
+     "model": "QWen-2-Instruct-7B",
+     "values": [
+      48.2
+     ]
+    }
+   ]
+  },
+  "eeebench": {
+   "source": "Table 2",
+   "metrics": [
+    "Overall accuracy (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4o",
+     "values": [
+      46.78
+     ]
+    },
+    {
+     "model": "Gemini-Pro 1.5",
+     "values": [
+      41.99
+     ]
+    },
+    {
+     "model": "GPT-4V",
+     "values": [
+      40.21
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      36.99
+     ]
+    },
+    {
+     "model": "Gemini-Flash 1.5",
+     "values": [
+      33.95
+     ]
+    },
+    {
+     "model": "GPT-4 w/ caption",
+     "values": [
+      28.22
+     ]
+    },
+    {
+     "model": "InternVL2-26B",
+     "values": [
+      26.89
+     ]
+    },
+    {
+     "model": "Qwen-VL-Max",
+     "values": [
+      25.73
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      25.52
+     ]
+    },
+    {
+     "model": "MiniCPM-V-2.6",
+     "values": [
+      25.21
+     ]
+    },
+    {
+     "model": "Phi3V",
+     "values": [
+      24.9
+     ]
+    },
+    {
+     "model": "GLM-4V-9B",
+     "values": [
+      24.06
+     ]
+    },
+    {
+     "model": "InternLM-XC2.5",
+     "values": [
+      23.85
+     ]
+    },
+    {
+     "model": "DeepSeek-VL",
+     "values": [
+      22.31
+     ]
+    },
+    {
+     "model": "Llava-1.6-7B",
+     "values": [
+      21.36
+     ]
+    }
+   ]
+  },
+  "circuitsense": {
+   "source": "Tables 2, 3 and 5",
+   "metrics": [
+    "Perception - Component Detection (%)",
+    "Perception - Connection Identification (%)",
+    "Perception - Function Classification (%)",
+    "Analysis - Overall accuracy, curated multiple-choice (%)",
+    "Design - Schematic-level (%)",
+    "Design - Block-level (%)",
+    "Design - Hierarchical Design (%)"
+   ],
+   "rows": [
+    {
+     "model": "Gemini-2.5-Pro",
+     "values": [
+      100,
+      100,
+      95,
+      80.71,
+      36.38,
+      67.27,
+      51.35
+     ]
+    },
+    {
+     "model": "Claude-Sonnet-4",
+     "values": [
+      100,
+      88,
+      86,
+      69.67,
+      17.54,
+      51.83,
+      29.83
+     ]
+    },
+    {
+     "model": "GLM-4.5V",
+     "values": [
+      100,
+      78,
+      26,
+      22.42,
+      15.79,
+      50.91,
+      32.35
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      100,
+      70,
+      95,
+      45.07,
+      10.52,
+      36.36,
+      18.92
+     ]
+    },
+    {
+     "model": "InternVL3-78B",
+     "values": [
+      95,
+      76,
+      12,
+      18.06,
+      7.01,
+      52.73,
+      29.73
+     ]
+    },
+    {
+     "model": "Qwen2.5-VL-72B-Instruct",
+     "values": [
+      95,
+      68,
+      20,
+      34.9,
+      8.76,
+      30.91,
+      18.92
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      90,
+      24,
+      36,
+      36.49,
+      30.64,
+      36.36,
+      32.43
+     ]
+    },
+    {
+     "model": "Gemma-3-27B",
+     "values": [
+      90,
+      24,
+      68,
+      34.59,
+      29.03,
+      45.45,
+      43.24
+     ]
+    }
+   ]
+  },
+  "picbench": {
+   "source": "Table III",
+   "metrics": [
+    "Syntax pass@1 (%)",
+    "Functionality pass@1 (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4",
+     "values": [
+      16.67,
+      6.67
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      14.17,
+      4.17
+     ]
+    },
+    {
+     "model": "Claude 3.5 Sonnet",
+     "values": [
+      13.33,
+      1.67
+     ]
+    },
+    {
+     "model": "Gemini 1.5 pro",
+     "values": [
+      9.17,
+      8.33
+     ]
+    },
+    {
+     "model": "GPT-o1-mini",
+     "values": [
+      8.33,
+      4.17
+     ]
+    }
+   ]
+  },
+  "chateda": {
+   "source": "Fig. 5",
+   "metrics": [
+    "Grade A (%)",
+    "Grade B (%)",
+    "Grade C (%)"
+   ],
+   "rows": [
+    {
+     "model": "AutoMage2",
+     "values": [
+      82.0,
+      8.0,
+      10.0
+     ]
+    },
+    {
+     "model": "AutoMage",
+     "values": [
+      74.0,
+      12.0,
+      14.0
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      62.0,
+      16.0,
+      22.0
+     ]
+    },
+    {
+     "model": "Claude2",
+     "values": [
+      46.0,
+      26.0,
+      28.0
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      28.0,
+      18.0,
+      54.0
+     ]
+    }
+   ]
+  },
+  "pcbbench": {
+   "source": "Tables 2-4: Task 1 text CQ/QA, Task 2 image+text multimodal CQ/QA, Task 3 PCB design understanding; appendix Tables 5-12 (per-sub-question breakdowns) excluded; LLaMA-4-Maverick appears as 'LLaMA-4-Maverick-400B' (Table 2) and 'LLaMA-4-Maverick' (Tables 3-4), merged into one row",
+   "metrics": [
+    "Task 1 Placement Macro-Level CQ Accuracy (%)",
+    "Task 1 Placement Macro-Level QA BERTScore",
+    "Task 1 Placement Macro-Level QA SBERT",
+    "Task 1 Placement Micro-Level CQ Accuracy (%)",
+    "Task 1 Placement Micro-Level QA BERTScore",
+    "Task 1 Placement Micro-Level QA SBERT",
+    "Task 1 Routing Macro-Level CQ Accuracy (%)",
+    "Task 1 Routing Macro-Level QA BERTScore"
+   ],
+   "rows": [
+    {
+     "model": "Claude-Opus-4.1",
+     "values": [
+      93.3,
+      0.8138,
+      0.4772,
+      94.35,
+      0.8054,
+      0.5643,
+      99.16,
+      0.8164
+     ]
+    },
+    {
+     "model": "DeepSeek-Chat-V3.1-671B",
+     "values": [
+      92.74,
+      0.8306,
+      0.4912,
+      93.64,
+      0.8127,
+      0.5652,
+      97.48,
+      0.831
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      92.74,
+      0.8244,
+      0.4756,
+      93.82,
+      0.8069,
+      0.5664,
+      98.32,
+      0.8267
+     ]
+    },
+    {
+     "model": "GPT-5",
+     "values": [
+      88.27,
+      0.8179,
+      0.4502,
+      91.79,
+      0.8223,
+      0.5222,
+      99.16,
+      0.8193
+     ]
+    },
+    {
+     "model": "Gemini-2.5-Pro",
+     "values": [
+      86.03,
+      0.8073,
+      0.4172,
+      90.82,
+      0.8069,
+      0.4804,
+      98.31,
+      0.8068
+     ]
+    },
+    {
+     "model": "Qwen-2.5-7B-Instruct",
+     "values": [
+      84.36,
+      0.7302,
+      0.2236,
+      86.85,
+      0.7287,
+      0.2978,
+      94.12,
+      0.7305
+     ]
+    },
+    {
+     "model": "LLaMA-4-Maverick-400B",
+     "values": [
+      77.66,
+      0.8155,
+      0.4931,
+      49.07,
+      0.8074,
+      0.5689,
+      92.43,
+      0.8186
+     ]
+    },
+    {
+     "model": "GPT-5-nano",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Gemini-2.5-Flash-Lite",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "model": "Qwen-VL-Max",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   ]
+  },
+  "omnisch": {
+   "source": "Table 2: single-prompt zero-shot on Real and Synth. inputs; Table 3: agentic ReAct evaluation w/o and w/ GT BBox; ablation inputs (Real Low R., w/o Txt., FewShot) and the derived relative-improvement rows of Table 3 excluded; '*' = computed only on instances with visible text",
+   "metrics": [
+    "Symbol Detection F1 (match by Eq. 1)",
+    "Symbol Detection F1 (match by IoU)",
+    "Symbol Attribute F1 - Name",
+    "Symbol Attribute F1 - Value",
+    "Symbol Attribute F1 - Type",
+    "Pin Detection F1 (match by Eq. 2)",
+    "Pin Detection F1 (match by IoU)",
+    "Pin Attribute F1 - PinName"
+   ],
+   "rows": [
+    {
+     "model": "Human Engineer (zero-shot, Real)",
+     "values": [
+      0.9667,
+      0.9589,
+      0.9842,
+      0.9759,
+      0.9547,
+      0.9534,
+      0.8793,
+      0.9987
+     ]
+    },
+    {
+     "model": "Human Engineer (zero-shot, Synth.)",
+     "values": [
+      0.9649,
+      0.9678,
+      0.9851,
+      0.9748,
+      0.9521,
+      0.9516,
+      0.9732,
+      0.9989
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Flash (zero-shot, Real)",
+     "values": [
+      0.6636,
+      0.0,
+      0.2411,
+      0.3439,
+      0.3916,
+      0.7062,
+      0.0,
+      0.3265
+     ]
+    },
+    {
+     "model": "Claude Sonnet 4.6 (zero-shot, Synth.)",
+     "values": [
+      0.6247,
+      0.0024,
+      0.178,
+      0.2762,
+      0.4037,
+      0.5703,
+      0.0006,
+      0.0831
+     ]
+    },
+    {
+     "model": "Gemini 3.1 Pro-Preview (zero-shot, Real)",
+     "values": [
+      0.59,
+      0.0003,
+      0.2659,
+      0.3365,
+      0.3523,
+      0.6928,
+      0.0002,
+      0.171
+     ]
+    },
+    {
+     "model": "Claude Sonnet 4.6 (zero-shot, Real)",
+     "values": [
+      0.5862,
+      0.0009,
+      0.1487,
+      0.2205,
+      0.3637,
+      0.5513,
+      0.0003,
+      0.1073
+     ]
+    },
+    {
+     "model": "Gemini 2.5 Flash (zero-shot, Synth.)",
+     "values": [
+      0.5622,
+      0.0,
+      0.174,
+      0.2909,
+      0.3155,
+      0.4705,
+      0.0,
+      0.1045
+     ]
+    },
+    {
+     "model": "Qwen3.5-122B-A10B (zero-shot, Real)",
+     "values": [
+      0.5584,
+      0.0008,
+      0.2442,
+      0.2826,
+      0.3464,
+      0.5164,
+      0.0,
+      0.1957
+     ]
+    },
+    {
+     "model": "GPT-5.2 (zero-shot, Real)",
+     "values": [
+      0.5276,
+      0.0009,
+      0.1761,
+      0.2434,
+      0.2948,
+      0.5155,
+      0.0003,
+      0.1607
+     ]
+    },
+    {
+     "model": "Qwen3.5-122B-A10B (zero-shot, Synth.)",
+     "values": [
+      0.5137,
+      0.0,
+      0.244,
+      0.2577,
+      0.3215,
+      0.5406,
+      0.0,
+      0.1661
+     ]
+    },
+    {
+     "model": "Gemini 3.1 Pro-Preview (zero-shot, Synth.)",
+     "values": [
+      0.4805,
+      0.0,
+      0.2125,
+      0.2444,
+      0.27,
+      0.5571,
+      0.0001,
+      0.1278
+     ]
+    },
+    {
+     "model": "GPT-5.2 (zero-shot, Synth.)",
+     "values": [
+      0.4732,
+      0.0007,
+      0.146,
+      0.2196,
+      0.26,
+      0.5217,
+      0.0003,
+      0.216
+     ]
+    },
+    {
+     "model": "Ministral 14B (zero-shot, Synth.)",
+     "values": [
+      0.4562,
+      0.0,
+      0.0981,
+      0.1715,
+      0.2464,
+      0.3825,
+      0.0,
+      0.1244
+     ]
+    },
+    {
+     "model": "Classical Vision Pipeline (zero-shot, Real)",
+     "values": [
+      0.4294,
+      0.8812,
+      0.5078,
+      0.2487,
+      0.7875,
+      0.1502,
+      0.9174,
+      0.6245
+     ]
+    },
+    {
+     "model": "Classical Vision Pipeline (zero-shot, Synth.)",
+     "values": [
+      0.424,
+      0.9518,
+      0.6087,
+      0.5977,
+      0.8319,
+      0.196,
+      0.9047,
+      0.817
+     ]
+    }
+   ]
+  },
+  "pcbworld": {
+   "source": "Table 3: routing quality on D2, D3-A, D3-B under the @5 protocol (Reference, rule-based routers, LLM backbones, RL policies); Table 4 engine-engagement ablation and appendix Table 22 (@1) excluded; '-' printed by the paper is null",
+   "metrics": [
+    "D2 Clean Pass (CP)",
+    "D2 Potential Gain (Pot.)",
+    "D2 Routability (Rout.)",
+    "D2 Time",
+    "D3-A Clean Pass (CP)",
+    "D3-A Potential Gain (Pot.)",
+    "D3-A Routability (Rout.)",
+    "D3-A Time"
+   ],
+   "rows": [
+    {
+     "model": "PPO",
+     "values": [
+      1.0,
+      16.24,
+      1.0,
+      0.43,
+      0.86,
+      21.46,
+      0.95,
+      1.83
+     ]
+    },
+    {
+     "model": "PPO (w/o finish)",
+     "values": [
+      1.0,
+      16.21,
+      1.0,
+      0.88,
+      0.94,
+      21.78,
+      0.99,
+      3.05
+     ]
+    },
+    {
+     "model": "KiCadRoutingTools",
+     "values": [
+      1.0,
+      15.52,
+      1.0,
+      0.82,
+      0.74,
+      20.0,
+      0.94,
+      0.65
+     ]
+    },
+    {
+     "model": "Freerouting",
+     "values": [
+      1.0,
+      15.47,
+      1.0,
+      2.69,
+      0.8,
+      22.71,
+      0.91,
+      7.09
+     ]
+    },
+    {
+     "model": "GRPO",
+     "values": [
+      1.0,
+      14.03,
+      1.0,
+      1.16,
+      0.85,
+      18.83,
+      0.98,
+      3.54
+     ]
+    },
+    {
+     "model": "GPT-5.4",
+     "values": [
+      0.96,
+      16.05,
+      1.0,
+      94.04,
+      0.65,
+      19.42,
+      0.91,
+      231.15
+     ]
+    },
+    {
+     "model": "PPO (terminal)",
+     "values": [
+      0.92,
+      15.61,
+      0.98,
+      1.37,
+      0.82,
+      21.02,
+      0.95,
+      2.58
+     ]
+    },
+    {
+     "model": "GPT-5.4-mini",
+     "values": [
+      0.58,
+      12.45,
+      0.86,
+      33.93,
+      0.28,
+      14.22,
+      0.72,
+      56.85
+     ]
+    },
+    {
+     "model": "GPT-5.4-nano",
+     "values": [
+      0.55,
+      12.23,
+      0.85,
+      63.39,
+      0.3,
+      14.16,
+      0.73,
+      100.76
+     ]
+    },
+    {
+     "model": "Qwen3.5-397B",
+     "values": [
+      0.33,
+      9.77,
+      0.74,
+      47.58,
+      0.34,
+      14.88,
+      0.75,
+      81.82
+     ]
+    },
+    {
+     "model": "OrthoRoute",
+     "values": [
+      0.01,
+      0.38,
+      0.34,
+      2.54,
+      0.02,
+      -6.16,
+      0.53,
+      2.2
+     ]
+    },
+    {
+     "model": "Reference",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      1.0,
+      23.16,
+      1.0,
+      null
+     ]
+    }
+   ]
+  },
+  "edabench": {
+   "source": "Table 5: six web-enabled harness baselines; Table 6: six no-web calibration runs; the Builds column is printed as n/35 and recorded as the numerator",
+   "metrics": [
+    "Weighted score",
+    "Unweighted score",
+    "Builds (of 35 released tasks)"
+   ],
+   "rows": [
+    {
+     "model": "Codex GPT-5.5 web xhigh",
+     "values": [
+      0.0458,
+      0.05,
+      21
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web high",
+     "values": [
+      0.0293,
+      0.0229,
+      11
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web medium",
+     "values": [
+      0.0279,
+      0.0314,
+      35
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 web low",
+     "values": [
+      0.0124,
+      0.0143,
+      31
+     ]
+    },
+    {
+     "model": "Pi Gemini 3.1 Pro Preview web high",
+     "values": [
+      0.0113,
+      0.0086,
+      1
+     ]
+    },
+    {
+     "model": "Pi DeepSeek V4 Pro web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web medium",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.5 no-web xhigh",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4 no-web xhigh",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4-mini no-web medium",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    },
+    {
+     "model": "Codex GPT-5.4-mini no-web high",
+     "values": [
+      0.0,
+      0.0,
+      0
+     ]
+    }
+   ]
+  },
+  "hwebench-sch": {
+   "source": "TABLE III static rule checking, TABLE IV dynamic behavior simulation, TABLE V correct overall design rate; values are the 'Avg' column (8 application domains), per-domain columns omitted",
+   "metrics": [
+    "Static Rule Checking Pass Rate, 8-domain average (%)",
+    "Dynamic Behavior Simulation Pass Rate, 8-domain average (%)",
+    "Correct Overall Design Rate (%)"
+   ],
+   "rows": [
+    {
+     "model": "Claude Sonnet 4.5",
+     "values": [
+      77.73,
+      67.92,
+      8.15
+     ]
+    },
+    {
+     "model": "DeepSeek-v3",
+     "values": [
+      74.78,
+      54.17,
+      5.12
+     ]
+    },
+    {
+     "model": "Gemini 3.1 Pro",
+     "values": [
+      73.3,
+      60.0,
+      5.16
+     ]
+    },
+    {
+     "model": "Gpt-5.2",
+     "values": [
+      72.17,
+      57.92,
+      6.58
+     ]
+    },
+    {
+     "model": "Qwen3-Max",
+     "values": [
+      69.59,
+      60.21,
+      5.03
+     ]
+    },
+    {
+     "model": "Grok-4",
+     "values": [
+      63.46,
+      51.67,
+      4.4
+     ]
+    }
+   ]
+  },
+  "hwebench-bug": {
+   "source": "Table 3: resolved rate per repository plus patch file-level precision; the paper prints each cell as count (%), the percentage is recorded; 6 repositories so all per-project columns kept",
+   "metrics": [
+    "Overall Resolved Rate (417 tasks, %)",
+    "Resolved Rate OpenTitan (n=245, %)",
+    "Resolved Rate Ibex (n=35, %)",
+    "Resolved Rate CVA6 (n=35, %)",
+    "Resolved Rate Caliptra (n=16, %)",
+    "Resolved Rate XiangShan (n=54, %)",
+    "Resolved Rate Rocket Chip (n=32, %)",
+    "File-Level Precision"
+   ],
+   "rows": [
+    {
+     "model": "GPT-5.4 xhigh (Codex CLI)",
+     "values": [
+      70.7,
+      64.1,
+      91.4,
+      97.1,
+      93.8,
+      68.5,
+      62.5,
+      0.619
+     ]
+    },
+    {
+     "model": "Claude Opus 4.6 high (Claude Code)",
+     "values": [
+      68.1,
+      63.7,
+      82.9,
+      85.7,
+      87.5,
+      66.7,
+      59.4,
+      0.928
+     ]
+    },
+    {
+     "model": "Claude Sonnet 4.6 high (Claude Code)",
+     "values": [
+      66.7,
+      62.0,
+      82.9,
+      85.7,
+      81.3,
+      66.7,
+      56.3,
+      0.916
+     ]
+    },
+    {
+     "model": "GLM 5.1 (OpenHands)",
+     "values": [
+      63.1,
+      62.0,
+      74.3,
+      80.0,
+      68.8,
+      53.7,
+      53.1,
+      0.892
+     ]
+    },
+    {
+     "model": "Qwen3.6 Plus (OpenHands)",
+     "values": [
+      52.5,
+      48.2,
+      62.9,
+      85.7,
+      56.3,
+      46.3,
+      46.9,
+      0.878
+     ]
+    },
+    {
+     "model": "DeepSeek V3.2 (OpenHands)",
+     "values": [
+      52.0,
+      47.3,
+      62.9,
+      68.6,
+      81.3,
+      51.9,
+      43.8,
+      0.865
+     ]
+    },
+    {
+     "model": "Kimi K2.5 (Kimi CLI)",
+     "values": [
+      47.7,
+      43.3,
+      54.3,
+      80.0,
+      62.5,
+      40.7,
+      43.8,
+      0.859
+     ]
+    }
+   ]
+  },
+  "rtllm": {
+   "source": "Table III",
+   "metrics": [
+    "Syntax correctness (%)",
+    "Functionality (of 30)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4.0 + self-planning",
+     "values": [
+      90.0,
+      19.0
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      81.0,
+      15.0
+     ]
+    },
+    {
+     "model": "GPT-3.5 + self-planning",
+     "values": [
+      73.0,
+      14.0
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      55.0,
+      10.0
+     ]
+    },
+    {
+     "model": "Thakur et al. [5]",
+     "values": [
+      40.0,
+      5.0
+     ]
+    },
+    {
+     "model": "StarCoder",
+     "values": [
+      27.0,
+      5.0
+     ]
+    }
+   ]
+  },
+  "archxbench": {
+   "source": "Table II (Levels 1a-6); Level-0 from Table VIII",
+   "metrics": [
+    "Overall solved (/51)",
+    "Level-0 solved (/20)",
+    "Level-1a solved (/6)",
+    "Level-1b solved (/5)",
+    "Level-1c solved (/7)",
+    "Level-2 solved (/5)",
+    "Level-3 solved (/6)",
+    "Level-4 solved (/7)"
+   ],
+   "rows": [
+    {
+     "model": "o4-mini-high",
+     "values": [
+      23,
+      20,
+      6,
+      5,
+      5,
+      4,
+      3,
+      0
+     ]
+    },
+    {
+     "model": "Sonnet 4.0",
+     "values": [
+      21,
+      20,
+      6,
+      5,
+      3,
+      1,
+      3,
+      2
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      15,
+      19,
+      5,
+      5,
+      4,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "model": "DeepSeek R1",
+     "values": [
+      14,
+      19,
+      4,
+      5,
+      3,
+      1,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  "chipgptv": {
+   "source": "Table 3",
+   "metrics": [
+    "Syntax success rate (%)",
+    "Function success rate (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT4-V (V+T)",
+     "values": [
+      84.38,
+      71.81
+     ]
+    },
+    {
+     "model": "GPT4 (T)",
+     "values": [
+      68.75,
+      46.88
+     ]
+    },
+    {
+     "model": "LLaVa (V+T)",
+     "values": [
+      34.38,
+      25.88
+     ]
+    },
+    {
+     "model": "GPT4-V (V)",
+     "values": [
+      25.0,
+      33.9
+     ]
+    },
+    {
+     "model": "LLaVa (V)",
+     "values": [
+      25.0,
+      3.13
+     ]
+    },
+    {
+     "model": "Llama (T)",
+     "values": [
+      21.88,
+      13.41
+     ]
+    }
+   ]
+  },
+  "genben": {
+   "source": "Figure 10 (PR of All Tests)",
+   "metrics": [
+    "Function correctness PR (%)",
+    "Debugging PR (%)",
+    "Synthesizability PR (%)"
+   ],
+   "rows": [
+    {
+     "model": "claude3.5",
+     "values": [
+      35.4,
+      55.4,
+      90.0
+     ]
+    },
+    {
+     "model": "gpt-4o",
+     "values": [
+      34.8,
+      52.2,
+      96.9
+     ]
+    },
+    {
+     "model": "qwen-vl-max",
+     "values": [
+      26.5,
+      36.5,
+      78.9
+     ]
+    },
+    {
+     "model": "gpt-4-turbo",
+     "values": [
+      21.2,
+      40.0,
+      93.7
+     ]
+    },
+    {
+     "model": "qwen-vl-plus",
+     "values": [
+      16.3,
+      32.0,
+      66.4
+     ]
+    },
+    {
+     "model": "GLM-4V-plus",
+     "values": [
+      12.5,
+      39.6,
+      51.1
+     ]
+    }
+   ]
+  },
+  "realbench": {
+   "source": "Table III (RealBench-Module)",
+   "metrics": [
+    "func@1 (%)",
+    "func@5 (%)",
+    "formal@1 (%)",
+    "formal@5 (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4o-V",
+     "values": [
+      13.5,
+      16.2,
+      11.7,
+      13.3
+     ]
+    },
+    {
+     "model": "o1-preview",
+     "values": [
+      13.3,
+      null,
+      13.3,
+      null
+     ]
+    },
+    {
+     "model": "DS-V3-671B",
+     "values": [
+      12.8,
+      17.3,
+      10.8,
+      14.2
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      10.9,
+      14.0,
+      8.8,
+      12.4
+     ]
+    },
+    {
+     "model": "GPT-4-Turbo",
+     "values": [
+      9.4,
+      13.8,
+      4.4,
+      6.8
+     ]
+    },
+    {
+     "model": "DS-R1-671B",
+     "values": [
+      8.0,
+      16.2,
+      7.8,
+      15.4
+     ]
+    },
+    {
+     "model": "RTLCoder-DS-6.7B",
+     "values": [
+      3.4,
+      8.5,
+      2.0,
+      3.6
+     ]
+    },
+    {
+     "model": "Llama-3.1-8B",
+     "values": [
+      2.9,
+      6.2,
+      2.6,
+      4.7
+     ]
+    },
+    {
+     "model": "Llama-3.1-405B",
+     "values": [
+      2.8,
+      7.6,
+      2.6,
+      6.9
+     ]
+    },
+    {
+     "model": "CodeV-QW-7B",
+     "values": [
+      0.3,
+      1.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "pyhdl": {
+   "source": "Table 2 (3 ICL examples)",
+   "metrics": [
+    "pass@1 Verilog (%)",
+    "pass@1 PyMTL3 (%)",
+    "pass@1 PyRTL (%)",
+    "pass@1 MyHDL (%)",
+    "pass@1 Migen (%)",
+    "pass@1 Amaranth (%)"
+   ],
+   "rows": [
+    {
+     "model": "GPT4 Turbo",
+     "values": [
+      72.2,
+      43.6,
+      29.8,
+      62.0,
+      47.3,
+      56.0
+     ]
+    },
+    {
+     "model": "GPT4",
+     "values": [
+      69.9,
+      47.0,
+      22.9,
+      61.0,
+      46.0,
+      49.4
+     ]
+    },
+    {
+     "model": "Llama3 70B",
+     "values": [
+      63.2,
+      33.0,
+      24.4,
+      53.8,
+      40.2,
+      45.2
+     ]
+    },
+    {
+     "model": "Llama3 8B",
+     "values": [
+      36.6,
+      15.9,
+      6.9,
+      23.1,
+      21.4,
+      20.7
+     ]
+    },
+    {
+     "model": "CodeGemma 7B",
+     "values": [
+      32.7,
+      23.9,
+      14.7,
+      32.8,
+      22.9,
+      22.4
+     ]
+    }
+   ]
+  },
+  "resbench": {
+   "source": "Table 4",
+   "metrics": [
+    "Number of wins",
+    "Combinational Logic",
+    "Finite State Machines",
+    "Mathematical Functions",
+    "Basic Arithmetic Ops",
+    "Bitwise & Logic Ops",
+    "Pipelining",
+    "Polynomial Evaluation"
+   ],
+   "rows": [
+    {
+     "model": "GPT-o1-mini",
+     "values": [
+      5,
+      118,
+      39,
+      46,
+      68,
+      59,
+      15,
+      68
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      4,
+      120,
+      31,
+      36,
+      66,
+      58,
+      26,
+      74
+     ]
+    },
+    {
+     "model": "GPT-4",
+     "values": [
+      2,
+      117,
+      32,
+      6,
+      63,
+      55,
+      11,
+      69
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-32B",
+     "values": [
+      1,
+      112,
+      39,
+      5,
+      54,
+      36,
+      21,
+      65
+     ]
+    },
+    {
+     "model": "Codestral",
+     "values": [
+      1,
+      120,
+      36,
+      0,
+      62,
+      55,
+      6,
+      69
+     ]
+    },
+    {
+     "model": "GPT-3.5-Turbo",
+     "values": [
+      0,
+      112,
+      23,
+      13,
+      37,
+      35,
+      0,
+      19
+     ]
+    },
+    {
+     "model": "Llama3.1-405B",
+     "values": [
+      0,
+      115,
+      31,
+      7,
+      43,
+      52,
+      7,
+      58
+     ]
+    },
+    {
+     "model": "Qwen-Max",
+     "values": [
+      0,
+      117,
+      34,
+      26,
+      38,
+      47,
+      15,
+      55
+     ]
+    },
+    {
+     "model": "Qwen-Plus",
+     "values": [
+      0,
+      109,
+      27,
+      20,
+      27,
+      33,
+      16,
+      28
+     ]
+    }
+   ]
+  },
+  "rtlrepo": {
+   "source": "Table II",
+   "metrics": [
+    "Edit Similarity",
+    "Exact Match"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4",
+     "values": [
+      71.87,
+      48.5
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      61.4,
+      33.8
+     ]
+    },
+    {
+     "model": "RTLCoder-DeepSeek",
+     "values": [
+      48.1,
+      16.2
+     ]
+    },
+    {
+     "model": "Starcoder2",
+     "values": [
+      48.0,
+      17.0
+     ]
+    },
+    {
+     "model": "VeriGen",
+     "values": [
+      43.9,
+      9.5
+     ]
+    },
+    {
+     "model": "RTLCoder-Mistral",
+     "values": [
+      37.9,
+      8.3
+     ]
+    }
+   ]
+  },
+  "creativeval": {
+   "source": "Table I",
+   "metrics": [
+    "Functionality",
+    "Fluency",
+    "Flexibility",
+    "Originality",
+    "Elaboration",
+    "Creativity"
+   ],
+   "rows": [
+    {
+     "model": "GPT-4",
+     "values": [
+      0.375,
+      0.1644,
+      0.0795,
+      0.2657,
+      0.3333,
+      0.2107
+     ]
+    },
+    {
+     "model": "VeriGen-6B",
+     "values": [
+      0.3667,
+      0.1244,
+      0.1,
+      0.2527,
+      0.3333,
+      0.2026
+     ]
+    },
+    {
+     "model": "VeriGen-16B",
+     "values": [
+      0.325,
+      0.1189,
+      0.0556,
+      0.2771,
+      0.3333,
+      0.1962
+     ]
+    },
+    {
+     "model": "CodeLlama-13B",
+     "values": [
+      0.3167,
+      0.1611,
+      0.026,
+      0.3021,
+      0.3333,
+      0.2056
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      0.3083,
+      0.1343,
+      0.16,
+      0.2526,
+      0.3333,
+      0.2201
+     ]
+    },
+    {
+     "model": "CodeLlama-7B",
+     "values": [
+      0.2417,
+      0.1483,
+      0.0,
+      0.2926,
+      0.2222,
+      0.1658
+     ]
+    }
+   ]
+  },
+  "reflectbench": {
+   "source": "Abstract",
+   "metrics": [
+    "Gain on ReflectVDB",
+    "Gain on AutoBench",
+    "Coverage gain"
+   ],
+   "rows": []
+  },
+  "verilogeval": {
+   "source": "Table II",
+   "metrics": [
+    "pass@1 Human (%)",
+    "pass@5 Human (%)",
+    "pass@10 Human (%)",
+    "pass@1 Machine (%)",
+    "pass@5 Machine (%)",
+    "pass@10 Machine (%)"
+   ],
+   "rows": [
+    {
+     "model": "gpt-4",
+     "values": [
+      43.5,
+      55.8,
+      58.9,
+      60.0,
+      70.6,
+      73.5
+     ]
+    },
+    {
+     "model": "verilog-sft",
+     "values": [
+      28.8,
+      45.9,
+      52.3,
+      46.2,
+      67.3,
+      73.7
+     ]
+    },
+    {
+     "model": "gpt-3.5",
+     "values": [
+      26.7,
+      45.8,
+      51.7,
+      46.7,
+      69.1,
+      74.1
+     ]
+    }
+   ]
+  },
+  "notsotiny": {
+   "source": "Table 2",
+   "metrics": [
+    "EQV (%)",
+    "STX (%)",
+    "Covμ (%)"
+   ],
+   "rows": [
+    {
+     "model": "Qwen3-Coder-A35B",
+     "values": [
+      23.4,
+      86.8,
+      66.8
+     ]
+    },
+    {
+     "model": "gpt-oss-120b",
+     "values": [
+      20.9,
+      77.0,
+      57.9
+     ]
+    },
+    {
+     "model": "DeepSeek-R1-0528",
+     "values": [
+      20.7,
+      77.7,
+      59.2
+     ]
+    },
+    {
+     "model": "Kimi-K2-0905",
+     "values": [
+      19.0,
+      76.6,
+      58.0
+     ]
+    },
+    {
+     "model": "Qwen2.5-72B",
+     "values": [
+      14.7,
+      62.4,
+      43.0
+     ]
+    },
+    {
+     "model": "Qwen2.5-14B-1M",
+     "values": [
+      12.5,
+      50.6,
+      34.8
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-32B",
+     "values": [
+      11.8,
+      60.2,
+      40.7
+     ]
+    },
+    {
+     "model": "Qwen2.5-14B",
+     "values": [
+      9.0,
+      45.6,
+      30.4
+     ]
+    },
+    {
+     "model": "HaVen-CodeQwen",
+     "values": [
+      4.2,
+      33.4,
+      16.6
+     ]
+    },
+    {
+     "model": "Qwen2.5-7B",
+     "values": [
+      3.5,
+      13.7,
+      9.3
+     ]
+    },
+    {
+     "model": "Origen-merged",
+     "values": [
+      3.3,
+      6.2,
+      5.4
+     ]
+    }
+   ]
+  },
+  "pcbinnobench": {
+   "source": "NeurIPS 2026 · Pass@1",
+   "metrics": [
+    "Pass@1 guided (%)"
+   ],
+   "rows": [
+    {
+     "model": "Codex CLI · GPT-5.4 xhigh",
+     "values": [
+      22.0
+     ]
+    },
+    {
+     "model": "Claude Code · Claude Opus 4.6 xhigh",
+     "values": [
+      18.8
+     ]
+    },
+    {
+     "model": "ForgeCode · Claude Opus 4.6",
+     "values": [
+      16.9
+     ]
+    },
+    {
+     "model": "ForgeCode · GPT-5.4",
+     "values": [
+      15.9
+     ]
+    },
+    {
+     "model": "ForgeCode · DeepSeek V4 Pro",
+     "values": [
+      14.5
+     ]
+    },
+    {
+     "model": "ForgeCode · Gemini 3.1 Pro",
+     "values": [
+      12.9
+     ]
+    }
+   ]
+  }
+ }
+}

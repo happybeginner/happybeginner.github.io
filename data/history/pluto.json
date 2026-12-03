@@ -1,0 +1,240 @@
+{
+ "benchmark": "pluto",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Table 3 (a) P1 and (b) P2",
+   "metrics": [
+    {
+     "name": "P1 (Verilog-to-optimized) pass@1",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P1 eff@1 Area",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P1 eff@1 Delay",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P1 eff@1 Power",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P2 (Spec-to-optimized) pass@1",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P2 eff@1 Area",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P2 eff@1 Delay",
+     "unit": "fraction (0-1)"
+    },
+    {
+     "name": "P2 eff@1 Power",
+     "unit": "fraction (0-1)"
+    }
+   ],
+   "rows": [
+    {
+     "model": "DeepSeek-Coder-33B",
+     "values": [
+      0.783,
+      0.638,
+      0.659,
+      0.64,
+      0.257,
+      0.231,
+      0.254,
+      0.246
+     ]
+    },
+    {
+     "model": "starcoder2-15b-instruct-v0.1",
+     "values": [
+      0.659,
+      0.611,
+      0.633,
+      0.591,
+      0.243,
+      0.226,
+      0.249,
+      0.22
+     ]
+    },
+    {
+     "model": "DeepSeek-Chat",
+     "values": [
+      0.612,
+      0.586,
+      0.599,
+      0.601,
+      0.557,
+      0.545,
+      0.552,
+      0.528
+     ]
+    },
+    {
+     "model": "VeriThoughts-Inst.-7B",
+     "values": [
+      0.611,
+      0.54,
+      0.56,
+      0.524,
+      0.216,
+      0.211,
+      0.206,
+      0.207
+     ]
+    },
+    {
+     "model": "CodeLlama-70b-Instruct-hf",
+     "values": [
+      0.576,
+      0.522,
+      0.541,
+      0.523,
+      0.212,
+      0.202,
+      0.207,
+      0.194
+     ]
+    },
+    {
+     "model": "RTLCoder-DeepSeek-V1",
+     "values": [
+      0.532,
+      0.471,
+      0.495,
+      0.468,
+      0.203,
+      0.177,
+      0.199,
+      0.184
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      0.506,
+      0.469,
+      0.476,
+      0.467,
+      0.391,
+      0.36,
+      0.377,
+      0.363
+     ]
+    },
+    {
+     "model": "Qwen2.5-Coder-7B-Inst",
+     "values": [
+      0.479,
+      0.438,
+      0.452,
+      0.419,
+      0.164,
+      0.158,
+      0.162,
+      0.148
+     ]
+    },
+    {
+     "model": "Llama-3.3-70B-Instruct",
+     "values": [
+      0.473,
+      0.446,
+      0.462,
+      0.429,
+      0.363,
+      0.348,
+      0.345,
+      0.342
+     ]
+    },
+    {
+     "model": "GPT-3.5",
+     "values": [
+      0.325,
+      0.271,
+      0.296,
+      0.282,
+      0.239,
+      0.225,
+      0.235,
+      0.225
+     ]
+    },
+    {
+     "model": "Mixtral-8x7B-v0.1",
+     "values": [
+      0.255,
+      0.217,
+      0.231,
+      0.21,
+      0.082,
+      0.082,
+      0.068,
+      0.079
+     ]
+    },
+    {
+     "model": "yang-z/CodeV-QC-7B",
+     "values": [
+      0.231,
+      0.211,
+      0.208,
+      0.187,
+      0.26,
+      0.223,
+      0.229,
+      0.222
+     ]
+    },
+    {
+     "model": "Llama-3.1-8B-Instruct",
+     "values": [
+      0.16,
+      0.127,
+      0.156,
+      0.145,
+      0.087,
+      0.075,
+      0.073,
+      0.081
+     ]
+    },
+    {
+     "model": "Mistral-7B-Instruct-v0.2",
+     "values": [
+      0.106,
+      0.078,
+      0.094,
+      0.1,
+      0.03,
+      0.024,
+      0.015,
+      0.024
+     ]
+    },
+    {
+     "model": "code-gen-verilog-16b",
+     "values": [
+      null,
+      null,
+      null,
+      null,
+      0.068,
+      0.069,
+      0.064,
+      0.058
+     ]
+    }
+   ]
+  }
+ ]
+}

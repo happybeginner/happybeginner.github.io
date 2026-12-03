@@ -3816,36 +3816,216 @@
       ]
     },
     "resbench": {
-      "source": "Tables 4-5",
+      "source": "Table 4",
       "metrics": [
         {
-          "label": "Functional categories won",
-          "model": "GPT-o1-mini",
-          "value": 5.0,
-          "unit": "/ 12"
+          "name": "Number of wins",
+          "unit": "categories"
         },
         {
-          "label": "Lowest-LUT problems won",
-          "model": "GPT-o1-mini",
-          "value": 19.0,
-          "unit": "of 28"
+          "name": "Combinational Logic",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Finite State Machines",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Mathematical Functions",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Basic Arithmetic Ops",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Bitwise & Logic Ops",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Pipelining",
+          "unit": "passing designs"
+        },
+        {
+          "name": "Polynomial Evaluation",
+          "unit": "passing designs"
         }
-      ]
+      ],
+      "rows": [
+        {
+          "model": "GPT-o1-mini",
+          "values": [
+            5,
+            118,
+            39,
+            46,
+            68,
+            59,
+            15,
+            68
+          ]
+        },
+        {
+          "model": "GPT-4o",
+          "values": [
+            4,
+            120,
+            31,
+            36,
+            66,
+            58,
+            26,
+            74
+          ]
+        },
+        {
+          "model": "GPT-4",
+          "values": [
+            2,
+            117,
+            32,
+            6,
+            63,
+            55,
+            11,
+            69
+          ]
+        },
+        {
+          "model": "Qwen2.5-Coder-32B",
+          "values": [
+            1,
+            112,
+            39,
+            5,
+            54,
+            36,
+            21,
+            65
+          ]
+        },
+        {
+          "model": "Codestral",
+          "values": [
+            1,
+            120,
+            36,
+            0,
+            62,
+            55,
+            6,
+            69
+          ]
+        },
+        {
+          "model": "GPT-3.5-Turbo",
+          "values": [
+            0,
+            112,
+            23,
+            13,
+            37,
+            35,
+            0,
+            19
+          ]
+        },
+        {
+          "model": "Llama3.1-405B",
+          "values": [
+            0,
+            115,
+            31,
+            7,
+            43,
+            52,
+            7,
+            58
+          ]
+        },
+        {
+          "model": "Qwen-Max",
+          "values": [
+            0,
+            117,
+            34,
+            26,
+            38,
+            47,
+            15,
+            55
+          ]
+        },
+        {
+          "model": "Qwen-Plus",
+          "values": [
+            0,
+            109,
+            27,
+            20,
+            27,
+            33,
+            16,
+            28
+          ]
+        }
+      ],
+      "note": "Showing the first 8 of 13 metric columns."
     },
     "rtlrepo": {
       "source": "Table II",
       "metrics": [
         {
-          "label": "Edit similarity",
-          "model": "GPT-4",
-          "value": 71.87,
+          "name": "Edit Similarity",
           "unit": "%"
         },
         {
-          "label": "Exact match",
-          "model": "GPT-4",
-          "value": 48.5,
+          "name": "Exact Match",
           "unit": "%"
+        }
+      ],
+      "rows": [
+        {
+          "model": "GPT-4",
+          "values": [
+            71.87,
+            48.5
+          ]
+        },
+        {
+          "model": "GPT-3.5",
+          "values": [
+            61.4,
+            33.8
+          ]
+        },
+        {
+          "model": "RTLCoder-DeepSeek",
+          "values": [
+            48.1,
+            16.2
+          ]
+        },
+        {
+          "model": "Starcoder2",
+          "values": [
+            48.0,
+            17.0
+          ]
+        },
+        {
+          "model": "VeriGen",
+          "values": [
+            43.9,
+            9.5
+          ]
+        },
+        {
+          "model": "RTLCoder-Mistral",
+          "values": [
+            37.9,
+            8.3
+          ]
         }
       ]
     },
@@ -3853,22 +4033,96 @@
       "source": "Table I",
       "metrics": [
         {
-          "label": "Creativity score",
-          "model": "GPT-3.5",
-          "value": 0.2201,
-          "unit": "score"
+          "name": "Functionality",
+          "unit": "ratio (0-1)"
         },
         {
-          "label": "Functionality pass@10",
+          "name": "Fluency",
+          "unit": "ratio (0-1)"
+        },
+        {
+          "name": "Flexibility",
+          "unit": "ratio (0-1)"
+        },
+        {
+          "name": "Originality",
+          "unit": "ratio (0-1)"
+        },
+        {
+          "name": "Elaboration",
+          "unit": "ratio (0-1)"
+        },
+        {
+          "name": "Creativity",
+          "unit": "ratio (0-1)"
+        }
+      ],
+      "rows": [
+        {
           "model": "GPT-4",
-          "value": 0.375,
-          "unit": "frac."
+          "values": [
+            0.375,
+            0.1644,
+            0.0795,
+            0.2657,
+            0.3333,
+            0.2107
+          ]
         },
         {
-          "label": "Originality",
+          "model": "VeriGen-6B",
+          "values": [
+            0.3667,
+            0.1244,
+            0.1,
+            0.2527,
+            0.3333,
+            0.2026
+          ]
+        },
+        {
+          "model": "VeriGen-16B",
+          "values": [
+            0.325,
+            0.1189,
+            0.0556,
+            0.2771,
+            0.3333,
+            0.1962
+          ]
+        },
+        {
           "model": "CodeLlama-13B",
-          "value": 0.3021,
-          "unit": "score"
+          "values": [
+            0.3167,
+            0.1611,
+            0.026,
+            0.3021,
+            0.3333,
+            0.2056
+          ]
+        },
+        {
+          "model": "GPT-3.5",
+          "values": [
+            0.3083,
+            0.1343,
+            0.16,
+            0.2526,
+            0.3333,
+            0.2201
+          ]
+        },
+        {
+          "model": "CodeLlama-7B",
+          "values": [
+            0.2417,
+            0.1483,
+            0.0,
+            0.2926,
+            0.2222,
+            0.1658
+          ]
         }
       ]
     },
@@ -3895,38 +4149,238 @@
         }
       ],
       "note": "Relative gains over ConfiBench; the absolute table is paywalled."
+    },
+    "verilogeval": {
+      "source": "Table II",
+      "metrics": [
+        {
+          "name": "pass@1 Human (%)",
+          "unit": "%"
+        },
+        {
+          "name": "pass@5 Human (%)",
+          "unit": "%"
+        },
+        {
+          "name": "pass@10 Human (%)",
+          "unit": "%"
+        },
+        {
+          "name": "pass@1 Machine (%)",
+          "unit": "%"
+        },
+        {
+          "name": "pass@5 Machine (%)",
+          "unit": "%"
+        },
+        {
+          "name": "pass@10 Machine (%)",
+          "unit": "%"
+        }
+      ],
+      "rows": [
+        {
+          "model": "gpt-4",
+          "values": [
+            43.5,
+            55.8,
+            58.9,
+            60.0,
+            70.6,
+            73.5
+          ]
+        },
+        {
+          "model": "verilog-sft",
+          "values": [
+            28.8,
+            45.9,
+            52.3,
+            46.2,
+            67.3,
+            73.7
+          ]
+        },
+        {
+          "model": "gpt-3.5",
+          "values": [
+            26.7,
+            45.8,
+            51.7,
+            46.7,
+            69.1,
+            74.1
+          ]
+        }
+      ]
+    },
+    "notsotiny": {
+      "source": "Table 2",
+      "metrics": [
+        {
+          "name": "EQV (%)",
+          "unit": "%"
+        },
+        {
+          "name": "STX (%)",
+          "unit": "%"
+        },
+        {
+          "name": "Covμ (%)",
+          "unit": "%"
+        }
+      ],
+      "rows": [
+        {
+          "model": "Qwen3-Coder-A35B",
+          "values": [
+            23.4,
+            86.8,
+            66.8
+          ]
+        },
+        {
+          "model": "gpt-oss-120b",
+          "values": [
+            20.9,
+            77.0,
+            57.9
+          ]
+        },
+        {
+          "model": "DeepSeek-R1-0528",
+          "values": [
+            20.7,
+            77.7,
+            59.2
+          ]
+        },
+        {
+          "model": "Kimi-K2-0905",
+          "values": [
+            19.0,
+            76.6,
+            58.0
+          ]
+        },
+        {
+          "model": "Qwen2.5-72B",
+          "values": [
+            14.7,
+            62.4,
+            43.0
+          ]
+        },
+        {
+          "model": "Qwen2.5-14B-1M",
+          "values": [
+            12.5,
+            50.6,
+            34.8
+          ]
+        },
+        {
+          "model": "Qwen2.5-Coder-32B",
+          "values": [
+            11.8,
+            60.2,
+            40.7
+          ]
+        },
+        {
+          "model": "Qwen2.5-14B",
+          "values": [
+            9.0,
+            45.6,
+            30.4
+          ]
+        },
+        {
+          "model": "HaVen-CodeQwen",
+          "values": [
+            4.2,
+            33.4,
+            16.6
+          ]
+        },
+        {
+          "model": "Qwen2.5-7B",
+          "values": [
+            3.5,
+            13.7,
+            9.3
+          ]
+        },
+        {
+          "model": "Origen-merged",
+          "values": [
+            3.3,
+            6.2,
+            5.4
+          ]
+        }
+      ]
+    },
+    "pcbinnobench": {
+      "source": "NeurIPS 2026 · Pass@1",
+      "metrics": [
+        {
+          "name": "Pass@1 guided (%)",
+          "unit": "%"
+        }
+      ],
+      "rows": [
+        {
+          "model": "Codex CLI · GPT-5.4 xhigh",
+          "values": [
+            22.0
+          ]
+        },
+        {
+          "model": "Claude Code · Claude Opus 4.6 xhigh",
+          "values": [
+            18.8
+          ]
+        },
+        {
+          "model": "ForgeCode · Claude Opus 4.6",
+          "values": [
+            16.9
+          ]
+        },
+        {
+          "model": "ForgeCode · GPT-5.4",
+          "values": [
+            15.9
+          ]
+        },
+        {
+          "model": "ForgeCode · DeepSeek V4 Pro",
+          "values": [
+            14.5
+          ]
+        },
+        {
+          "model": "ForgeCode · Gemini 3.1 Pro",
+          "values": [
+            12.9
+          ]
+        }
+      ]
     }
   };
 
   const BENCHES = [
-    /* ---- PCB (board level) ---- */
-    { id: "cuabench", name: "Cua-Bench · KiCad", cls: "board", seg: "pcb", n: 25, label: "25", unit: "KiCad tasks", target: "Computer-use agents on professional software, including KiCad schematic tasks.", href: "https://snorkel.ai/blog/cua-bench-benchmarking-computer-use-agents-on-professional-software/", from: "pcb", sub: "25 KiCad schematic tasks inside Cua-Bench" },
     { id: "edabench", name: "EDA Bench", cls: "board", seg: "pcb", n: 35, label: "35", unit: "tasks", target: "Functional failure modes of PCB-generating agents, scored by simulation plus ERC/DRC.", href: "https://openreview.net/forum?id=aKZbHRJpNo", from: "pcb", sub: "ICML 2026 workshop" },
     { id: "hwebench-sch", name: "HWE-Bench · Schematic design", cls: "board", seg: "pcb", n: 300, label: "300", unit: "tasks", target: "Board-level schematic netlist synthesis from functional specifications, checked by electrical rules and SPICE simulation.", href: "https://arxiv.org/abs/2603.18102", from: "pcb" },
     { id: "omnisch", name: "OmniSch", cls: "board", seg: "pcb", n: 1854, label: "1,854", unit: "schematics", target: "Multimodal schematic diagram understanding and netlist graph construction.", href: "https://doi.org/10.1007/978-3-032-37044-0_38", from: "pcb", sub: "ECCV 2026" },
     { id: "pcbagent", name: "PCB Agent", cls: "board", seg: "pcb", n: null, label: "—", unit: "", target: "Agentic PCB engineering: schematic capture, placement, routing, and repair in KiCad.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
     { id: "pcbbench", name: "PCB-Bench", cls: "board", seg: "pcb", n: 4200, label: "~3,700 + ~500", unit: "questions", target: "PCB placement and routing, plus multimodal design comprehension.", href: "https://openreview.net/forum?id=Q5QLu7XTWx", from: "both", sub: "ICLR 2026 · 170+ full PCB projects" },
-    { id: "pcbinnobench", name: "PCBInnoBench", cls: "board", seg: "pcb", n: 372, label: "372", unit: "KiCad tasks", target: "Executable PCB design and upgrade on 23 real KiCad projects, verified by expert-calibrated validators.", href: "https://github.com/speder-eda/pcbinnobench", from: "pcb", sub: "71 board testbeds · two prompt conditions",
-      results: {
-        title: "Pass@1 · six agent configurations",
-        note: "Base prompt states the objective only; guided prompt adds an expert ECAD execution trajectory. 372 tasks, NeurIPS 2026 (Evaluations & Datasets).",
-        rows: [
-          { name: "Codex CLI · GPT-5.4 xhigh", base: 7.3, guided: 22.0 },
-          { name: "Claude Code · Claude Opus 4.6 xhigh", base: 4.8, guided: 18.8 },
-          { name: "ForgeCode · GPT-5.4", base: 6.7, guided: 15.9 },
-          { name: "ForgeCode · Claude Opus 4.6", base: 2.7, guided: 16.9 },
-          { name: "ForgeCode · Gemini 3.1 Pro", base: 5.9, guided: 12.9 },
-          { name: "ForgeCode · DeepSeek V4 Pro", base: 3.5, guided: 14.5 }
-        ]
-      } },
+    { id: "pcbinnobench", name: "PCBInnoBench", cls: "board", seg: "pcb", n: 372, label: "372", unit: "KiCad tasks", target: "Executable PCB design and upgrade on 23 real KiCad projects, verified by expert-calibrated validators.", href: "https://github.com/speder-eda/pcbinnobench", from: "pcb", sub: "71 board testbeds · two prompt conditions", results: { title: "Pass@1 · six agent configurations", note: "Base prompt states the objective only; guided prompt adds an expert ECAD execution trajectory. 372 tasks, NeurIPS 2026 (Evaluations & Datasets).", rows: [ { name: "Codex CLI · GPT-5.4 xhigh", base: 7.3, guided: 22.0 }, { name: "Claude Code · Claude Opus 4.6 xhigh", base: 4.8, guided: 18.8 }, { name: "ForgeCode · GPT-5.4", base: 6.7, guided: 15.9 }, { name: "ForgeCode · Claude Opus 4.6", base: 2.7, guided: 16.9 }, { name: "ForgeCode · Gemini 3.1 Pro", base: 5.9, guided: 12.9 }, { name: "ForgeCode · DeepSeek V4 Pro", base: 3.5, guided: 14.5 } ] } },
     { id: "pcbworld", name: "PCBWorld", cls: "board", seg: "pcb", n: 679, label: "679", unit: "boards", target: "Engine-grounded PCB design automation environment for routing and placement agents.", href: "https://arxiv.org/abs/2607.05915", from: "pcb" },
     { id: "rfschem", name: "RFSchemBench", cls: "board", seg: "pcb", n: 2348, label: "2,348", unit: "questions", target: "Multimodal understanding of RF circuit schematics.", href: "https://huggingface.co/datasets/anonymous-submission042/RFSchemBench", from: "micius", sub: "NeurIPS 2026 D&B submission" },
-
-    /* ---- Agentic ---- */
     { id: "semiagent", name: "Semiconductor Agent", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Agentic task solving across semiconductor engineering workflows.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
     { id: "chateda", name: "ChatEDA-Bench", cls: "inter", seg: "rtl2layout", n: 50, label: "50", unit: "tasks", target: "Full-flow execution and parameter tuning from natural-language requests.", href: "https://github.com/wuhy68/ChatEDA", from: "survey" },
-
-    /* ---- Coding ---- */
     { id: "archxbench", name: "ArchXBench", cls: "extra", seg: "nl2hdl", n: 51, label: "51", unit: "designs", target: "RTL synthesis from complex architectural specifications.", href: "https://github.com/sureshpurini/ArchXBench", from: "both" },
     { id: "chipbench", name: "ChipBench", cls: "cross", seg: "multitask", n: 265, label: "265", unit: "tasks", target: "AI-aided chip design tasks, from specification to implementation.", href: null, paper: "https://arxiv.org/abs/2601.21448", from: "micius", sub: "ChipBench, arXiv:2601.21448" },
     { id: "creativeval", name: "CreativEval", cls: "extra", seg: "nl2hdl", n: 120, label: "120", unit: "prompts", target: "RTL correctness under underspecified, creative prompts.", href: "https://github.com/matthewdelorenzo/CreativEval", from: "both" },
@@ -3943,12 +4397,8 @@
     { id: "rtlrepo", name: "RTL-Repo", cls: "extra", seg: "nl2hdl", n: 4000, label: ">4,000", unit: "samples", target: "Repository-context RTL generation and completion.", href: "https://github.com/AUCOHL/RTL-Repo", from: "survey" },
     { id: "verilogeval", name: "VerilogEval v1 / v2", cls: "extra", seg: "nl2hdl", n: 156, label: "156 / 156", unit: "problems", target: "Syntax and functional correctness of generated RTL.", href: "https://github.com/NVlabs/verilog-eval", paper: "https://arxiv.org/abs/2309.07544", from: "both", sub: "Scored on v2" },
     { id: "vhdlbench", name: "VHDLBench", cls: "extra", seg: "nl2hdl", n: 200, label: "200+", unit: "problems", target: "VHDL code generation from specifications.", href: null, paper: "https://arxiv.org/abs/2606.13735", from: "micius", sub: "VHDLSsuite, arXiv:2606.13735" },
-
-    /* ---- Verification ---- */
     { id: "asserteval", name: "AssertEval / AssertLLM", cls: "extra", seg: "nl2verif", n: 18, label: "18", unit: "designs", target: "Assertion generation from natural-language specifications.", href: "https://github.com/hkust-zhiyao/AssertLLM", from: "survey" },
     { id: "autobench", name: "AutoBench", cls: "intra", seg: "rtl2verif", n: 156, label: "156", unit: "tasks", target: "Generated-testbench correctness at Eval0–Eval2 levels.", href: "https://github.com/AutoBench/AutoBench", from: "survey" },
-    { id: "confibench", name: "ConfiBench", cls: "extra", seg: "nl2verif", n: 156, label: "156", unit: "tasks", target: "Confidence-guided testbench generation.", href: "https://github.com/AutoBench/ConfiBench", from: "survey" },
-    { id: "correctbench", name: "CorrectBench", cls: "extra", seg: "nl2verif", n: 156, label: "156", unit: "tasks", target: "Functional correctness of generated testbenches.", href: "https://github.com/AutoBench/CorrectBench", from: "survey" },
     { id: "meic", name: "MEIC debug set", cls: "intra", seg: "rtl2rtl", n: 178, label: "178", unit: "variants", target: "Functional debugging on RTLLM-derived faults.", href: "https://anonymous.4open.science/r/Verilog-Auto-Debug-6E7F/", from: "survey" },
     { id: "reflectbench", name: "ReflectBench / ReflectVDB", cls: "extra", seg: "nl2verif", n: 53, label: "53", unit: "designs", target: "System-level testbench generation and retrieval.", href: "https://gitee.com/sdu-aes-lab/reflectbench", from: "survey" },
     { id: "hwebench-bug", name: "HWE-Bench · Bug repair", cls: "intra", seg: "rtl2rtl", n: 417, label: "417", unit: "instances", target: "Repository-level RTL bug repair, mined from six open-source hardware projects and verified by simulation.", href: "https://arxiv.org/abs/2604.14709", from: "pcb" },
@@ -3957,28 +4407,11 @@
     { id: "rule2drc", name: "Rule2DRC", cls: "intra", seg: "other", n: 1000, label: "1,000", unit: "tasks", target: "DRC script synthesis with execution-guided test generation.", href: null, paper: "https://proceedings.mlr.press/v306/kim26d.html", from: "micius", sub: "Rule2DRC, PMLR v306" },
     { id: "sdcbench", name: "SDCBench / LLM4SDC", cls: "extra", seg: "nl2verif", n: 22, label: "22", unit: "designs", target: "SDC generation from specification, RTL, and testbench.", href: "https://github.com/PiyiHan/LLM4DC", from: "survey" },
     { id: "verifllmbench", name: "VerifLLMBench", cls: "intra", seg: "rtl2verif", n: 30, label: "30", unit: "DUTs", target: "Functional correctness of RTL-conditioned testbenches.", href: "https://github.com/uma-ece-sartorilabs/Verif-LLM", from: "survey" },
-
-    /* ---- Vision ---- */
     { id: "chipgptv", name: "ChipGPT-V", cls: "extra", seg: "nl2hdl", n: 33, label: "33", unit: "designs", target: "Multimodal Verilog generation and completion.", href: "https://github.com/aichipdesign/chipgptv", from: "survey" },
     { id: "circuitsense", name: "CircuitSense", cls: "cross", seg: "multitask", n: 8006, label: "8,006+", unit: "problems", target: "Visual comprehension and symbolic reasoning over engineering designs.", href: null, paper: "https://arxiv.org/abs/2509.22339", from: "micius", sub: "CircuitSense, ICLR 2026" },
     { id: "eeebench", name: "EEE-Bench", cls: "cross", seg: "multitask", n: 2860, label: "2,860", unit: "problems", target: "Multimodal electrical and electronics engineering questions spanning circuits, devices, and systems.", href: null, paper: "https://arxiv.org/abs/2411.01492", from: "pcb", sub: "CVPR 2025" },
     { id: "mmcircuiteval", name: "MMCircuitEval", cls: "cross", seg: "multitask", n: 3614, label: "3,614", unit: "QA pairs", target: "Multimodal circuit understanding and generation.", href: "https://github.com/cure-lab/MMCircuitEval", from: "survey" },
-
-    /* ---- Knowledge ---- */
-    { id: "semibench", name: "SemiBench", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" },
-
-    /* ---- HLS ---- */
-    { id: "machsuite", name: "MachSuite", cls: "inter", seg: "c2rtl", n: 19, label: "19", unit: "benchmarks", target: "HLS generation, optimization, and design-space exploration.", href: "https://github.com/breagen/MachSuite", from: "survey" },
-    { id: "polybench", name: "PolyBench/C", cls: "inter", seg: "c2rtl", n: 30, label: "30", unit: "kernels", target: "Numerical-kernel optimization and design-space exploration.", href: "https://web.cse.ohio-state.edu/~pouchet.2/software/polybench/", from: "survey" },
-    { id: "s2cbench", name: "S2CBench v2.2", cls: "inter", seg: "c2rtl", n: 20, label: "20", unit: "programs", target: "High-level synthesis of SystemC designs.", href: "https://sourceforge.net/projects/s2cbench/files/", from: "survey" },
-
-    /* ---- Resources ---- */
-    { id: "coremark", name: "CoreMark", cls: "cross", seg: "workloads", n: 1, label: "1", unit: "program", target: "Processor verification with a standard embedded workload.", href: "https://github.com/eembc/coremark", from: "survey" },
-    { id: "embench", name: "Embench IoT 2.0", cls: "cross", seg: "workloads", n: 19, label: "19", unit: "benchmarks", target: "Processor verification with embedded workloads.", href: "https://github.com/embench/embench-iot", from: "survey" },
-    { id: "mgverilog", name: "MG-Verilog", cls: "cross", seg: "training", n: 11000, label: ">11,000", unit: "samples", target: "Module- and repository-level Verilog modeling data.", href: "https://github.com/GATECH-EIC/mg-verilog", from: "survey" },
-    { id: "mibench", name: "MiBench", cls: "cross", seg: "workloads", n: 35, label: "35", unit: "programs", target: "Processor verification with embedded workloads.", href: "https://vhosts.eecs.umich.edu/mibench/", from: "survey" },
-    { id: "verithoughts", name: "VeriThoughts", cls: "cross", seg: "training", n: 291, label: "291", unit: "tasks", target: "Held-out evaluation of Verilog reasoning traces.", href: "https://huggingface.co/datasets/wilyub/VeriThoughtsBenchmark", from: "survey" },
-    { id: "vgen", name: "VGen / VeriGen", cls: "cross", seg: "training", n: 50000, label: "~50K + 70", unit: "files / textbooks", target: "Training and evaluation data for Verilog generation.", href: "https://github.com/shailja-thakur/VGen", from: "survey" }
+    { id: "semibench", name: "SemiBench", cls: "cross", seg: "multitask", n: null, label: "—", unit: "", target: "Semiconductor knowledge and reasoning.", href: null, paper: "https://arxiv.org/abs/2611.10015", from: "micius", sub: "Introduced in Micius-Flash · arXiv:2611.10015" }
   ];
 
   const CLASSES = [
@@ -4104,8 +4537,9 @@
     edabench: 2026.50, rule2drc: 2026.50, netlistbench: 2026.58, omnisch: 2026.67,
     // benchmarks that only exist inside the Micius-Flash evaluation
     semiagent: 2026.83, semibench: 2026.83, pcbagent: 2026.83, rfschem: 2026.83,
+    notsotiny: 2026.50, rtlrepo: 2024.67, resbench: 2025.25,
     pcbinnobench: 2026.92
-  };
+};
 
   // model name prefix -> lab, used to fold benchmark tables into lab standings
   const LAB_RULES = [

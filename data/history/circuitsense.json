@@ -1,0 +1,137 @@
+{
+ "benchmark": "circuitsense",
+ "vintages": [
+  {
+   "vintage": "2026-11",
+   "source": "Tables 2, 3 and 5",
+   "metrics": [
+    {
+     "name": "Perception - Component Detection (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Perception - Connection Identification (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Perception - Function Classification (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Analysis - Overall accuracy, curated multiple-choice (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Design - Schematic-level (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Design - Block-level (%)",
+     "unit": "%"
+    },
+    {
+     "name": "Design - Hierarchical Design (%)",
+     "unit": "%"
+    }
+   ],
+   "rows": [
+    {
+     "model": "Gemini-2.5-Pro",
+     "values": [
+      100,
+      100,
+      95,
+      80.71,
+      36.38,
+      67.27,
+      51.35
+     ]
+    },
+    {
+     "model": "Claude-Sonnet-4",
+     "values": [
+      100,
+      88,
+      86,
+      69.67,
+      17.54,
+      51.83,
+      29.83
+     ]
+    },
+    {
+     "model": "GLM-4.5V",
+     "values": [
+      100,
+      78,
+      26,
+      22.42,
+      15.79,
+      50.91,
+      32.35
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      100,
+      70,
+      95,
+      45.07,
+      10.52,
+      36.36,
+      18.92
+     ]
+    },
+    {
+     "model": "InternVL3-78B",
+     "values": [
+      95,
+      76,
+      12,
+      18.06,
+      7.01,
+      52.73,
+      29.73
+     ]
+    },
+    {
+     "model": "Qwen2.5-VL-72B-Instruct",
+     "values": [
+      95,
+      68,
+      20,
+      34.9,
+      8.76,
+      30.91,
+      18.92
+     ]
+    },
+    {
+     "model": "GPT-4o-mini",
+     "values": [
+      90,
+      24,
+      36,
+      36.49,
+      30.64,
+      36.36,
+      32.43
+     ]
+    },
+    {
+     "model": "Gemma-3-27B",
+     "values": [
+      90,
+      24,
+      68,
+      34.59,
+      29.03,
+      45.45,
+      43.24
+     ]
+    }
+   ]
+  }
+ ]
+}
