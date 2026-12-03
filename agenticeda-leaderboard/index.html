@@ -4743,7 +4743,7 @@
 
   function renderTrend() {
     var el = $("#trend");
-    if (state.seg !== "labs") { el.hidden = true; return; }
+    if (state.seg === "labs") { el.hidden = true; return; }
     el.hidden = false;
 
     var d = trendData();
