@@ -4125,6 +4125,7 @@
     [/^kosmos|^phi/i, "Microsoft"],
     [/^grok/i, "xAI"],
     [/^reka/i, "Reka"],
+    [/^micius/i, "Micius Team"],
     [/^sphinx/i, "Sphinx"]
   ];
 
@@ -4246,12 +4247,12 @@
 
     var labs = Object.keys(nodes[nodes.length - 1].rank).sort(function (a, b) {
       return nodes[nodes.length - 1].rank[a].rank - nodes[nodes.length - 1].rank[b].rank;
-    }).slice(0, 10);
+    });
 
     var W = 1000, H = 320, padL = 34, padR = 120, padT = 20, padB = 30;
     var t0 = nodes[0].date, t1 = nodes[nodes.length - 1].date;
     var x = function (t) { return padL + ((t - t0) / (t1 - t0)) * (W - padL - padR); };
-    var maxRank = Math.max(3, Math.min(10, labs.length));
+    var maxRank = Math.max(3, labs.length);
     var y = function (r) { var c = Math.max(1, Math.min(maxRank, r)); return padT + ((c - 1) * (H - padT - padB)) / (maxRank - 1); };
 
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Lab rank by benchmark release month">';
@@ -4277,10 +4278,10 @@
         pts.push([x(n.date), y(rk.rank)]);
         marks.push({ x: x(n.date), y: y(rk.rank), k: k });
       });
-      if (pts.length < 2) return;
+      if (pts.length < 1) return;
       var dim = TREND_STATE.lab && TREND_STATE.lab !== lab ? " is-dim" : "";
       var on = TREND_STATE.lab === lab ? " is-on" : "";
-      svg += '<path class="tl-line' + dim + on + '" d="' + smoothPath(pts) + '" stroke="' + color + '"/>';
+      if (pts.length > 1) svg += '<path class="tl-line' + dim + on + '" d="' + smoothPath(pts) + '" stroke="' + color + '"/>';
       marks.forEach(function (mk) {
         svg += '<circle class="tl-pt' + dim + on + '" cx="' + mk.x.toFixed(1) + '" cy="' + mk.y.toFixed(1) +
           '" r="' + (TREND_STATE.lab === lab ? 3.6 : 2.6) + '" fill="#fff" stroke="' + color + '"' +
@@ -4293,7 +4294,8 @@
     });
 
     labels.sort(function (a, b) { return a.y - b.y; });
-    for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 17) labels[i].y = labels[i - 1].y + 17;
+    var gap = labels.length > 12 ? 15 : 17;
+    for (var i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < gap) labels[i].y = labels[i - 1].y + gap;
     labels.forEach(function (L) {
       var lx = W - padR + 12;
       svg += '<line class="tl-lead' + L.dim + '" x1="' + (L.x + 6).toFixed(1) + '" y1="' + L.y.toFixed(1) + '" x2="' + (lx + 8).toFixed(1) + '" y2="' + L.y.toFixed(1) + '" stroke="' + L.color + '"/>';
