@@ -3,28 +3,103 @@
  "vintages": [
   {
    "vintage": "2026-11",
-   "source": "Abstract",
+   "source": "Table 3 · GPT-4.1 backbone",
    "metrics": [
     {
-     "label": "Gain on ReflectVDB",
-     "model": "ReflectBench",
-     "value": 7.6,
+     "name": "EVAL1 (%)",
      "unit": "%"
     },
     {
-     "label": "Gain on AutoBench",
-     "model": "ReflectBench",
-     "value": 4.5,
+     "name": "EVAL2 (%)",
      "unit": "%"
     },
     {
-     "label": "Coverage gain",
-     "model": "ReflectBench",
-     "value": 3.8,
+     "name": "EVAL3 (%)",
      "unit": "%"
     }
    ],
-   "rows": []
+   "rows": [
+    {
+     "model": "Claude-3.7-ST",
+     "values": [
+      18.9,
+      16.9,
+      11.3
+     ]
+    },
+    {
+     "model": "GPT-4.1",
+     "values": [
+      20.8,
+      18.9,
+      11.3
+     ]
+    },
+    {
+     "model": "GPT-4o",
+     "values": [
+      16.9,
+      11.3,
+      9.4
+     ]
+    },
+    {
+     "model": "VeriAssist",
+     "values": [
+      28.3,
+      18.9,
+      9.4
+     ]
+    },
+    {
+     "model": "VeriCoder",
+     "values": [
+      26.4,
+      18.9,
+      9.4
+     ]
+    },
+    {
+     "model": "AutoBench",
+     "values": [
+      30.1,
+      22.6,
+      15.1
+     ]
+    },
+    {
+     "model": "CorrectBench",
+     "values": [
+      41.5,
+      26.4,
+      20.8
+     ]
+    },
+    {
+     "model": "Pro-V",
+     "values": [
+      37.7,
+      24.5,
+      20.8
+     ]
+    },
+    {
+     "model": "ConfiBench",
+     "values": [
+      54.7,
+      33.9,
+      24.5
+     ]
+    },
+    {
+     "model": "ReflectBench",
+     "values": [
+      62.3,
+      41.5,
+      28.3
+     ]
+    }
+   ]
   }
  ]
 }
