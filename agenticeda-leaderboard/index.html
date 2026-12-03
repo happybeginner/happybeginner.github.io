@@ -4030,7 +4030,7 @@
 
   const chartLimit = () => (window.innerWidth < 700 ? 6 : 10);
 
-  const state = { nav: "models", seg: "models", stage: "All", q: "", license: "all", basis: "all", sort: "featured" };
+  const state = { nav: "models", seg: "labs", stage: "All", q: "", license: "all", basis: "all", sort: "featured" };
 
   function labMark(m, size, lab) {
     const s = size || 26;
@@ -4237,7 +4237,7 @@
 
   function renderTrend() {
     var el = $("#trend");
-    if (state.nav !== "models" || state.seg === "labs") { el.hidden = true; return; }
+    if (state.seg !== "labs") { el.hidden = true; return; }
     el.hidden = false;
 
     var d = trendData();
@@ -4763,15 +4763,19 @@
     render();
   });
 
-  $("#seg").addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-seg]");
-    if (!btn) return;
-    state.seg = btn.dataset.seg;
+  function syncSeg() {
     document.querySelectorAll("#seg button").forEach((b) => {
       const on = b.dataset.seg === state.seg;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", String(on));
     });
+  }
+
+  $("#seg").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-seg]");
+    if (!btn) return;
+    state.seg = btn.dataset.seg;
+    syncSeg();
     renderHead();
     renderModels();
     renderTrend();
@@ -4819,6 +4823,7 @@
   $("#metaBench").textContent = BENCHES.length;
   $("#metaModels").textContent = MODELS.length;
   $("#metaScored").textContent = TASKS.length;
+  syncSeg();
   render();
 })();
 </script>
