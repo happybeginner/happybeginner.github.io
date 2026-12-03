@@ -4148,6 +4148,18 @@
   // rank of each lab inside one benchmark, taken from that benchmark's own table
   function benchRanks(bid) {
     var p = PAPER[bid];
+    if (!p && SCORES[bid]) {
+      // benchmark introduced by the Micius-Flash evaluation: its own run is the only source
+      var out0 = {},
+          rows0 = MODELS.map(function (m, i) { return { model: m.name, v: SCORES[bid][i] }; })
+            .filter(function (r) { return typeof r.v === "number"; })
+            .sort(function (a, b) { return b.v - a.v; });
+      rows0.forEach(function (r, i) {
+        var lab = labOf(r.model);
+        if (lab && !out0[lab]) out0[lab] = { rank: i + 1, of: rows0.length, model: r.model, score: r.v, metric: "Micius run" };
+      });
+      return Object.keys(out0).length ? { labs: out0, n: rows0.length, metric: "Micius run" } : null;
+    }
     if (!p) return null;
     var out = {};
     var rows = (p.rows || []).filter(function (r) { return typeof r.values[0] === "number"; })
@@ -4171,7 +4183,10 @@
   }
 
   function trendData() {
-    var benches = Object.keys(PAPER).map(function (bid) {
+    var ids = Object.keys(PAPER).concat(Object.keys(SCORES).filter(function (k) {
+      return !PAPER[k] && BENCH_DATE[k] !== undefined;
+    }));
+    var benches = ids.map(function (bid) {
       var b = BENCHES.filter(function (x) { return x.id === bid; })[0];
       var r = benchRanks(bid);
       if (!r || !r.labs || !Object.keys(r.labs).length) return null;
